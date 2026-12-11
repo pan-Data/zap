@@ -31,7 +31,7 @@ jobs:
       - name: Montar o site
         run: |
           mkdir -p _site
-          cp index.html catalogo.js i18n.js i18n-site.js rede.txt _site/
+          cp -r index.html cover.js catalogo.js i18n.js i18n-site.js rede.txt manifest.webmanifest sw.js icons _site/
           if [ -f ok.json ]; then cp ok.json _site/; fi
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
