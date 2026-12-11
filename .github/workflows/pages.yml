@@ -30,7 +30,7 @@ jobs:
         continue-on-error: true
       - name: Checar quais sites aparecem dentro do Zap!
         run: |
-          if [ "${{ github.event_name }}" = "push" ] && [ -s ok.json ]; then echo "Usando a checagem da semana."; else python check.py; fi
+          if [ "${{ github.event_name }}" = "push" ] && [ -s ok.json ]; then CATALOG_ONLY=1 python check.py; else python check.py; fi
         continue-on-error: true
         env:
           ORIGIN: https://${{ github.repository_owner }}.github.io
@@ -38,7 +38,7 @@ jobs:
       - name: Montar o site
         run: |
           mkdir -p _site
-          cp -r index.html cover.js catalogo.js i18n.js i18n-site.js rede.txt manifest.webmanifest sw.js icons _site/
+          cp -r index.html config.js cover.js catalogo.js i18n.js i18n-site.js rede.txt manifest.webmanifest sw.js icons _site/
           if [ -f ok.json ]; then cp ok.json _site/; fi
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

@@ -80,22 +80,23 @@
     ctx.restore();
     const fills = [C[1], C[2], C[3], C[5]];
     const kinds = ["circle", "half", "tri", "square", "pill", "plus", "squiggle", "zigzag", "ring", "dots", "checker", "bolt"];
-    const cx = W / 2, cy = H / 2, clear = m * .3;
+    const calm = !!opts.calm, cut = n => calm ? Math.max(2, Math.round(n * .55)) : n;
+    const cx = W / 2, cy = H / 2, clear = m * (calm ? .46 : .3);
     const spot = (minR) => { for (let k = 0; k < 40; k++) { const x = r() * W, y = r() * H; if (Math.hypot((x - cx) / (W / m), (y - cy) / (H / m)) > minR) return [x, y]; } return [r() < .5 ? W * .1 : W * .9, r() * H]; };
     const layout = P.scene;
     const items = [];
     if (layout === "Corners") {
       const corners = [[0, 0], [W, 0], [0, H], [W, H]];
       corners.forEach(([x, y]) => items.push([pickK(), x + (x ? -1 : 1) * m * (.08 + r() * .08), y + (y ? -1 : 1) * m * (.08 + r() * .08), m * (.26 + r() * .14)]));
-      for (let i = 0; i < 6; i++) { const [x, y] = spot(clear * 1.1); items.push([pickK(), x, y, m * (.06 + r() * .08)]); }
+      for (let i = 0; i < cut(6); i++) { const [x, y] = spot(clear * 1.1); items.push([pickK(), x, y, m * (.06 + r() * .08)]); }
     } else if (layout === "Orbit") {
-      const n = 9 + Math.floor(r() * 4);
-      for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + r() * .4, R = m * (.36 + r() * .14); items.push([pickK(), cx + Math.cos(a) * R * (W / m) * .9, cy + Math.sin(a) * R, m * (.08 + r() * .1)]); }
+      const n = cut(9 + Math.floor(r() * 4));
+      for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + r() * .4, R = m * (calm ? .56 + r() * .1 : .36 + r() * .14); items.push([pickK(), cx + Math.cos(a) * R * (W / m) * .9, cy + Math.sin(a) * R, m * (.08 + r() * .1)]); }
     } else if (layout === "Sticker bomb") {
-      for (let i = 0; i < 16; i++) { const [x, y] = spot(clear); items.push([pickK(), x, y, m * (.07 + r() * .13)]); }
+      for (let i = 0; i < cut(16); i++) { const [x, y] = spot(clear); items.push([pickK(), x, y, m * (.07 + r() * .13)]); }
     } else {
-      for (let i = 0; i < 12; i++) { const [x, y] = spot(clear); items.push([pickK(), x, y, m * (.05 + r() * .12)]); }
-      ctx.save(); for (let i = 0; i < 28; i++) { const [x, y] = spot(clear * .9); ctx.save(); ctx.translate(x, y); ctx.rotate(r() * 3.14); ctx.fillStyle = fills[i % 4]; ctx.strokeStyle = C[4]; ctx.lineWidth = u * 2; ctx.beginPath(); ctx.rect(-m * .012, -m * .004, m * .024, m * .008); ctx.fill(); ctx.stroke(); ctx.restore(); } ctx.restore();
+      for (let i = 0; i < cut(12); i++) { const [x, y] = spot(clear); items.push([pickK(), x, y, m * (.05 + r() * .12)]); }
+      ctx.save(); for (let i = 0; i < (calm ? 0 : 28); i++) { const [x, y] = spot(clear * .9); ctx.save(); ctx.translate(x, y); ctx.rotate(r() * 3.14); ctx.fillStyle = fills[i % 4]; ctx.strokeStyle = C[4]; ctx.lineWidth = u * 2; ctx.beginPath(); ctx.rect(-m * .012, -m * .004, m * .024, m * .008); ctx.fill(); ctx.stroke(); ctx.restore(); } ctx.restore();
     }
     function pickK() { return kinds[Math.floor(r() * kinds.length)]; }
     items.sort((a, b) => b[3] - a[3]).forEach(([k, x, y, s], i) => shape(ctx, k, x, y, s, (r() - .5) * 1.2, fills[(i + Math.floor(r() * 4)) % 4], C, u));

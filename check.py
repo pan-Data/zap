@@ -10,6 +10,7 @@ import aiohttp
 
 ORIGIN = os.environ.get("ORIGIN", "").lower().rstrip("/")
 BUDGET = float(os.environ.get("TIME_BUDGET", "900"))
+CATALOG_ONLY = os.environ.get("CATALOG_ONLY") == "1"  # só a seleção feita à mão; o resto vem da última checagem
 UA = {"User-Agent": "Mozilla/5.0 (compatible; ZapCheck/1.0; checks whether a homepage can be shown in a frame)",
       "Accept": "text/html,application/xhtml+xml"}
 
@@ -62,6 +63,19 @@ async def main():
     rede, cat = load_lists()
     sem = asyncio.Semaphore(250)
     conn = aiohttp.TCPConnector(limit=250, limit_per_host=4, ttl_dns_cache=600)
+    if CATALOG_ONLY:
+        try:
+            old = json.load(open("ok.json", encoding="utf-8"))
+        except Exception:
+            old = None
+        if old and old.get("web"):
+            async with aiohttp.ClientSession(connector=conn, headers=UA) as s:
+                res = await asyncio.gather(*(probe(s, sem, u) for u in cat))
+            old["sel"] = [re.sub(r"^https?://", "", u).rstrip("/") for u, ok in zip(cat, res) if ok]
+            old["checked_sel"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            json.dump(old, open("ok.json", "w", encoding="utf-8"), separators=(",", ":"))
+            print("seleção:", len(old["sel"]), "de", len(cat), f"({time.time() - t0:.0f}s) — web e tiny da última checagem")
+            return
     out = {"checked": datetime.now(timezone.utc).isoformat(timespec="seconds"), "sel": [], "web": [], "tiny": [], "live": {}}
     async with aiohttp.ClientSession(connector=conn, headers=UA) as s:
         # seleção feita à mão

@@ -10,3 +10,16 @@ de:{openOut:"Separat öffnen",problem:"Problem",menu:"Menü",pNot:"Wurde hier ni
 };
 for(const k in X)Object.assign(window.ZAP_I18N[k],X[k]);
 })();
+
+/* Barra nova, temas flutuando, compartilhar e login. */
+(function(){
+const Y={
+pt:{share:"Compartilhar",shareVia:"Compartilhar…",copy:"Copiar link",copied:"Link copiado",openNew:"Abrir numa nova aba",allTopics:"Todos os temas",clear:"Limpar",found:"Achei no zap",signIn:"Entrar com Google",signOut:"Sair",syncNote:"Guarde seus temas e curtidas em todos os aparelhos.",synced:"Sincronizado",loginErr:"Não deu para entrar. Tente de novo.",account:"Conta",hi:n=>`Oi, ${n}! Seus temas ficam salvos.`,badLink:"Esse link não abre aqui."},
+en:{share:"Share",shareVia:"Share…",copy:"Copy link",copied:"Link copied",openNew:"Open in a new tab",allTopics:"All topics",clear:"Clear",found:"Found on zap",signIn:"Continue with Google",signOut:"Sign out",syncNote:"Keep your topics and likes on every device.",synced:"Synced",loginErr:"Couldn't sign in. Try again.",account:"Account",hi:n=>`Hi, ${n}! Your topics are saved.`,badLink:"That link doesn't open here."},
+es:{share:"Compartir",shareVia:"Compartir…",copy:"Copiar enlace",copied:"Enlace copiado",openNew:"Abrir en una pestaña nueva",allTopics:"Todos los temas",clear:"Borrar",found:"Lo encontré en zap",signIn:"Continuar con Google",signOut:"Cerrar sesión",syncNote:"Guarda tus temas y me gusta en todos tus dispositivos.",synced:"Sincronizado",loginErr:"No se pudo iniciar sesión. Inténtalo de nuevo.",account:"Cuenta",hi:n=>`¡Hola, ${n}! Tus temas quedan guardados.`,badLink:"Ese enlace no se abre aquí."},
+it:{share:"Condividi",shareVia:"Condividi…",copy:"Copia link",copied:"Link copiato",openNew:"Apri in una nuova scheda",allTopics:"Tutti i temi",clear:"Azzera",found:"Trovato su zap",signIn:"Continua con Google",signOut:"Esci",syncNote:"Tieni temi e preferiti su ogni dispositivo.",synced:"Sincronizzato",loginErr:"Accesso non riuscito. Riprova.",account:"Account",hi:n=>`Ciao, ${n}! I tuoi temi sono salvati.`,badLink:"Questo link non si apre qui."},
+fr:{share:"Partager",shareVia:"Partager…",copy:"Copier le lien",copied:"Lien copié",openNew:"Ouvrir dans un nouvel onglet",allTopics:"Tous les thèmes",clear:"Effacer",found:"Trouvé sur zap",signIn:"Continuer avec Google",signOut:"Se déconnecter",syncNote:"Garde tes thèmes et tes favoris sur tous tes appareils.",synced:"Synchronisé",loginErr:"Connexion impossible. Réessaie.",account:"Compte",hi:n=>`Salut, ${n} ! Tes thèmes sont enregistrés.`,badLink:"Ce lien ne s'ouvre pas ici."},
+de:{share:"Teilen",shareVia:"Teilen…",copy:"Link kopieren",copied:"Link kopiert",openNew:"In neuem Tab öffnen",allTopics:"Alle Themen",clear:"Löschen",found:"Gefunden auf zap",signIn:"Weiter mit Google",signOut:"Abmelden",syncNote:"Behalte deine Themen und Likes auf jedem Gerät.",synced:"Synchronisiert",loginErr:"Anmeldung fehlgeschlagen. Versuch es noch mal.",account:"Konto",hi:n=>`Hi, ${n}! Deine Themen sind gespeichert.`,badLink:"Dieser Link öffnet sich hier nicht."}
+};
+for(const k in Y)Object.assign(window.ZAP_I18N[k],Y[k]);
+})();
