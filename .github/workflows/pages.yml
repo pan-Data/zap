@@ -1,0 +1,48 @@
+name: Zap!
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install aiohttp
+      - name: Checar quais sites aparecem dentro do Zap!
+        run: python check.py
+        continue-on-error: true
+        env:
+          ORIGIN: https://${{ github.repository_owner }}.github.io
+          TIME_BUDGET: "1200"
+      - name: Montar o site
+        run: |
+          mkdir -p _site
+          cp index.html catalogo.js i18n.js i18n-site.js rede.txt _site/
+          if [ -f ok.json ]; then cp ok.json _site/; fi
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
