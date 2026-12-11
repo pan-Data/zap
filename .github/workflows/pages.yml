@@ -22,8 +22,15 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install aiohttp
+      - name: Reaproveitar a última checagem
+        run: |
+          OWNER=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+          REPO=${GITHUB_REPOSITORY#*/}
+          curl -sfL "https://$OWNER.github.io/$REPO/ok.json" -o ok.json || rm -f ok.json
+        continue-on-error: true
       - name: Checar quais sites aparecem dentro do Zap!
-        run: python check.py
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && [ -s ok.json ]; then echo "Usando a checagem da semana."; else python check.py; fi
         continue-on-error: true
         env:
           ORIGIN: https://${{ github.repository_owner }}.github.io
