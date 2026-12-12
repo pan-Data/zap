@@ -88,6 +88,17 @@ async def get_text(s, url, timeout=15, **kw):
         return None
 
 
+async def get_bytes(s, url, timeout=15, **kw):
+    """Feeds vão em bytes para o feedparser descobrir a codificação (evita "S�o Paulo")."""
+    try:
+        async with s.get(url, timeout=aiohttp.ClientTimeout(total=timeout), **kw) as r:
+            if r.status != 200:
+                return None
+            return await r.read()
+    except Exception:
+        return None
+
+
 async def probe(s, sem, url):
     """(abre dentro do zap?, endereço final) sem baixar a página inteira."""
     async with sem:
@@ -103,7 +114,7 @@ async def probe(s, sem, url):
 # ---------- páginas de feeds ----------
 async def read_feed(s, sem, feed, via, tags, lang, keep=20, days=30):
     async with sem:
-        txt = await get_text(s, feed)
+        txt = await get_bytes(s, feed)
     if not txt:
         STATS["fail"].append(feed)
         return []
@@ -247,7 +258,7 @@ async def embeddable(s, sem, vid):
 
 async def read_vimeo(s, sem, feed, via, tags, lang):
     async with sem:
-        txt = await get_text(s, feed)
+        txt = await get_bytes(s, feed)
     if not txt:
         STATS["fail"].append(feed)
         return []
@@ -305,7 +316,7 @@ async def small_web(s, sem, n=900):
         async with sem:
             if left() < 200:
                 return None
-            t = await get_text(s, f, timeout=8)
+            t = await get_bytes(s, f, timeout=8)
         if not t:
             return None
         d = feedparser.parse(t)

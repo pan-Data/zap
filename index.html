@@ -224,11 +224,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
 
-<script src="config.js?v=1797062000"></script>
-<script src="cover.js?v=1797062000"></script>
-<script src="catalogo.js?v=1797062000"></script>
-<script src="i18n.js?v=1797062000"></script>
-<script src="i18n-site.js?v=1797062000"></script>
+<script src="config.js?v=1797064000"></script>
+<script src="cover.js?v=1797064000"></script>
+<script src="catalogo.js?v=1797064000"></script>
+<script src="i18n.js?v=1797064000"></script>
+<script src="i18n-site.js?v=1797064000"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -245,9 +245,9 @@ const CATBY=Object.fromEntries(CAT.map(s=>[s.id,s]));
 /* páginas abertas sorteadas na hora, em dezenas de idiomas */
 const WIKI=["en","de","fr","es","it","pt","ru","ja","zh","ar","fa","pl","nl","uk","vi","id","ko","tr","sv","cs","he","fi","hu","ro","el","hi","th","bn","ca","no","da","ms","sr","bg","eu","hy","ta","sw","ur","af","is","ga","cy","eo","la","ka","az","ml","tl","et","lt","lv","sl","sk","hr","gl","mk","sq","ne","mr","te","kn","si","my","km","yo","zu","am","mn","be","kk","bs","lb","fy","oc","br","ast","an","sco"];
 const SW={quote:["en","it","pt","es","fr","de","pl","ru","uk","he","cs","fa"],source:["en","it","pt","es","fr","de","pl","ru","zh","ja","he","ar"],wiktionary:["en","fr","it","pt","es","de","ru","pl","nl","sv","fi","el","ja","zh"],voyage:["en","de","fr","it","pt","es","nl","ru","pl","sv","fa","he","zh","uk"]};
-const wl=list=>Math.random()<.5&&list.includes(L)?L:pickOf(list);
+const wl=list=>{const r=Math.random(),p=prefLang();return r<.55&&list.includes(p)?p:r<.9&&list.includes('en')?'en':pickOf(list)};
 const LIVE={
-  wiki:{tags:['curioso','ler','mundo'],url:()=>`https://${Math.random()<.45?L:pickOf(WIKI)}.wikipedia.org/wiki/Special:Random`,name:'Wikipedia',w:.05},
+  wiki:{tags:['curioso','ler','mundo'],url:()=>{const r=Math.random();return`https://${r<.55?prefLang():r<.9?'en':pickOf(WIKI)}.wikipedia.org/wiki/Special:Random`},name:'Wikipedia',w:.05},
   quote:{tags:['ler','filosofia'],url:()=>`https://${wl(SW.quote)}.wikiquote.org/wiki/Special:Random`,name:'Wikiquote',w:.008},
   source:{tags:['ler','historia'],url:()=>`https://${wl(SW.source)}.wikisource.org/wiki/Special:Random`,name:'Wikisource',w:.008},
   wiktionary:{tags:['idiomas','curioso'],url:()=>`https://${wl(SW.wiktionary)}.wiktionary.org/wiki/Special:Random`,name:'Wiktionary',w:.006},
