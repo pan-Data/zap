@@ -235,11 +235,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
 
-<script src="config.js?v=1797076000"></script>
-<script src="cover.js?v=1797076000"></script>
-<script src="catalogo.js?v=1797076000"></script>
-<script src="i18n.js?v=1797076000"></script>
-<script src="i18n-site.js?v=1797076000"></script>
+<script src="config.js?v=1797078000"></script>
+<script src="cover.js?v=1797078000"></script>
+<script src="catalogo.js?v=1797078000"></script>
+<script src="i18n.js?v=1797078000"></script>
+<script src="i18n-site.js?v=1797078000"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -451,7 +451,8 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='ArrowLeft'&&app.classList.contains('on')&&HI>1){e.preventDefault();history.back()}
 });
 addEventListener('popstate',e=>{const st=e.state;if(st&&st.zap&&ITEMS[st.i]){openApp();HI=st.i;wipe();visit(ITEMS[st.i]);setTimeout(prepNext,60)}else if(app.classList.contains('on'))closeApp()});
-$('#home').addEventListener('click',()=>{const st=history.state;if(st&&st.zap&&st.i>0)history.go(-st.i);else closeApp()});
+/* o logo volta para a capa na hora (sites que mexem no próprio histórico não atrapalham); o Voltar depois reabre o último site */
+$('#home').addEventListener('click',()=>{closeApp();history.pushState(null,'',location.pathname+location.search)});
 
 function rate(yes){if(!cur)return;const id=cur.id,list=yes?'liked':'disliked',on=!S[list].includes(id);if(keepMeta(cur))S.meta[id]=[https(cur.url),cur.name,cur.src];toggle(list,id,on);if(on)toggle(yes?'disliked':'liked',id,false);save();renderBar();if(drawer.classList.contains('on'))renderList();toast(on?(yes?tr('tMore'):tr('tLess')):tr('tRemoved'));refreshNext()}
 bYes.addEventListener('click',()=>rate(true));bNo.addEventListener('click',()=>rate(false));
