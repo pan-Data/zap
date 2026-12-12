@@ -111,11 +111,10 @@ async def new_page(ctx):
     return page
 
 
-async def run_checks(ctx, items):
+async def run_checks(ctx, items, res):
     q = asyncio.Queue()
     for it in items:
         q.put_nowait(it)
-    res = {}
 
     async def worker():
         page = await new_page(ctx)
@@ -132,7 +131,7 @@ async def run_checks(ctx, items):
                 page = await new_page(ctx)
         await page.close()
 
-    await asyncio.gather(*(worker() for _ in range(WORKERS)))
+    await asyncio.gather(*(worker() for _ in range(WORKERS)), return_exceptions=True)
     return res
 
 
@@ -205,25 +204,39 @@ async def main():
         for k, n in (("web", 500), ("tiny", 60)):
             for u in random.sample(ok.get(k, []), min(n, len(ok.get(k, [])))):
                 items.append({"id": sid("https://" + u), "url": "https://" + u, "label": u.split("/")[0], "kind": "p", "lang": "", "via": u.split("/")[0], "grp": k})
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(args=["--disable-dev-shm-usage", "--blink-settings=imagesEnabled=false", "--autoplay-policy=user-gesture-required", "--mute-audio"])
-        ctx = await browser.new_context(viewport={"width": 1280, "height": 800}, locale="en-US", accept_downloads=False)
-        await ctx.route(HARNESS_URL, lambda r: r.fulfill(status=200, content_type="text/html", body=HARNESS))
-        res = await run_checks(ctx, items)
-        await ctx.close()
-        good = [it for it in items if res.get(it["id"], (False,))[0] and it["grp"].startswith("fresh")]
-        picks, seen_via, seen_lang = [], set(), Counter()
-        random.shuffle(good)
-        for it in sorted(good, key=lambda it: (it["lang"] in ("", "en"), it["kind"] == "v")):
-            if it["via"] in seen_via or seen_lang[it["lang"]] >= 6:
-                continue
-            seen_via.add(it["via"]); seen_lang[it["lang"]] += 1; picks.append(it)
-            if len(picks) >= 30:
-                break
-        shot_browser = await p.chromium.launch(args=["--disable-dev-shm-usage", "--mute-audio"])
-        await shots(shot_browser, picks)
-        await shot_browser.close()
-        await browser.close()
+    # o Playwright às vezes cai com sites cheios de quadros: reabre e continua de onde parou
+    res, crashes = {}, 0
+    for attempt in range(5):
+        todo = [it for it in items if it["id"] not in res]
+        if not todo or left() < 300:
+            break
+        try:
+            async with async_playwright() as p:
+                browser = await p.chromium.launch(args=["--disable-dev-shm-usage", "--blink-settings=imagesEnabled=false", "--autoplay-policy=user-gesture-required", "--mute-audio"])
+                ctx = await browser.new_context(viewport={"width": 1280, "height": 800}, locale="en-US", accept_downloads=False)
+                await ctx.route(HARNESS_URL, lambda r: r.fulfill(status=200, content_type="text/html", body=HARNESS))
+                await run_checks(ctx, todo, res)
+                await ctx.close()
+                await browser.close()
+        except Exception as e:
+            crashes += 1
+            print("Playwright caiu, reabrindo:", str(e)[:120])
+    good = [it for it in items if res.get(it["id"], (False,))[0] and it["grp"].startswith("fresh")]
+    picks, seen_via, seen_lang = [], set(), Counter()
+    random.shuffle(good)
+    for it in sorted(good, key=lambda it: (it["lang"] in ("", "en"), it["kind"] == "v")):
+        if it["via"] in seen_via or seen_lang[it["lang"]] >= 6:
+            continue
+        seen_via.add(it["via"]); seen_lang[it["lang"]] += 1; picks.append(it)
+        if len(picks) >= 30:
+            break
+    try:
+        async with async_playwright() as p:
+            shot_browser = await p.chromium.launch(args=["--disable-dev-shm-usage", "--mute-audio"])
+            await shots(shot_browser, picks)
+            await shot_browser.close()
+    except Exception as e:
+        print("capturas falharam:", str(e)[:120])
     bad = {i for i, r in res.items() if not r[0]}
     passed = {i for i, r in res.items() if r[0]}
     all_bad = (prev_bad - passed) | bad
@@ -250,7 +263,7 @@ async def main():
         secs.append(t)
         if not okk and len(fails) < 400:
             fails.append([it["grp"], it["via"], why, it["url"]])
-    report = {"date": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "tested": len(res), "passed": len(passed),
+    report = {"date": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "tested": len(res), "passed": len(passed), "crashes": crashes,
               "untested": len(items) - len(res), "median_secs": sorted(secs)[len(secs) // 2] if secs else None,
               "by_group": by_grp, "by_lang": by_lang, "reasons": reasons,
               "by_via": dict(sorted(by_via.items(), key=lambda kv: -kv[1][0])[:250]), "fails": fails, "shots": [[it["label"], it["url"]] for it in picks]}
