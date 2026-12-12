@@ -112,6 +112,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .bar .logo svg{width:16px;height:16px}
 .host{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:13px;font-weight:500;color:#555;text-decoration:none;padding:7px 9px;border-radius:9px;white-space:nowrap;transition:background .15s,color .15s}
 .host span{overflow:hidden;text-overflow:ellipsis}
+#hostT{flex:none;max-width:220px}
+#titleT{display:none;color:#8a8a8a;font-weight:400;min-width:0}
+@media(min-width:1100px){#titleT{display:inline}}
 .host svg.i{width:14px;height:14px;stroke-width:2.4;opacity:.6}
 @media(hover:hover){.host:hover{background:#f0f0f0;color:var(--ink)}}
 .host[aria-disabled=true]{visibility:hidden}
@@ -144,7 +147,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
   <div class="bar" role="toolbar" aria-label="zap">
     <div class="side l">
       <button class="logo stk" id="home" aria-label="Back to the cover"><span class="lt">zap</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 1.8 4.2 13.6h6.4L9.6 22.2l10.2-13h-6.5z" fill="var(--b)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg></button>
-      <a class="host" id="host" target="_blank" rel="noopener" aria-disabled="true"><span id="hostT"></span><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <a class="host" id="host" target="_blank" rel="noopener" aria-disabled="true"><span id="hostT"></span><span id="titleT"></span><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
     </div>
     <div class="mid">
       <button class="kb no" id="bNo" aria-pressed="false" disabled><svg class="i down" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7c1.6 0 2.6 1.1 2.3 2.7L12.6 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg></button>
@@ -224,11 +227,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
 
-<script src="config.js?v=1797064000"></script>
-<script src="cover.js?v=1797064000"></script>
-<script src="catalogo.js?v=1797064000"></script>
-<script src="i18n.js?v=1797064000"></script>
-<script src="i18n-site.js?v=1797064000"></script>
+<script src="config.js?v=1797066000"></script>
+<script src="cover.js?v=1797066000"></script>
+<script src="catalogo.js?v=1797066000"></script>
+<script src="i18n.js?v=1797066000"></script>
+<script src="i18n-site.js?v=1797066000"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -389,7 +392,8 @@ async function preload(){
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},2200)}
 function renderBar(){
   $('#hostT').textContent=cur?labelOf(cur):'';
-  if(cur){hostA.href=openUrl(cur);hostA.setAttribute('aria-disabled','false')}else{hostA.removeAttribute('href');hostA.setAttribute('aria-disabled','true')}
+  $('#titleT').textContent=cur&&cur.name&&cur.name!==labelOf(cur)&&cur.name!==host(cur.url)?' · '+cur.name:'';
+  if(cur){hostA.href=openUrl(cur);hostA.setAttribute('aria-disabled','false');hostA.title=(cur.name||labelOf(cur))+' — '+tr('openNew')}else{hostA.removeAttribute('href');hostA.setAttribute('aria-disabled','true')}
   for(const b of [bYes,bNo,bShare,bProb])b.disabled=!cur;
   bYes.setAttribute('aria-pressed',String(!!cur&&S.liked.includes(cur.id)));bNo.setAttribute('aria-pressed',String(!!cur&&S.disliked.includes(cur.id)));
 }
@@ -411,7 +415,7 @@ function record(s){
   S.hist=S.hist.filter(h=>h[0]!==s.id);S.hist.unshift([s.id,Date.now()]);S.hist=S.hist.slice(0,80);
   save();if(drawer.classList.contains('on'))renderList();
 }
-let vTok=0;
+let vTok=0;const BACK=[];
 async function visit(s){
   const tok=++vTok;cur=s;note(s);renderBar();
   if(needsRes(s)&&!s._r){loaderOn();await resolve(s);if(tok!==vTok)return;renderBar()}
@@ -425,14 +429,15 @@ function zap(e){
   if(e)e.preventDefault();
   const n=next||pick();
   if(!n){toast(tr('tNothing'));return}
-  next=null;press();wipe();pop.hidden=spop.hidden=true;
+  next=null;press();wipe();pop.hidden=spop.hidden=true;if(cur&&app.classList.contains('on')){BACK.push(cur);if(BACK.length>50)BACK.shift()}
   setTimeout(()=>{openApp();visit(n);setTimeout(prepNext,60)},160);
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-zap]'))zap(e)});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){openMenu(false);pop.hidden=spop.hidden=true;return}
   if(e.target.closest('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
-  if(e.key==='z'||e.key==='Z')zap(e);
+  if(e.key==='z'||e.key==='Z'||(e.key==='ArrowRight'&&app.classList.contains('on')))zap(e);
+  else if(e.key==='ArrowLeft'&&app.classList.contains('on')&&BACK.length){e.preventDefault();const b=BACK.pop();press();wipe();setTimeout(()=>{visit(b);setTimeout(prepNext,60)},160)}
 });
 addEventListener('popstate',()=>{if(app.classList.contains('on'))closeApp()});
 $('#home').addEventListener('click',()=>{if(location.hash==='#zap')history.back();else closeApp()});
@@ -486,7 +491,7 @@ $('#dClose').addEventListener('click',()=>openMenu(false));
 function ago(t){const s=(Date.now()-t)/1000;if(s<60)return tr('now');if(s<3600)return`${Math.floor(s/60)} min`;if(s<86400)return`${Math.floor(s/3600)} h`;if(s<172800)return tr('yesterday');const d=new Date(t);return`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`}
 function renderList(){
   for(const t of $$('.tab'))t.setAttribute('aria-selected',String(t.dataset.tab===tab));
-  const row=(s,right)=>`<li><button class="lk" data-go="${esc(s.id)}" title="${esc(host(s.url))}">${esc(s.src==='sel'||!s.src||LIVE[s.src]||s.src.startsWith('cat:')?s.name:host(s.url))}</button><span class="rt">${right}</span></li>`;
+  const row=(s,right)=>`<li><button class="lk" data-go="${esc(s.id)}" title="${esc(host(s.url))}">${esc(s.src==='web'||s.src==='tiny'?host(s.url):s.name)}</button><span class="rt">${right}</span></li>`;
   let h;
   if(tab==='L'){const Lst=S.liked.map(item).filter(Boolean).reverse();h=Lst.length?Lst.map(s=>row(s,`<button class="x" data-unlike="${esc(s.id)}" aria-label="${esc(tr('tRemoved'))}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`)).join(''):`<li class="empty">${esc(tr('likedEmpty'))}</li>`}
   else{const H=S.hist.map(x=>[item(x[0]),x[1]]).filter(x=>x[0]).slice(0,50);h=H.length?H.map(([s,t])=>row(s,esc(ago(t)))).join(''):`<li class="empty">${esc(tr('histEmpty'))}</li>`}

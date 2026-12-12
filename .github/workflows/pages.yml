@@ -4,10 +4,10 @@ on:
     branches: [main]
   schedule:
     - cron: "17 3 * * 1"   # toda segunda: checa de novo os 45 mil sites
-    - cron: "41 4 * * *"   # todo dia: busca páginas e vídeos atuais
+    - cron: "41 4 * * *"   # todo dia: busca páginas e vídeos atuais e testa num navegador
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +31,7 @@ jobs:
           REPO=${GITHUB_REPOSITORY#*/}
           curl -sfL "https://$OWNER.github.io/$REPO/ok.json" -o ok.json || rm -f ok.json
           curl -sfL "https://$OWNER.github.io/$REPO/fresh.json" -o prev_fresh.json || rm -f prev_fresh.json
+          curl -sfL "https://$OWNER.github.io/$REPO/qa_bad.json" -o prev_qa_bad.json || rm -f prev_qa_bad.json
         continue-on-error: true
       - name: Checar quais sites aparecem dentro do Zap!
         run: |
@@ -41,9 +42,9 @@ jobs:
           TIME_BUDGET: "1200"
       - name: Buscar páginas e vídeos atuais
         run: |
-          CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -cE '^(fresh\.py|feeds\.json)$' || true)
+          CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -cE '^(fresh\.py|feeds\.json|qa\.py)$' || true)
           if [ "${{ github.event_name }}" != "push" ] || [ "$CHANGED" != "0" ] || [ ! -s prev_fresh.json ]; then
-            python fresh.py || cp prev_fresh.json fresh.json
+            python fresh.py && touch .run_qa || cp prev_fresh.json fresh.json
           else
             cp prev_fresh.json fresh.json
           fi
@@ -51,12 +52,36 @@ jobs:
         env:
           ORIGIN: https://${{ github.repository_owner }}.github.io
           TIME_BUDGET: "540"
+      - name: Testar de verdade, num navegador, o que aparece dentro do Zap!
+        run: |
+          if [ -f .run_qa ]; then
+            pip install playwright pillow
+            python -m playwright install --with-deps chromium
+            python qa.py
+          else
+            echo "Sem conteúdo novo: usa o teste de antes."
+            if [ -s prev_qa_bad.json ]; then cp prev_qa_bad.json qa_bad.json; fi
+          fi
+        continue-on-error: true
+        env:
+          QA_BUDGET: "1500"
+          QA_WORKERS: "8"
+      - name: Publicar o relatório dos testes (ramo qa)
+        if: hashFiles('qa_report.json') != ''
+        run: |
+          mkdir -p /tmp/qa && cp qa_report.json /tmp/qa/ && (cp qa_sheet.jpg /tmp/qa/ || true)
+          cd /tmp/qa && git init -q && git checkout -q -b qa
+          git -c user.name=zap-bot -c user.email=zap-bot@users.noreply.github.com add -A
+          git -c user.name=zap-bot -c user.email=zap-bot@users.noreply.github.com commit -qm "Testes do zap $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" qa
+        continue-on-error: true
       - name: Montar o site
         run: |
           mkdir -p _site
           cp -r index.html config.js cover.js catalogo.js i18n.js i18n-site.js rede.txt manifest.webmanifest sw.js icons _site/
           if [ -f ok.json ]; then cp ok.json _site/; fi
           if [ -s fresh.json ]; then cp fresh.json _site/; fi
+          if [ -s qa_bad.json ]; then cp qa_bad.json _site/; fi
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -917,6 +917,330 @@
 "Jot Down",
 "ler arte",
 "es"
+],
+[
+"https://www.japantimes.co.jp/feed/",
+"The Japan Times",
+"atualidades mundo",
+"en"
+],
+[
+"https://japantoday.com/feed",
+"Japan Today",
+"atualidades mundo",
+"en"
+],
+[
+"https://www.spoon-tamago.com/feed/",
+"Spoon & Tamago",
+"design arte mundo",
+"en"
+],
+[
+"https://www.tokyoweekender.com/feed/",
+"Tokyo Weekender",
+"lugares mundo",
+"en"
+],
+[
+"https://feeds.feedburner.com/ScrollinArticles.rss",
+"Scroll.in",
+"atualidades mundo",
+"en"
+],
+[
+"https://thewire.in/rss",
+"The Wire",
+"atualidades mundo",
+"en"
+],
+[
+"https://www.thehindu.com/news/international/feeder/default.rss",
+"The Hindu",
+"atualidades mundo",
+"en"
+],
+[
+"https://www.dailymaverick.co.za/dmrss/",
+"Daily Maverick",
+"atualidades mundo",
+"en"
+],
+[
+"https://mg.co.za/feed/",
+"Mail & Guardian",
+"atualidades mundo",
+"en"
+],
+[
+"https://africasacountry.com/feed",
+"Africa Is a Country",
+"mundo ler",
+"en"
+],
+[
+"https://www.premiumtimesng.com/feed",
+"Premium Times",
+"atualidades mundo",
+"en"
+],
+[
+"https://www.infobae.com/arc/outboundfeeds/rss/",
+"Infobae",
+"atualidades mundo",
+"es"
+],
+[
+"https://www.clarin.com/rss/lo-ultimo/",
+"Clarín",
+"atualidades",
+"es"
+],
+[
+"https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+"La Nación",
+"atualidades",
+"es"
+],
+[
+"https://www.eltiempo.com/rss/colombia.xml",
+"El Tiempo",
+"atualidades",
+"es"
+],
+[
+"https://www.animalpolitico.com/feed",
+"Animal Político",
+"atualidades",
+"es"
+],
+[
+"https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+"Agência Brasil",
+"atualidades",
+"pt"
+],
+[
+"https://revistapesquisa.fapesp.br/feed/",
+"Pesquisa FAPESP",
+"ciencia",
+"pt"
+],
+[
+"https://www.intercept.com.br/feed/",
+"The Intercept Brasil",
+"atualidades",
+"pt"
+],
+[
+"https://www.publico.pt/rss",
+"Público",
+"atualidades mundo",
+"pt"
+],
+[
+"https://observador.pt/feed/",
+"Observador",
+"atualidades",
+"pt"
+],
+[
+"https://www.abc.net.au/news/feed/2942460/rss.xml",
+"ABC News Australia",
+"atualidades mundo",
+"en"
+],
+[
+"https://www.rnz.co.nz/rss/national.xml",
+"RNZ",
+"atualidades mundo",
+"en"
+],
+[
+"https://thespinoff.co.nz/feed",
+"The Spinoff",
+"atualidades curioso",
+"en"
+],
+[
+"https://www.cbc.ca/webfeed/rss/rss-topstories",
+"CBC",
+"atualidades mundo",
+"en"
+],
+[
+"https://thewalrus.ca/feed/",
+"The Walrus",
+"ler atualidades",
+"en"
+],
+[
+"https://www.euronews.com/rss",
+"Euronews",
+"atualidades mundo",
+"en"
+],
+[
+"https://www.thelocal.it/feeds/rss.php",
+"The Local Italy",
+"atualidades lugares",
+"en"
+],
+[
+"https://meduza.io/rss/en/all",
+"Meduza",
+"atualidades mundo",
+"en"
+],
+[
+"https://kyivindependent.com/news-archive/rss/",
+"The Kyiv Independent",
+"atualidades mundo",
+"en"
+],
+[
+"https://notesfrompoland.com/feed/",
+"Notes from Poland",
+"atualidades mundo",
+"en"
+],
+[
+"https://balkaninsight.com/feed/",
+"Balkan Insight",
+"atualidades mundo",
+"en"
+],
+[
+"https://www.eldiario.es/rss/",
+"elDiario.es",
+"atualidades",
+"es"
+],
+[
+"https://www.20minutos.es/rss/",
+"20minutos",
+"atualidades",
+"es"
+],
+[
+"https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406",
+"Spektrum",
+"ciencia",
+"de"
+],
+[
+"https://www.heise.de/rss/heise-atom.xml",
+"heise",
+"tecnologia",
+"de"
+],
+[
+"https://rss.golem.de/rss.php?feed=RSS2.0",
+"Golem",
+"tecnologia",
+"de"
+],
+[
+"https://www.numerama.com/feed/",
+"Numerama",
+"tecnologia ciencia",
+"fr"
+],
+[
+"https://legrandcontinent.eu/fr/feed/",
+"Le Grand Continent",
+"atualidades mundo",
+"fr"
+],
+[
+"https://www.valigiablu.it/feed/",
+"Valigia Blu",
+"atualidades",
+"it"
+],
+[
+"https://www.linkiesta.it/feed/",
+"Linkiesta",
+"atualidades",
+"it"
+],
+[
+"https://www.middleeasteye.net/rss",
+"Middle East Eye",
+"atualidades mundo",
+"en"
+],
+[
+"https://www.al-monitor.com/rss",
+"Al-Monitor",
+"atualidades mundo",
+"en"
+],
+[
+"https://coconuts.co/feed/",
+"Coconuts",
+"mundo curioso",
+"en"
+],
+[
+"https://www.rappler.com/feed/",
+"Rappler",
+"atualidades mundo",
+"en"
+],
+[
+"https://thediplomat.com/feed/",
+"The Diplomat",
+"atualidades mundo",
+"en"
+],
+[
+"https://www.channelnewsasia.com/rssfeeds/8395986",
+"CNA",
+"atualidades mundo",
+"en"
+],
+[
+"https://globalvoices.org/feed/",
+"Global Voices",
+"mundo atualidades",
+"en"
+],
+[
+"https://pt.globalvoices.org/feed/",
+"Global Voices",
+"mundo atualidades",
+"pt"
+],
+[
+"https://es.globalvoices.org/feed/",
+"Global Voices",
+"mundo atualidades",
+"es"
+],
+[
+"https://knowablemagazine.org/rss",
+"Knowable Magazine",
+"ciencia",
+"en"
+],
+[
+"https://eos.org/feed",
+"Eos",
+"ciencia natureza",
+"en"
+],
+[
+"https://news.mongabay.com/feed/",
+"Mongabay",
+"natureza mundo",
+"en"
+],
+[
+"https://www.earth.com/feed/",
+"Earth.com",
+"natureza ciencia",
+"en"
 ]
 ],
 "videos": [
@@ -1369,6 +1693,56 @@
 "@maiLab",
 "ciencia",
 "de"
+],
+[
+"@AbroadinJapan",
+"lugares mundo",
+"en"
+],
+[
+"@Mrwhosetheboss",
+"tecnologia",
+"en"
+],
+[
+"@WODEMAYA",
+"lugares mundo",
+"en"
+],
+[
+"@luisitocomunica",
+"lugares mundo",
+"es"
+],
+[
+"@koreanenglishman",
+"mundo comida",
+"en"
+],
+[
+"@BestEverFoodReviewShow",
+"comida mundo",
+"en"
+],
+[
+"@Yes.Theory",
+"lugares mundo",
+"en"
+],
+[
+"@NatGeoBrasil",
+"natureza",
+"pt"
+],
+[
+"@BBCNewsBrasil",
+"atualidades",
+"pt"
+],
+[
+"@DWDocumentary",
+"mundo historia",
+"en"
 ]
 ],
 "vimeo": [
