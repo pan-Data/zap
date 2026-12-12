@@ -3,7 +3,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 3 * * 1"
+    - cron: "17 3 * * 1"   # toda segunda: checa de novo os 45 mil sites
+    - cron: "41 4 * * *"   # todo dia: busca páginas e vídeos atuais
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,31 +16,47 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install aiohttp
-      - name: Reaproveitar a última checagem
+      - run: pip install aiohttp feedparser
+      - name: Reaproveitar o que já foi checado
         run: |
           OWNER=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
           REPO=${GITHUB_REPOSITORY#*/}
           curl -sfL "https://$OWNER.github.io/$REPO/ok.json" -o ok.json || rm -f ok.json
+          curl -sfL "https://$OWNER.github.io/$REPO/fresh.json" -o prev_fresh.json || rm -f prev_fresh.json
         continue-on-error: true
       - name: Checar quais sites aparecem dentro do Zap!
         run: |
-          if [ "${{ github.event_name }}" = "push" ] && [ -s ok.json ]; then CATALOG_ONLY=1 python check.py; else python check.py; fi
+          if [ "${{ github.event.schedule }}" = "17 3 * * 1" ] || [ ! -s ok.json ]; then python check.py; else CATALOG_ONLY=1 python check.py; fi
         continue-on-error: true
         env:
           ORIGIN: https://${{ github.repository_owner }}.github.io
           TIME_BUDGET: "1200"
+      - name: Buscar páginas e vídeos atuais
+        run: |
+          CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -cE '^(fresh\.py|feeds\.json)$' || true)
+          if [ "${{ github.event_name }}" != "push" ] || [ "$CHANGED" != "0" ] || [ ! -s prev_fresh.json ]; then
+            python fresh.py || cp prev_fresh.json fresh.json
+          else
+            cp prev_fresh.json fresh.json
+          fi
+        continue-on-error: true
+        env:
+          ORIGIN: https://${{ github.repository_owner }}.github.io
+          TIME_BUDGET: "540"
       - name: Montar o site
         run: |
           mkdir -p _site
           cp -r index.html config.js cover.js catalogo.js i18n.js i18n-site.js rede.txt manifest.webmanifest sw.js icons _site/
           if [ -f ok.json ]; then cp ok.json _site/; fi
+          if [ -s fresh.json ]; then cp fresh.json _site/; fi
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
