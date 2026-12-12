@@ -139,41 +139,97 @@ async def resolve_handles(s, sem, handles, cache):
     return ids
 
 
+YT_COOKIES = {"CONSENT": "YES+cb", "SOCS": "CAI"}
+
+
 async def yt_feed(s, sem, cid):
-    """O YouTube às vezes recusa quando chegam muitos pedidos juntos: tenta de novo com calma."""
-    urls = ["https://www.youtube.com/feeds/videos.xml?channel_id=" + cid, "https://www.youtube.com/feeds/videos.xml?playlist_id=UU" + cid[2:]]
-    for i in range(4):
+    """Feed RSS do canal. O YouTube costuma recusar (503) quando os pedidos vêm de servidores: aí pula direto para a página."""
+    if STATS["yt_status"].get("503", 0) > 12:
+        return None
+    for u in ("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid, "https://www.youtube.com/feeds/videos.xml?playlist_id=UU" + cid[2:]):
         async with sem:
             try:
-                async with s.get(urls[i % 2], timeout=aiohttp.ClientTimeout(total=15)) as r:
+                async with s.get(u, timeout=aiohttp.ClientTimeout(total=15)) as r:
                     STATS["yt_status"][str(r.status)] = STATS["yt_status"].get(str(r.status), 0) + 1
                     if r.status == 200:
                         return await r.text(errors="replace")
             except Exception:
                 STATS["yt_status"]["err"] = STATS["yt_status"].get("err", 0) + 1
-            await asyncio.sleep(1.5 + random.random() * 2)
-        await asyncio.sleep(2 * (i + 1))
+        await asyncio.sleep(1 + random.random())
     return None
 
 
-async def read_channel(s, sem, h, cid, tags, lang):
-    txt = await yt_feed(s, sem, cid)
+def walk_videos(o, out, seen):
+    if isinstance(o, dict):
+        v = o.get("videoRenderer") or o.get("gridVideoRenderer")
+        if isinstance(v, dict) and v.get("videoId"):
+            t = v.get("title") or {}
+            title = "".join(r.get("text", "") for r in t.get("runs", [])) or t.get("simpleText", "")
+            if v["videoId"] not in seen:
+                seen.add(v["videoId"]); out.append((v["videoId"], title))
+        lv = o.get("lockupViewModel")
+        if isinstance(lv, dict) and lv.get("contentId") and "VIDEO" in str(lv.get("contentType", "")):
+            md = ((lv.get("metadata") or {}).get("lockupMetadataViewModel") or {})
+            title = (md.get("title") or {}).get("content", "")
+            if lv["contentId"] not in seen:
+                seen.add(lv["contentId"]); out.append((lv["contentId"], title))
+        for k, x in o.items():
+            if k not in ("reelItemRenderer", "shortsLockupViewModel", "reelShelfRenderer"):
+                walk_videos(x, out, seen)
+    elif isinstance(o, list):
+        for x in o:
+            walk_videos(x, out, seen)
+
+
+async def yt_page(s, sem, cid):
+    """Lê os vídeos mais novos direto da página do canal (aba Vídeos, sem Shorts)."""
+    async with sem:
+        txt = await get_text(s, f"https://www.youtube.com/channel/{cid}/videos", cookies=YT_COOKIES)
+        await asyncio.sleep(0.5 + random.random())
     if not txt:
+        STATS["yt_status"]["page_fail"] = STATS["yt_status"].get("page_fail", 0) + 1
+        return None, []
+    m = re.search(r"var ytInitialData\s*=\s*(\{.*?\});\s*</script>", txt, re.S) or re.search(r'ytInitialData"\]\s*=\s*(\{.*?\});\s*</script>', txt, re.S)
+    name = re.search(r'<meta property="og:title" content="([^"]+)"', txt)
+    if not m:
+        return (html.unescape(name.group(1)) if name else None), []
+    try:
+        data = json.loads(m.group(1))
+    except ValueError:
+        return None, []
+    out = []
+    walk_videos(data, out, set())
+    STATS["yt_status"]["page_ok"] = STATS["yt_status"].get("page_ok", 0) + 1
+    return (html.unescape(name.group(1)) if name else None), out[:8]
+
+
+async def read_channel(s, sem, h, cid, tags, lang, cache):
+    txt = await yt_feed(s, sem, cid)
+    out = []
+    if txt:
+        d, cut = feedparser.parse(txt), NOW - timedelta(days=540)
+        name = clean_title(d.feed.get("title")) or h.lstrip("@")
+        for e in d.entries:
+            vid, link = e.get("yt_videoid"), e.get("link") or ""
+            if not vid or "/shorts/" in link:
+                continue
+            w = when(e)
+            if w and w < cut:
+                continue
+            out.append({"vid": vid, "title": clean_title(e.get("title")), "via": name, "tags": tags, "lang": lang})
+            if len(out) >= 8:
+                break
+    if not out:
+        name, vids = await yt_page(s, sem, cid)
+        out = [{"vid": v, "title": clean_title(t), "via": clean_title(name) or h.lstrip("@"), "tags": tags, "lang": lang} for v, t in vids if t]
+    if out:
+        cache[h] = [[v["vid"], v["title"], v["via"]] for v in out]
+    elif cache.get(h):
+        out = [{"vid": v, "title": t, "via": n, "tags": tags, "lang": lang} for v, t, n in cache[h]]
+        STATS["yt_status"]["reused"] = STATS["yt_status"].get("reused", 0) + 1
+    else:
         STATS["fail"].append(h)
-        return []
-    d, out, cut = feedparser.parse(txt), [], NOW - timedelta(days=540)
-    name = clean_title(d.feed.get("title")) or h.lstrip("@")
-    for e in d.entries:
-        vid, link = e.get("yt_videoid"), e.get("link") or ""
-        if not vid or "/shorts/" in link:
-            continue
-        w = when(e)
-        if w and w < cut:
-            continue
-        out.append({"vid": vid, "title": clean_title(e.get("title")), "via": name, "tags": tags, "lang": lang, "w": w})
-        if len(out) >= 8:
-            break
-    STATS["feeds"][h] = [len(d.entries), len(out)]
+    STATS["feeds"][h] = [len(out), len(out)]
     return out
 
 
@@ -278,8 +334,8 @@ async def main():
         handles = [v[0] for v in cfg["videos"]]
         ids = await resolve_handles(s, asyncio.Semaphore(8), handles, prev.get("yt_ids", {}))
         STATS["yt_missing"] = [h for h in handles if h not in ids]
-        ysem = asyncio.Semaphore(3)
-        chans = await asyncio.gather(*(read_channel(s, ysem, h, ids[h], tags_ok(t), l) for h, t, l in cfg["videos"] if h in ids))
+        ysem, ycache = asyncio.Semaphore(3), dict(prev.get("yt_cache", {}))
+        chans = await asyncio.gather(*(read_channel(s, ysem, h, ids[h], tags_ok(t), l, ycache) for h, t, l in cfg["videos"] if h in ids))
         vids = [v for c in chans for v in c]
         esem = asyncio.Semaphore(16)
         oks = await asyncio.gather(*(embeddable(s, esem, v["vid"]) for v in vids))
@@ -307,7 +363,7 @@ async def main():
         elif ok is False and not p["tags"].startswith("web"):
             nf.append(row + ["n"])
     random.shuffle(nf)
-    out = {"updated": NOW.isoformat(timespec="seconds"), "yt_ids": ids,
+    out = {"updated": NOW.isoformat(timespec="seconds"), "yt_ids": ids, "yt_cache": ycache,
            "items": items + videos + wnow + nf[:900],
            "stats": {"pages": len(items), "videos": len(videos), "wiki": len(wnow), "cards": min(len(nf), 900),
                      "checked": len(uniq), "secs": round(time.time() - T0), **STATS}}
