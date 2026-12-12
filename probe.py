@@ -2,6 +2,13 @@ import asyncio, aiohttp, json
 from playwright.async_api import async_playwright
 import qa
 URLS = [
+ "https://translate.yandex.com/translate?url=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FLucid_dream&lang=pt",
+ "https://translate.yandex.com/translate?url=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FLucid_dream&lang=auto-pt",
+ "https://translate.yandex.com/translate?url=https%3A%2F%2Faeon.co%2Fessays&lang=en-it",
+ "https://translate.yandex.com/translate?url=https%3A%2F%2Fwww3.nhk.or.jp%2Fnews%2F&lang=ja-pt",
+ "https://translate.yandex.com/translate?url=https%3A%2F%2Fg1.globo.com%2F&lang=pt-en",
+]
+OLD = [
  "https://en-wikipedia-org.translate.goog/wiki/Lucid_dream?_x_tr_sl=auto&_x_tr_tl=pt&_x_tr_hl=pt&_x_tr_pto=wapp",
  "https://translate.google.com/translate?sl=auto&tl=pt&u=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FLucid_dream",
  "https://aeon-co.translate.goog/essays?_x_tr_sl=auto&_x_tr_tl=pt&_x_tr_hl=pt&_x_tr_pto=wapp",
@@ -32,7 +39,7 @@ async def frames():
                 await page.wait_for_function("window.__done>0", timeout=20000)
             except Exception:
                 print("FRAME timeout", u[:90]); continue
-            await page.wait_for_timeout(4000)
+            await page.wait_for_timeout(9000)
             fr = next((f for f in page.frames if f.parent_frame == page.main_frame), None)
             r = None
             try:
@@ -40,6 +47,6 @@ async def frames():
             except Exception as e:
                 pass
             ok, why = qa.judge("p", fr.url if fr else "", r)
-            print("FRAME", ok, why, "| final:", (fr.url if fr else "")[:110], "| title:", (r or {}).get("title", "")[:70], "| head:", (r or {}).get("head", "")[:160])
+            print("FRAME", ok, why, "| final:", (fr.url if fr else "")[:110], "| title:", (r or {}).get("title", "")[:70], "| head:", (r or {}).get("head", "")[:300])
         await b.close()
-asyncio.run(heads()); asyncio.run(frames())
+asyncio.run(frames())
