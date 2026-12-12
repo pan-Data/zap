@@ -60,10 +60,28 @@ async def session(browser, name, ctx_opts, hits, shots, out):
         await page.evaluate("document.querySelector('.landing .bolt').click()")
         await page.wait_for_timeout(500)
         await session_loop(page, name, hits - len(out["hits"]), shots, out)
-        return await finish(page, ctx, pages_opened, out)
+        return await finish(page, ctx, pages_opened, out, shots)
     c["chips"] = await page.evaluate("document.querySelectorAll('.fchip.in').length")
     c["chip_overlaps"] = await page.evaluate("""(()=>{const r=[...document.querySelectorAll('.fchip')].map(e=>e.getBoundingClientRect());let o=0;
       for(let i=0;i<r.length;i++)for(let j=i+1;j<r.length;j++){const a=r[i],b=r[j];if(a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom)o++}return o})()""")
+    # anéis: cada um gira num sentido (o de dentro no horário), devagar
+    c["rings"] = await page.evaluate("window.__zapRings ? window.__zapRings().rings.map(r=>[r.n,r.dir]) : null")
+    c["chips_visible"] = await page.evaluate("[...document.querySelectorAll('.fchip.in')].filter(e=>{const r=e.getBoundingClientRect();return r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight}).length")
+    ANG = """(()=>{const b=document.querySelector('.landing .bolt').getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;const o={};
+      for(const e of document.querySelectorAll('.fchip')){const r=e.getBoundingClientRect();o[e.dataset.ft]=[+e.dataset.r,Math.atan2(r.top+r.height/2-cy,r.left+r.width/2-cx)]}return o})()"""
+    a0 = await page.evaluate(ANG)
+    await page.wait_for_timeout(2500)
+    a1 = await page.evaluate(ANG)
+    import math
+    turn = {}
+    for t, (r, ang) in a0.items():
+        if t in a1 and a1[t][0] == r:
+            d = (a1[t][1] - ang + math.pi) % (2 * math.pi) - math.pi
+            turn.setdefault(r, []).append(d)
+    c["ring_turns"] = {str(r): ("horário" if sum(v) > 0 else "anti-horário") for r, v in sorted(turn.items())}
+    c["rings_alternate"] = all((sum(turn[r]) > 0) == (r % 2 == 0) for r in turn) and len(turn) > 0
+    c["chip_overlaps_later"] = await page.evaluate("""(()=>{const r=[...document.querySelectorAll('.fchip')].map(e=>e.getBoundingClientRect());let o=0;
+      for(let i=0;i<r.length;i++)for(let j=i+1;j<r.length;j++){const a=r[i],b=r[j];if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)o++}return o})()""")
     # escolher um tema e limpar
     chip = await page.query_selector(".fchip:not(.more)")
     if chip:
@@ -79,7 +97,7 @@ async def session(browser, name, ctx_opts, hits, shots, out):
     await page.wait_for_timeout(400)
     c["app_open"] = await page.evaluate("document.querySelector('#app').classList.contains('on')")
     await session_loop(page, name, hits, shots, out)
-    return await finish(page, ctx, pages_opened, out)
+    return await finish(page, ctx, pages_opened, out, shots)
 
 
 async def session_loop(page, name, hits, shots, out):
@@ -103,7 +121,12 @@ async def session_loop(page, name, hits, shots, out):
         await page.wait_for_timeout(250)
 
 
-async def finish(page, ctx, pages_opened, out):
+def name_of(out):
+    return out.get("name", "")
+
+
+async def finish(page, ctx, pages_opened, out, shots=None):
+    shots = shots if shots is not None else []
     c = out["checks"]
     # voltar para o site anterior e para a capa
     await wait_loaded(page)
@@ -118,7 +141,20 @@ async def finish(page, ctx, pages_opened, out):
     await page.evaluate("document.querySelector('#spop').hidden=true;document.querySelector('#bProb').click()")
     await page.wait_for_timeout(300)
     c["problem_pop"] = await page.evaluate("!document.querySelector('#pop').hidden")
-    await page.evaluate("document.querySelector('#pop').hidden=true;document.querySelector('.bar [data-menu]').click()")
+    # tradução: um artigo da Wikipédia em inglês vira o mesmo artigo em português, aqui dentro
+    await page.evaluate("document.querySelector('#pop').hidden=true;location.hash='#go='+encodeURIComponent('https://en.wikipedia.org/wiki/Lighthouse')")
+    await page.wait_for_timeout(2500)
+    await page.evaluate("document.querySelector('#bTr').click()")
+    await page.wait_for_timeout(1500)
+    c["translate_pop"] = await page.evaluate("!document.querySelector('#tpop').hidden&&document.querySelectorAll('#tls [data-tl]').length")
+    await page.evaluate("document.querySelector('#tls [data-tl=pt]').click()")
+    await wait_loaded(page)
+    await page.wait_for_timeout(1500)
+    st = await frame_state(page)
+    c["translate_wiki"] = [st.get("src", "")[:80], st.get("ok"), st.get("title", "")[:40]]
+    if name_of(out) in ("computador",):
+        shots.append((await page.screenshot(type="jpeg", quality=75), f"{name_of(out)}: Wikipédia traduzida"))
+    await page.evaluate("document.querySelector('.bar [data-menu]').click()")
     await page.wait_for_timeout(500)
     c["menu_opens"] = await page.evaluate("document.querySelector('#drawer').classList.contains('on')")
     c["themes_in_menu"] = await page.evaluate("document.querySelectorAll('#chips .chip').length")
