@@ -96,7 +96,10 @@ async def session_loop(page, name, hits, shots, out):
         if i in (0, 7, 15, 23, 31) or (name == "celular" and i in (0, 4)):
             shots.append((await page.screenshot(type="jpeg", quality=75), f"{name}: hit {i + 1} · {label}"))
         prev_label = label
-        await page.keyboard.press("z")
+        if name == "celular":  # no celular a pessoa toca no raio
+            await page.evaluate("document.querySelector('.bar .bolt').click()")
+        else:  # no computador, a tecla Z (testa também se algum site roubou o foco)
+            await page.keyboard.press("z")
         await page.wait_for_timeout(250)
 
 

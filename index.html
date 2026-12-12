@@ -111,6 +111,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .app{position:fixed;inset:0;z-index:60;background:var(--paper);display:none}
 .app.on{display:block}
 .bar{position:absolute;inset:0 0 auto 0;height:calc(var(--bar) + var(--sat));padding:var(--sat) calc(16px + var(--sar)) 0 calc(14px + var(--sal));background:var(--paper);border-bottom:3px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:20px;z-index:3}
+.bar:focus{outline:none}
 .side{display:flex;align-items:center;gap:12px;min-width:0}
 .side.r{justify-content:flex-end;gap:10px}
 .mid{display:flex;align-items:center;gap:20px}
@@ -150,7 +151,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .go{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 22px;border-radius:12px;background:var(--a);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:700;text-decoration:none}
 </style>
 <div class="app" id="app">
-  <div class="bar" role="toolbar" aria-label="zap">
+  <div class="bar" role="toolbar" aria-label="zap" tabindex="-1">
     <div class="side l">
       <button class="logo stk" id="home" aria-label="Back to the cover"><span class="lt">zap</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 1.8 4.2 13.6h6.4L9.6 22.2l10.2-13h-6.5z" fill="var(--b)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg></button>
       <a class="host" id="host" target="_blank" rel="noopener" aria-disabled="true"><span id="hostT"></span><span id="titleT"></span><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
@@ -234,11 +235,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
 
-<script src="config.js?v=1797074000"></script>
-<script src="cover.js?v=1797074000"></script>
-<script src="catalogo.js?v=1797074000"></script>
-<script src="i18n.js?v=1797074000"></script>
-<script src="i18n-site.js?v=1797074000"></script>
+<script src="config.js?v=1797076000"></script>
+<script src="cover.js?v=1797076000"></script>
+<script src="catalogo.js?v=1797076000"></script>
+<script src="i18n.js?v=1797076000"></script>
+<script src="i18n-site.js?v=1797076000"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -323,7 +324,7 @@ function pick(){
   const fresh=pool.filter(x=>!seen.has(x.id)&&x.id!==cid&&!rh.has(host(x.url))),opts=[];
   const cats=[...th].filter(t=>WCAT[t]),FL={};
   if(FRESH)for(const k of ['p','v','w','s','n'])FL[k]=k==='n'&&S.skip?[]:FRESH[k].filter(okF);
-  const add=(k,wt)=>{const f=FAM[k]||'other',m=REC[0]===f?.06:REC[1]===f?.45:1;if(wt>0)opts.push([k,wt*m])};
+  const add=(k,wt)=>{const f=FAM[k]||'other',m=REC[0]===f?.0001:REC[1]===f?.45:1;if(wt>0)opts.push([k,wt*m])};
   if(pool.length)add('sel',BASE.sel*(fresh.length?1:.35));
   if(cats.length)add('cat',BASE.cat);
   if(FRESH){if(FL.p.length)add('fp',BASE.fp);if(FL.v.length)add('fv',BASE.fv);if(FL.w.length)add('fw',BASE.fw);if(FL.n.length)add('fn',BASE.fn)}
@@ -458,7 +459,9 @@ function placePop(p,b){const r=b.getBoundingClientRect();p.style.left=Math.max(8
 bProb.addEventListener('click',e=>{e.stopPropagation();spop.hidden=true;if(!pop.hidden){pop.hidden=true;return}placePop(pop,bProb);pop.hidden=false});
 bShare.addEventListener('click',e=>{e.stopPropagation();pop.hidden=true;if(!spop.hidden){spop.hidden=true;return}if(!cur)return;$('#sNative').hidden=!navigator.share;$('#sOpen').href=openUrl(cur);placePop(spop,bShare);spop.hidden=false});
 document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!bProb.contains(e.target))pop.hidden=true;if(!spop.hidden&&!spop.contains(e.target)&&!bShare.contains(e.target))spop.hidden=true});
-addEventListener('blur',()=>{pop.hidden=spop.hidden=true});
+let overFrame=false;
+for(const f of F){f.addEventListener('mouseenter',()=>{overFrame=true});f.addEventListener('mouseleave',()=>{overFrame=false})}
+addEventListener('blur',()=>{pop.hidden=spop.hidden=true;setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==='IFRAME'&&!overFrame&&app.classList.contains('on')&&matchMedia('(hover: hover)').matches)$('.bar').focus({preventScroll:true})},0)});
 $('#pNot').addEventListener('click',()=>{pop.hidden=true;if(!cur)return;if(LIVE[cur.src]||cur.src.startsWith('cat:')){zap();return}toggle('noframe',cur.id,true);save();toast(tr('tNoframe'));if(S.skip)zap();else card(cur)});
 $('#pDead').addEventListener('click',()=>{pop.hidden=true;if(!cur)return;const c=cur;if(!LIVE[c.src]&&!c.src.startsWith('cat:')){toggle('broken',c.id,true);toggle('liked',c.id,false);save()}zap()});
 
