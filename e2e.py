@@ -19,7 +19,7 @@ async def frame_state(page):
     if not el:
         card = await page.query_selector("#screen:not([hidden]) .card")
         return {"card": bool(card)}
-    src = await el.get_attribute("src") or ""
+    src = await el.get_attribute("data-u") or await el.get_attribute("src") or ""
     fr = await el.content_frame()
     r = None
     if fr:
@@ -85,6 +85,12 @@ async def session(browser, name, ctx_opts, hits, shots):
         prev_label = label
         await page.keyboard.press("z")
         await page.wait_for_timeout(250)
+    # voltar para o site anterior e para a capa
+    await wait_loaded(page)
+    await page.wait_for_timeout(700)
+    await page.evaluate("history.back()")
+    await page.wait_for_timeout(1300)
+    c["back_goes_to_previous"] = (await page.evaluate("document.querySelector('#hostT').textContent")) == out["hits"][-1]["label"]
     # botões da barra
     await page.evaluate("document.querySelector('#bShare').click()")
     await page.wait_for_timeout(300)
@@ -97,6 +103,10 @@ async def session(browser, name, ctx_opts, hits, shots):
     c["menu_opens"] = await page.evaluate("document.querySelector('#drawer').classList.contains('on')")
     c["themes_in_menu"] = await page.evaluate("document.querySelectorAll('#chips .chip').length")
     await page.evaluate("document.querySelector('#dClose').click()")
+    await page.wait_for_timeout(400)
+    await page.evaluate("document.querySelector('#home').click()")
+    await page.wait_for_timeout(900)
+    c["home_returns_to_cover"] = await page.evaluate("!document.querySelector('#app').classList.contains('on')")
     c["new_tabs_opened"] = len(pages_opened) - 1
     c["js_errors"] = errors[:10]
     hits_ = out["hits"]

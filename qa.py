@@ -1,4 +1,4 @@
-"""Prova real: abre cada página dentro de um quadro igual ao do zap, num Chromium de verdade.
+"""Prova real: abre cada página dentro de um quadro igual ao do zap, num Chromium de verdade (como o usuário veria).
 
 Detecta o que o usuário veria de errado (quadro bloqueado, página em branco, verificação de robô,
 página 404, vídeo indisponível), tira esses itens de fresh.json e ok.json, guarda a lista em

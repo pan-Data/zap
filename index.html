@@ -233,11 +233,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
 
-<script src="config.js?v=1797068000"></script>
-<script src="cover.js?v=1797068000"></script>
-<script src="catalogo.js?v=1797068000"></script>
-<script src="i18n.js?v=1797068000"></script>
-<script src="i18n-site.js?v=1797068000"></script>
+<script src="config.js?v=1797070000"></script>
+<script src="cover.js?v=1797070000"></script>
+<script src="catalogo.js?v=1797070000"></script>
+<script src="i18n.js?v=1797070000"></script>
+<script src="i18n-site.js?v=1797070000"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -379,8 +379,10 @@ const AL='fullscreen; encrypted-media; picture-in-picture; clipboard-write; acce
 function mkFrame(){const f=document.createElement('iframe');f.setAttribute('sandbox',SB);f.setAttribute('allow',AL);f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');f._s=null;f._ok=false;f._t=0;f.tabIndex=-1;f.setAttribute('aria-hidden','true');stage.insertBefore(f,loader);return f}
 const F=[mkFrame(),mkFrame()];let fi=0;
 const front=()=>F[fi],back=()=>F[1-fi];
-function load(f,s){const t=++f._t;f._s=s;f._ok=false;f.title=s.name;f.onload=()=>{if(f._t!==t)return;f._ok=true;if(f===front()&&cur===s)loaded()};f.src=s.url}
-function unload(f){f._t++;f._s=null;f._ok=false;f.onload=null;const src=f.getAttribute('src');if(src&&src!=='about:blank')f.src='about:blank'}
+/* troca o endereço do quadro sem criar passo no histórico (senão o Voltar mexeria no quadro, não no zap) */
+function nav(f,u){f.dataset.u=u;try{f.contentWindow.location.replace(u)}catch(e){f.src=u}}
+function load(f,s){const t=++f._t;f._s=s;f._ok=false;f.title=s.name;f.onload=()=>{if(f._t!==t)return;f._ok=true;if(f===front()&&cur===s)loaded()};nav(f,s.url)}
+function unload(f){f._t++;f._s=null;f._ok=false;f.onload=null;const u=f.dataset.u;if(u&&u!=='about:blank')nav(f,'about:blank')}
 function face(f){for(const x of F){const on=x===f;x.classList.toggle('on',on);x.tabIndex=on?0:-1;x.setAttribute('aria-hidden',String(!on))}}
 function loaderOn(){loader.classList.remove('off');clearTimeout(loadT);loadT=setTimeout(()=>{loader.classList.add('off');schedPre(0)},7000)}
 function loaded(){clearTimeout(loadT);loader.classList.add('off');schedPre(1200)}
@@ -420,13 +422,15 @@ function record(s){
   S.hist=S.hist.filter(h=>h[0]!==s.id);S.hist.unshift([s.id,Date.now()]);S.hist=S.hist.slice(0,80);
   save();if(drawer.classList.contains('on'))renderList();
 }
-let vTok=0;const BACK=[];
+let vTok=0;const ITEMS=[null];let HI=0;
 async function visit(s){
   const tok=++vTok;cur=s;note(s);renderBar();
   if(needsRes(s)&&!s._r){loaderOn();await resolve(s);if(tok!==vTok)return;renderBar()}
   record(s);show(s);
 }
-function openApp(){if(app.classList.contains('on'))return;app.classList.add('on');history.pushState({zap:1},'','#zap');fl.stop()}
+function openApp(){if(app.classList.contains('on'))return;app.classList.add('on');fl.stop()}
+/* cada site vira um passo no histórico: o Voltar do navegador (ou do celular) volta para o site anterior */
+function enter(s){const first=!app.classList.contains('on');openApp();if(first){ITEMS.length=1;HI=0}ITEMS.length=HI+1;ITEMS.push(s);HI=ITEMS.length-1;history.pushState({zap:1,i:HI},'','#zap');visit(s)}
 function closeApp(){app.classList.remove('on');openMenu(false);pop.hidden=spop.hidden=true;for(const f of F)unload(f);face(null);screen.hidden=true;screen.innerHTML='';clearTimeout(loadT);clearTimeout(preT);loader.classList.add('off');fl.geom();fl.start()}
 function wipe(){const w=$('#wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
 function press(){for(const b of $$('.bolt')){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),130)}}
@@ -434,18 +438,18 @@ function zap(e){
   if(e)e.preventDefault();
   const n=next||pick();
   if(!n){toast(tr('tNothing'));return}
-  next=null;press();wipe();pop.hidden=spop.hidden=true;if(cur&&app.classList.contains('on')){BACK.push(cur);if(BACK.length>50)BACK.shift()}
-  setTimeout(()=>{openApp();visit(n);setTimeout(prepNext,60)},160);
+  next=null;press();wipe();pop.hidden=spop.hidden=true;
+  setTimeout(()=>{enter(n);setTimeout(prepNext,60)},160);
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-zap]'))zap(e)});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){openMenu(false);pop.hidden=spop.hidden=true;return}
   if(e.target.closest('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key==='z'||e.key==='Z'||(e.key==='ArrowRight'&&app.classList.contains('on')))zap(e);
-  else if(e.key==='ArrowLeft'&&app.classList.contains('on')&&BACK.length){e.preventDefault();const b=BACK.pop();press();wipe();setTimeout(()=>{visit(b);setTimeout(prepNext,60)},160)}
+  else if(e.key==='ArrowLeft'&&app.classList.contains('on')&&HI>1){e.preventDefault();history.back()}
 });
-addEventListener('popstate',()=>{if(app.classList.contains('on'))closeApp()});
-$('#home').addEventListener('click',()=>{if(location.hash==='#zap')history.back();else closeApp()});
+addEventListener('popstate',e=>{const st=e.state;if(st&&st.zap&&ITEMS[st.i]){openApp();HI=st.i;wipe();visit(ITEMS[st.i]);setTimeout(prepNext,60)}else if(app.classList.contains('on'))closeApp()});
+$('#home').addEventListener('click',()=>{const st=history.state;if(st&&st.zap&&st.i>0)history.go(-st.i);else closeApp()});
 
 function rate(yes){if(!cur)return;const id=cur.id,list=yes?'liked':'disliked',on=!S[list].includes(id);if(keepMeta(cur))S.meta[id]=[https(cur.url),cur.name,cur.src];toggle(list,id,on);if(on)toggle(yes?'disliked':'liked',id,false);save();renderBar();if(drawer.classList.contains('on'))renderList();toast(on?(yes?tr('tMore'):tr('tLess')):tr('tRemoved'));refreshNext()}
 bYes.addEventListener('click',()=>rate(true));bNo.addEventListener('click',()=>rate(false));
@@ -484,7 +488,7 @@ function deep(){
   const h=location.hash;if(!h.startsWith('#go='))return;
   let u='';try{u=decodeURIComponent(h.slice(4))}catch(e){}
   history.replaceState(null,'',location.pathname+location.search);
-  const go=()=>{const s=fromLink(u);if(s){openApp();visit(s);setTimeout(prepNext,300)}else toast(tr('badLink'))};
+  const go=()=>{const s=fromLink(u);if(s){enter(s);setTimeout(prepNext,300)}else toast(tr('badLink'))};
   if(fromLink(u))go();else(dataP||Promise.resolve()).then(go);
 }
 
@@ -506,7 +510,7 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-t]');if(c){toggle('themes',c.dataset.t,!S.themes.includes(c.dataset.t));themesChanged();return}
   const f=e.target.closest('[data-ft]');if(f){const t=f.dataset.ft;if(t==='+'){openMenu(true);return}toggle('themes',t,!S.themes.includes(t));themesChanged();return}
   const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;renderList();return}
-  const g=e.target.closest('[data-go]');if(g){const s=item(g.dataset.go);if(s){openMenu(false);openApp();visit(s);setTimeout(prepNext,60)}return}
+  const g=e.target.closest('[data-go]');if(g){const s=item(g.dataset.go);if(s){openMenu(false);enter(s);setTimeout(prepNext,60)}return}
   const u=e.target.closest('[data-unlike]');if(u){toggle('liked',u.dataset.unlike,false);save();renderList();renderBar()}
 });
 $('#tselT').addEventListener('click',()=>openMenu(true));
@@ -712,6 +716,7 @@ dataP=loadData();
 if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>{for(const r of rs)r.unregister()}).catch(()=>{});
 if(window.caches)caches.keys().then(ks=>{for(const k of ks)caches.delete(k)}).catch(()=>{});
 
+if(location.hash==='#zap')history.replaceState(null,'',location.pathname+location.search);
 applyLang();renderAcc();prepNext();
 loadMine().then(m=>{if(!m)deep()});
 addEventListener('hashchange',()=>{const h=location.hash;if(h.startsWith('#me='))loadMine();else if(h.startsWith('#go='))deep()});
