@@ -32,6 +32,7 @@ jobs:
           curl -sfL "https://$OWNER.github.io/$REPO/ok.json" -o ok.json || rm -f ok.json
           curl -sfL "https://$OWNER.github.io/$REPO/fresh.json" -o prev_fresh.json || rm -f prev_fresh.json
           curl -sfL "https://$OWNER.github.io/$REPO/qa_bad.json" -o prev_qa_bad.json || rm -f prev_qa_bad.json
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/e2e/e2e_report.json" -o prev_e2e.json || rm -f prev_e2e.json
         continue-on-error: true
       - name: Checar quais sites aparecem dentro do Zap!
         run: |

@@ -190,6 +190,14 @@ async def main():
         prev_bad = set(json.load(open("prev_qa_bad.json", encoding="utf-8")).get("ids", []))
     except Exception:
         prev_bad = set()
+    try:  # o que falhou no teste de ponta a ponta de ontem (no site publicado) também sai
+        e2e = json.load(open("prev_e2e.json", encoding="utf-8"))
+        for k in ("desktop", "phone"):
+            for b in e2e.get(k, {}).get("checks", {}).get("shown_bad", []):
+                if b[2] in ("blocked", "bot", "paywall", "consent", "404", "hidden", "nobody"):
+                    prev_bad.add(sid(b[3]))
+    except Exception:
+        pass
     cat = {}
     try:
         txt = open("catalogo.js", encoding="utf-8").read()
