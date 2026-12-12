@@ -3,7 +3,7 @@ window.ZAP_LANGS = [["pt","Português"],["en","English"],["es","Español"],["it"
 window.ZAP_THEMES = ["curioso","ciencia","espaco","natureza","lugares","historia","musica","arte","foto","design","tecnologia","jogos","brinquedo","relaxar","estranho","comida","ler","cinema","web","atualidades","mundo","filosofia","psicologia","misterio","oculto","mitos","series","quadrinhos","esportes","idiomas","maker","astro","magia","sonhos","abandonados","retro","humor"];
 window.ZAP_I18N = {
 pt:{
-  themes:["Curiosidades","Ciência","Espaço","Natureza e bichos","Lugares e mapas","História","Música","Arte","Fotografia","Design","Tecnologia","Jogos","Brinquedos da web","Relaxar","Estranho e engraçado","Comida e bebida","Leitura","Filmes","Web independente","Atualidades","Mundo e culturas","Filosofia","Psicologia e mente","Mistérios e conspirações","Ocultismo e esoterismo","Mitologia e religiões","Séries","Quadrinhos e animes","Esportes","Idiomas e palavras","Faça você mesmo","Horóscopo","Magia","Sonhos","Lugares abandonados","Retrô","Humor"],
+  themes:["Curiosidades","Ciência","Espaço","Natureza e bichos","Lugares e mapas","História","Música","Arte","Fotografia","Design","Tecnologia","Jogos","Brinquedos da web","Relaxar","Estranho","Comida e bebida","Leitura","Filmes","Web independente","Atualidades","Mundo e culturas","Filosofia","Psicologia e mente","Mistérios e conspirações","Ocultismo e esoterismo","Mitologia e religiões","Séries","Quadrinhos e animes","Esportes","Idiomas e palavras","Faça você mesmo","Horóscopo","Magia","Sonhos","Lugares abandonados","Retrô","Humor"],
   hint:"Aperte o Z e caia num site de algum canto do mundo", hintEmpty:"Nada nesses temas. Marque outros lá embaixo.",
   idle:"Aperte o Z e uma novidade da internet abre numa nova aba. Cada Z, um lugar diferente.",
   opened:"Abriu numa nova aba. Volte aqui e diga se curtiu.", last:"Último site que você viu.",
@@ -24,7 +24,7 @@ pt:{
   langNote:{it:"em italiano",pt:"em português"}, zap:"Zap! Ir para outro site", langLabel:"Idioma"
 },
 en:{
-  themes:["Curiosities","Science","Space","Nature & animals","Places & maps","History","Music","Art","Photography","Design","Technology","Games","Web toys","Relax","Weird & funny","Food & drink","Reading","Movies","Indie web","News","World & cultures","Philosophy","Psychology & mind","Mysteries & conspiracies","Occult & esoteric","Myths & religions","TV series","Comics & anime","Sports","Languages & words","DIY & makers","Horoscopes","Magic","Dreams","Abandoned places","Retro","Humor"],
+  themes:["Curiosities","Science","Space","Nature & animals","Places & maps","History","Music","Art","Photography","Design","Technology","Games","Web toys","Relax","Weird","Food & drink","Reading","Movies","Indie web","News","World & cultures","Philosophy","Psychology & mind","Mysteries & conspiracies","Occult & esoteric","Myths & religions","TV series","Comics & anime","Sports","Languages & words","DIY & makers","Horoscopes","Magic","Dreams","Abandoned places","Retro","Humor"],
   hint:"Press Z and land on a site from somewhere in the world", hintEmpty:"Nothing in these topics. Pick others below.",
   idle:"Press Z and something new from the internet opens in a new tab. Every Z, a different place.",
   opened:"Opened in a new tab. Come back and say if you liked it.", last:"The last site you saw.",
@@ -45,7 +45,7 @@ en:{
   langNote:{it:"in Italian",pt:"in Portuguese"}, zap:"Zap! Go to another site", langLabel:"Language"
 },
 es:{
-  themes:["Curiosidades","Ciencia","Espacio","Naturaleza y animales","Lugares y mapas","Historia","Música","Arte","Fotografía","Diseño","Tecnología","Juegos","Juguetes web","Relajarse","Raro y divertido","Comida y bebida","Lectura","Cine","Web independiente","Actualidad","Mundo y culturas","Filosofía","Psicología y mente","Misterios y conspiraciones","Ocultismo y esoterismo","Mitos y religiones","Series","Cómics y anime","Deportes","Idiomas y palabras","Hazlo tú mismo","Horóscopo","Magia","Sueños","Lugares abandonados","Retro","Humor"],
+  themes:["Curiosidades","Ciencia","Espacio","Naturaleza y animales","Lugares y mapas","Historia","Música","Arte","Fotografía","Diseño","Tecnología","Juegos","Juguetes web","Relajarse","Raro","Comida y bebida","Lectura","Cine","Web independiente","Actualidad","Mundo y culturas","Filosofía","Psicología y mente","Misterios y conspiraciones","Ocultismo y esoterismo","Mitos y religiones","Series","Cómics y anime","Deportes","Idiomas y palabras","Hazlo tú mismo","Horóscopo","Magia","Sueños","Lugares abandonados","Retro","Humor"],
   hint:"Pulsa la Z y aterriza en un sitio de cualquier rincón del mundo", hintEmpty:"Nada en estos temas. Elige otros abajo.",
   idle:"Pulsa la Z y una novedad de internet se abre en una pestaña nueva. Cada Z, un lugar distinto.",
   opened:"Se abrió en una pestaña nueva. Vuelve aquí y di si te gustó.", last:"El último sitio que viste.",
@@ -66,7 +66,7 @@ es:{
   langNote:{it:"en italiano",pt:"en portugués"}, zap:"Zap! Ir a otro sitio", langLabel:"Idioma"
 },
 it:{
-  themes:["Curiosità","Scienza","Spazio","Natura e animali","Luoghi e mappe","Storia","Musica","Arte","Fotografia","Design","Tecnologia","Giochi","Giocattoli web","Relax","Strano e divertente","Cibo e bevande","Lettura","Film","Web indipendente","Attualità","Mondo e culture","Filosofia","Psicologia e mente","Misteri e complotti","Occultismo ed esoterismo","Miti e religioni","Serie TV","Fumetti e anime","Sport","Lingue e parole","Fai da te","Oroscopo","Magia","Sogni","Luoghi abbandonati","Retrò","Umorismo"],
+  themes:["Curiosità","Scienza","Spazio","Natura e animali","Luoghi e mappe","Storia","Musica","Arte","Fotografia","Design","Tecnologia","Giochi","Giocattoli web","Relax","Strano","Cibo e bevande","Lettura","Film","Web indipendente","Attualità","Mondo e culture","Filosofia","Psicologia e mente","Misteri e complotti","Occultismo ed esoterismo","Miti e religioni","Serie TV","Fumetti e anime","Sport","Lingue e parole","Fai da te","Oroscopo","Magia","Sogni","Luoghi abbandonati","Retrò","Umorismo"],
   hint:"Premi la Z e atterra su un sito da qualche angolo del mondo", hintEmpty:"Niente in questi temi. Scegline altri qui sotto.",
   idle:"Premi la Z e una novità di internet si apre in una nuova scheda. Ogni Z, un posto diverso.",
   opened:"Si è aperto in una nuova scheda. Torna qui e dimmi se ti è piaciuto.", last:"L'ultimo sito che hai visto.",
@@ -87,7 +87,7 @@ it:{
   langNote:{it:"in italiano",pt:"in portoghese"}, zap:"Zap! Vai a un altro sito", langLabel:"Lingua"
 },
 fr:{
-  themes:["Curiosités","Science","Espace","Nature et animaux","Lieux et cartes","Histoire","Musique","Art","Photographie","Design","Technologie","Jeux","Jouets du web","Se détendre","Bizarre et drôle","Cuisine et boissons","Lecture","Cinéma","Web indépendant","Actualités","Monde et cultures","Philosophie","Psychologie et esprit","Mystères et complots","Occultisme et ésotérisme","Mythes et religions","Séries","BD et animés","Sport","Langues et mots","Fais-le toi-même","Horoscope","Magie","Rêves","Lieux abandonnés","Rétro","Humour"],
+  themes:["Curiosités","Science","Espace","Nature et animaux","Lieux et cartes","Histoire","Musique","Art","Photographie","Design","Technologie","Jeux","Jouets du web","Se détendre","Bizarre","Cuisine et boissons","Lecture","Cinéma","Web indépendant","Actualités","Monde et cultures","Philosophie","Psychologie et esprit","Mystères et complots","Occultisme et ésotérisme","Mythes et religions","Séries","BD et animés","Sport","Langues et mots","Fais-le toi-même","Horoscope","Magie","Rêves","Lieux abandonnés","Rétro","Humour"],
   hint:"Appuie sur le Z et atterris sur un site d'un coin du monde", hintEmpty:"Rien dans ces thèmes. Choisis-en d'autres plus bas.",
   idle:"Appuie sur le Z et une nouveauté d'internet s'ouvre dans un nouvel onglet. À chaque Z, un endroit différent.",
   opened:"Ouvert dans un nouvel onglet. Reviens ici et dis si tu as aimé.", last:"Le dernier site que tu as vu.",
@@ -108,7 +108,7 @@ fr:{
   langNote:{it:"en italien",pt:"en portugais"}, zap:"Zap! Aller sur un autre site", langLabel:"Langue"
 },
 de:{
-  themes:["Kurioses","Wissenschaft","Weltraum","Natur & Tiere","Orte & Karten","Geschichte","Musik","Kunst","Fotografie","Design","Technik","Spiele","Web-Spielzeug","Entspannen","Schräg & lustig","Essen & Trinken","Lesen","Filme","Unabhängiges Web","Nachrichten","Welt & Kulturen","Philosophie","Psychologie & Geist","Mysterien & Verschwörungen","Okkultes & Esoterik","Mythen & Religionen","Serien","Comics & Anime","Sport","Sprachen & Wörter","Selbermachen","Horoskop","Magie","Träume","Verlassene Orte","Retro","Humor"],
+  themes:["Kurioses","Wissenschaft","Weltraum","Natur & Tiere","Orte & Karten","Geschichte","Musik","Kunst","Fotografie","Design","Technik","Spiele","Web-Spielzeug","Entspannen","Schräg","Essen & Trinken","Lesen","Filme","Unabhängiges Web","Nachrichten","Welt & Kulturen","Philosophie","Psychologie & Geist","Mysterien & Verschwörungen","Okkultes & Esoterik","Mythen & Religionen","Serien","Comics & Anime","Sport","Sprachen & Wörter","Selbermachen","Horoskop","Magie","Träume","Verlassene Orte","Retro","Humor"],
   hint:"Drück das Z und lande auf einer Seite irgendwo auf der Welt", hintEmpty:"Nichts in diesen Themen. Wähl unten andere.",
   idle:"Drück das Z und etwas Neues aus dem Internet öffnet sich in einem neuen Tab. Jedes Z ein anderer Ort.",
   opened:"In einem neuen Tab geöffnet. Komm zurück und sag, ob es dir gefällt.", last:"Die letzte Seite, die du gesehen hast.",

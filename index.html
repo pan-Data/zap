@@ -213,6 +213,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
   <div class="dsec dtop"><span class="logo stk">zap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 1.8 4.2 13.6h6.4L9.6 22.2l10.2-13h-6.5z" fill="var(--b)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg></span><button class="x" id="dClose" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dsec" id="accs" hidden><div id="accOut"><button class="gbtn" id="gIn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i="signIn"></span></button><p class="fine" data-i="syncNote"></p></div><div class="row" id="accIn" hidden><span class="who"><span class="av" id="av"></span><span><b id="whoN"></b><small data-i="synced"></small></span></span><button class="ghost" id="gOut" type="button" data-i="signOut"></button></div></div>
   <div class="dsec"><h4 data-i="themesT"></h4><div class="chips" id="chips"></div></div>
+  <div class="dsec"><button class="gbtn" id="myLink" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg><span data-i="myLink"></span></button><p class="fine" data-i="myLinkNote"></p></div>
   <div class="dsec"><div class="row"><span data-i="skip"></span><label class="sw"><input type="checkbox" id="skip"><span></span></label></div></div>
   <div class="dsec"><div class="tabs" role="tablist"><button class="tab" data-tab="L" role="tab" data-i="liked"></button><button class="tab" data-tab="H" role="tab" data-i="hist"></button></div><ul class="list" id="list"></ul></div>
   <div class="dsec"><div class="row"><select class="lsel" id="lang" aria-label="Language"></select><button class="ghost" id="reset" type="button" data-i="reset"></button></div></div>
@@ -378,7 +379,7 @@ function renderBar(){
 function renderChips(){$('#chips').innerHTML=THEMES.map(t=>`<button type="button" class="chip" data-t="${t}" aria-pressed="${S.themes.includes(t)}">${esc(tLabel(t))}</button>`).join('')}
 function renderTsel(){const el=$('#tsel'),n=S.themes.length;el.hidden=!n;if(n){const names=S.themes.map(tLabel);$('#tselT').textContent=names.slice(0,2).join(' · ')+(n>2?` +${n-2}`:'')}$('#tselX').setAttribute('aria-label',tr('clear'))}
 function refreshNext(){prepNext();if(app.classList.contains('on')&&front()._ok)schedPre(500)}
-function themesChanged(){save();renderChips();renderTsel();fl.sync();fl.geom();refreshNext()}
+function themesChanged(){save();renderChips();renderTsel();fl.sync();fl.geom();refreshNext();if(drawer.classList.contains('on'))remy()}
 function card(s){screen.hidden=false;screen.innerHTML=`<div class="card stk"><h3>${esc(s.name)}</h3><p>${esc(host(s.url))}</p><a class="go" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(tr('openThis'))}<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/></svg></a></div>`}
 function show(s){
   screen.hidden=true;screen.innerHTML='';
@@ -455,7 +456,7 @@ function deep(){
 }
 
 /* menu */
-function openMenu(on){drawer.classList.toggle('on',on);drawer.setAttribute('aria-hidden',String(!on));if(on){renderChips();renderList();renderAcc();$('#skip').checked=S.skip}}
+function openMenu(on){drawer.classList.toggle('on',on);drawer.setAttribute('aria-hidden',String(!on));if(on){renderChips();renderList();renderAcc();$('#skip').checked=S.skip;remy()}}
 for(const b of $$('[data-menu]'))b.addEventListener('click',()=>openMenu(!drawer.classList.contains('on')));
 $('#accBtn').addEventListener('click',()=>openMenu(true));
 $('#dClose').addEventListener('click',()=>openMenu(false));
@@ -623,6 +624,29 @@ function renderAcc(){
 $('#gIn').addEventListener('click',signIn);
 $('#gOut').addEventListener('click',()=>{if(fbx)fbx.Au.signOut(fbx.auth)});
 
+/* meu link: temas e curtidas guardados num link, sem precisar de conta */
+const b64e=b=>{let t='';for(let i=0;i<b.length;i++)t+=String.fromCharCode(b[i]);return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=t=>{const r=atob(t.replace(/-/g,'+').replace(/_/g,'/')),b=new Uint8Array(r.length);for(let i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return b};
+const pipe=(b,st)=>new Response(new Blob([b]).stream().pipeThrough(st)).arrayBuffer().then(x=>new Uint8Array(x));
+function myData(){const liked=S.liked.slice(-60),meta=[];for(const k of liked)if(S.meta[k])meta.push({i:k,u:S.meta[k][0],n:S.meta[k][1],s:S.meta[k][2]});return{v:1,themes:S.themes,liked,meta,skip:S.skip}}
+const myBase=()=>`${location.origin}${location.pathname}#me=`;
+let myCache={sig:'',url:''};
+function remy(){const sig=JSON.stringify(myData());if(myCache.sig===sig||!window.CompressionStream)return;pipe(new TextEncoder().encode(sig),new CompressionStream('deflate-raw')).then(b=>{myCache={sig,url:myBase()+'z'+b64e(b)}}).catch(()=>{})}
+function myUrl(){const sig=JSON.stringify(myData());return myCache.sig===sig?myCache.url:myBase()+'j'+b64e(new TextEncoder().encode(sig))}
+$('#myLink').addEventListener('click',()=>{const u=myUrl();if(navigator.share&&matchMedia('(pointer: coarse)').matches){navigator.share({title:'zap',url:u}).catch(()=>{});return}const done=()=>toast(tr('copied'));if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>{if(copyText(u))done()});else if(copyText(u))done()});
+async function loadMine(){
+  const h=location.hash;if(!h.startsWith('#me='))return false;
+  const v=h.slice(4);history.replaceState(null,'',location.pathname+location.search);
+  try{
+    const b=b64d(v.slice(1));let d;
+    if(v[0]==='z')d=JSON.parse(new TextDecoder().decode(await pipe(b,new DecompressionStream('deflate-raw'))));
+    else if(v[0]==='j')d=JSON.parse(new TextDecoder().decode(b));
+    if(!d||typeof d!=='object')throw 0;
+    merge(d);save();if(!app.classList.contains('on')){fl.stop();fl.build();fl.start()}toast(tr('myLoaded'));
+  }catch(e){toast(tr('badLink'))}
+  return true;
+}
+
 function applyLang(){
   T=I18N[L];document.documentElement.lang=L;
   for(const el of $$('[data-i]'))el.textContent=tr(el.dataset.i);
@@ -641,7 +665,8 @@ if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(
 if(window.caches)caches.keys().then(ks=>{for(const k of ks)caches.delete(k)}).catch(()=>{});
 
 applyLang();renderAcc();prepNext();
-deep();
+loadMine().then(m=>{if(!m)deep()});
+addEventListener('hashchange',()=>{const h=location.hash;if(h.startsWith('#me='))loadMine();else if(h.startsWith('#go='))deep()});
 if(!app.classList.contains('on'))fl.start();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fl.relabel();fl.geom()});
 if(FBC)(window.requestIdleCallback||setTimeout)(()=>fbLoad().catch(()=>{}),{timeout:2500});
