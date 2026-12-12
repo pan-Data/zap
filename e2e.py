@@ -42,18 +42,25 @@ async def wait_loaded(page, timeout=12):
     return None
 
 
-async def session(browser, name, ctx_opts, hits, shots):
+async def session(browser, name, ctx_opts, hits, shots, out):
+    """Uma sessão de testes. Se o Playwright cair no meio (acontece com alguns sites cheios de quadros), main() reabre e continua."""
     ctx = await browser.new_context(**ctx_opts)
     pages_opened = []
     ctx.on("page", lambda p: pages_opened.append(p.url))
     page = await ctx.new_page()
-    errors = []
+    errors = out.setdefault("errors", [])
     page.on("pageerror", lambda e: errors.append(str(e)[:200]))
-    out = {"name": name, "checks": {}, "hits": []}
+    first = not out["hits"]
     await page.goto(SITE + "?e2e=" + str(int(time.time())), wait_until="load")
     await page.wait_for_timeout(2800)
-    shots.append((await page.screenshot(type="jpeg", quality=75), f"{name}: capa"))
     c = out["checks"]
+    if first:
+        shots.append((await page.screenshot(type="jpeg", quality=75), f"{name}: capa"))
+    else:
+        await page.evaluate("document.querySelector('.landing .bolt').click()")
+        await page.wait_for_timeout(500)
+        await session_loop(page, name, hits - len(out["hits"]), shots, out)
+        return await finish(page, ctx, pages_opened, out)
     c["chips"] = await page.evaluate("document.querySelectorAll('.fchip.in').length")
     c["chip_overlaps"] = await page.evaluate("""(()=>{const r=[...document.querySelectorAll('.fchip')].map(e=>e.getBoundingClientRect());let o=0;
       for(let i=0;i<r.length;i++)for(let j=i+1;j<r.length;j++){const a=r[i],b=r[j];if(a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom)o++}return o})()""")
@@ -71,8 +78,14 @@ async def session(browser, name, ctx_opts, hits, shots):
     await page.evaluate("document.querySelector('.landing .bolt').click()")
     await page.wait_for_timeout(400)
     c["app_open"] = await page.evaluate("document.querySelector('#app').classList.contains('on')")
-    prev_label = None
-    for i in range(hits):
+    await session_loop(page, name, hits, shots, out)
+    return await finish(page, ctx, pages_opened, out)
+
+
+async def session_loop(page, name, hits, shots, out):
+    prev_label = out["hits"][-1]["label"] if out["hits"] else None
+    for _ in range(hits):
+        i = len(out["hits"])
         t = await wait_loaded(page)
         await page.wait_for_timeout(900)
         st = await frame_state(page)
@@ -85,6 +98,10 @@ async def session(browser, name, ctx_opts, hits, shots):
         prev_label = label
         await page.keyboard.press("z")
         await page.wait_for_timeout(250)
+
+
+async def finish(page, ctx, pages_opened, out):
+    c = out["checks"]
     # voltar para o site anterior e para a capa
     await wait_loaded(page)
     await page.wait_for_timeout(700)
@@ -107,8 +124,8 @@ async def session(browser, name, ctx_opts, hits, shots):
     await page.evaluate("document.querySelector('#home').click()")
     await page.wait_for_timeout(900)
     c["home_returns_to_cover"] = await page.evaluate("!document.querySelector('#app').classList.contains('on')")
-    c["new_tabs_opened"] = len(pages_opened) - 1
-    c["js_errors"] = errors[:10]
+    c["new_tabs_opened"] = c.get("new_tabs_opened", 0) + len(pages_opened) - 1
+    c["js_errors"] = out.get("errors", [])[:10]
     hits_ = out["hits"]
     framed = [h for h in hits_ if "ok" in h]
     c["shown_ok"] = sum(1 for h in framed if h["ok"])
@@ -147,20 +164,33 @@ def sheet(shots, path):
     sh.save(path, quality=82)
 
 
+async def run(name, opts, hits, shots):
+    out = {"name": name, "checks": {}, "hits": [], "crashes": 0}
+    for attempt in range(5):
+        try:
+            async with async_playwright() as p:
+                b = await p.chromium.launch(args=["--disable-dev-shm-usage", "--mute-audio", "--autoplay-policy=user-gesture-required"])
+                await session(b, name, opts(p), hits, shots, out)
+                await b.close()
+                return out
+        except Exception as e:
+            out["crashes"] += 1
+            out.setdefault("crash_msgs", []).append(str(e)[:160])
+            print(name, "— o Playwright caiu, reabrindo:", str(e)[:120])
+    return out
+
+
 async def main():
     shots = []
-    async with async_playwright() as p:
-        b = await p.chromium.launch(args=["--disable-dev-shm-usage", "--mute-audio", "--autoplay-policy=user-gesture-required"])
-        desk = await session(b, "computador", {"viewport": {"width": 1366, "height": 820}, "locale": "pt-BR"}, HITS, shots)
-        phone = await session(b, "celular", {**p.devices["iPhone 13"], "locale": "pt-BR"}, max(10, HITS // 3), shots)
-        await b.close()
+    desk = await run("computador", lambda p: {"viewport": {"width": 1366, "height": 820}, "locale": "pt-BR"}, HITS, shots)
+    phone = await run("celular", lambda p: {**p.devices["iPhone 13"], "locale": "pt-BR"}, max(10, HITS // 3), shots)
     rep = {"date": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "site": SITE, "desktop": desk, "phone": phone}
     json.dump(rep, open("e2e_report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     sheet(shots, "e2e_sheet.jpg")
     for s in (desk, phone):
         c = s["checks"]
-        print(s["name"], "| aparecem:", c["shown_ok"], "| com problema:", len(c["shown_bad"]), "| barra sempre no topo:", c["bar_always_on_top"],
-              "| abas novas:", c["new_tabs_opened"], "| repetidos seguidos:", c["repeats_in_a_row"], "| carregamento mediano:", c["load_median_s"], "s")
+        print(s["name"], "| hits:", len(s["hits"]), "| aparecem:", c.get("shown_ok"), "| com problema:", len(c.get("shown_bad", [])), "| barra sempre no topo:", c.get("bar_always_on_top"),
+              "| abas novas:", c.get("new_tabs_opened"), "| repetidos seguidos:", c.get("repeats_in_a_row"), "| quedas do Playwright:", s.get("crashes"))
 
 
 if __name__ == "__main__":

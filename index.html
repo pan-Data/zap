@@ -207,6 +207,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .pop{position:fixed;top:calc(var(--bar) + var(--sat) + 8px);background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:6px;z-index:95;box-shadow:5px 5px 0 var(--ink);width:240px}
 .pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:500}
 .pop button:hover{background:var(--a)}
+@media(hover:none){.keys{display:none}}
 .pop a{display:block;padding:10px 12px;border-radius:9px;font-size:14px;font-weight:500;text-decoration:none}
 .pop a:hover{background:var(--a)}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;border-radius:12px;border:2.5px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:15px;cursor:pointer;margin-bottom:10px;transition:transform .08s,box-shadow .08s}
@@ -226,18 +227,18 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
   <div class="dsec"><div class="row"><span data-i="skip"></span><label class="sw"><input type="checkbox" id="skip"><span></span></label></div></div>
   <div class="dsec"><div class="tabs" role="tablist"><button class="tab" data-tab="L" role="tab" data-i="liked"></button><button class="tab" data-tab="H" role="tab" data-i="hist"></button></div><ul class="list" id="list"></ul></div>
   <div class="dsec"><div class="row"><select class="lsel" id="lang" aria-label="Language"></select><button class="ghost" id="reset" type="button" data-i="reset"></button></div></div>
-  <div class="dsec"><p class="fine">Every page belongs to its makers. zap just opens the door: news sites and magazines from around the world, YouTube and Vimeo videos, Wikipedia, Kagi Small Web, 512KB Club and xkcd.</p></div>
+  <div class="dsec"><p class="fine keys" data-i="keys"></p><p class="fine">Every page belongs to its makers. zap just opens the door: news sites and magazines from around the world, YouTube and Vimeo videos, Wikipedia, Kagi Small Web, 512KB Club and xkcd.</p></div>
 </aside>
 <div class="pop" id="pop" hidden><button id="pNot" data-i="pNot"></button><button id="pDead" data-i="pDead"></button></div>
 <div class="pop" id="spop" hidden><button id="sNative" data-i="shareVia"></button><button id="sCopy" data-i="copy"></button><a id="sOpen" target="_blank" rel="noopener" data-i="openNew"></a></div>
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
 
-<script src="config.js?v=1797070000"></script>
-<script src="cover.js?v=1797070000"></script>
-<script src="catalogo.js?v=1797070000"></script>
-<script src="i18n.js?v=1797070000"></script>
-<script src="i18n-site.js?v=1797070000"></script>
+<script src="config.js?v=1797072000"></script>
+<script src="cover.js?v=1797072000"></script>
+<script src="catalogo.js?v=1797072000"></script>
+<script src="i18n.js?v=1797072000"></script>
+<script src="i18n-site.js?v=1797072000"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
