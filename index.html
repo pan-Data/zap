@@ -224,11 +224,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
 
-<script src="config.js?v=1797058000"></script>
-<script src="cover.js?v=1797058000"></script>
-<script src="catalogo.js?v=1797058000"></script>
-<script src="i18n.js?v=1797058000"></script>
-<script src="i18n-site.js?v=1797058000"></script>
+<script src="config.js?v=1797062000"></script>
+<script src="cover.js?v=1797062000"></script>
+<script src="catalogo.js?v=1797062000"></script>
+<script src="i18n.js?v=1797062000"></script>
+<script src="i18n-site.js?v=1797062000"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -247,21 +247,22 @@ const WIKI=["en","de","fr","es","it","pt","ru","ja","zh","ar","fa","pl","nl","uk
 const SW={quote:["en","it","pt","es","fr","de","pl","ru","uk","he","cs","fa"],source:["en","it","pt","es","fr","de","pl","ru","zh","ja","he","ar"],wiktionary:["en","fr","it","pt","es","de","ru","pl","nl","sv","fi","el","ja","zh"],voyage:["en","de","fr","it","pt","es","nl","ru","pl","sv","fa","he","zh","uk"]};
 const wl=list=>Math.random()<.5&&list.includes(L)?L:pickOf(list);
 const LIVE={
-  wiki:{tags:['curioso','ler','mundo'],url:()=>`https://${Math.random()<.45?L:pickOf(WIKI)}.wikipedia.org/wiki/Special:Random`,name:'Wikipedia',w:.16},
-  quote:{tags:['ler','filosofia'],url:()=>`https://${wl(SW.quote)}.wikiquote.org/wiki/Special:Random`,name:'Wikiquote',w:.03},
-  source:{tags:['ler','historia'],url:()=>`https://${wl(SW.source)}.wikisource.org/wiki/Special:Random`,name:'Wikisource',w:.03},
-  wiktionary:{tags:['idiomas','curioso'],url:()=>`https://${wl(SW.wiktionary)}.wiktionary.org/wiki/Special:Random`,name:'Wiktionary',w:.02},
-  voyage:{tags:['lugares','mundo'],url:()=>`https://${wl(SW.voyage)}.wikivoyage.org/wiki/Special:Random`,name:'Wikivoyage',w:.03},
-  species:{tags:['natureza','ciencia'],url:()=>'https://species.wikimedia.org/wiki/Special:Random',name:'Wikispecies',w:.02},
-  commons:{tags:['foto','arte'],url:()=>'https://commons.wikimedia.org/wiki/Special:Random/File',name:'Wikimedia Commons',w:.03},
-  wiby:{tags:['web','estranho','curioso','retro'],url:()=>'https://wiby.me/surprise/',name:'Wiby',w:.03},
-  xkcd:{tags:['estranho','ciencia','quadrinhos','humor'],url:()=>'https://c.xkcd.com/random/comic/',name:'xkcd',w:.015}
+  wiki:{tags:['curioso','ler','mundo'],url:()=>`https://${Math.random()<.45?L:pickOf(WIKI)}.wikipedia.org/wiki/Special:Random`,name:'Wikipedia',w:.05},
+  quote:{tags:['ler','filosofia'],url:()=>`https://${wl(SW.quote)}.wikiquote.org/wiki/Special:Random`,name:'Wikiquote',w:.008},
+  source:{tags:['ler','historia'],url:()=>`https://${wl(SW.source)}.wikisource.org/wiki/Special:Random`,name:'Wikisource',w:.008},
+  wiktionary:{tags:['idiomas','curioso'],url:()=>`https://${wl(SW.wiktionary)}.wiktionary.org/wiki/Special:Random`,name:'Wiktionary',w:.006},
+  voyage:{tags:['lugares','mundo'],url:()=>`https://${wl(SW.voyage)}.wikivoyage.org/wiki/Special:Random`,name:'Wikivoyage',w:.012},
+  species:{tags:['natureza','ciencia'],url:()=>'https://species.wikimedia.org/wiki/Special:Random',name:'Wikispecies',w:.004},
+  commons:{tags:['foto','arte'],url:()=>'https://commons.wikimedia.org/wiki/Special:Random/File',name:'Wikimedia Commons',w:.012},
+  wiby:{tags:['web','estranho','curioso','retro'],url:()=>'https://wiby.me/surprise/',name:'Wiby',w:.01},
+  xkcd:{tags:['estranho','ciencia','quadrinhos','humor'],url:()=>'https://c.xkcd.com/random/comic/',name:'xkcd',w:.01}
 };
 /* artigos da Wikipédia por tema: categorias com muitas páginas, sorteadas na hora */
 const WCAT={astro:["Astrology","Chinese_astrology","Divination","Numerology"],magia:["Magic_(supernatural)","Magic_tricks","Grimoires","Ceremonial_magic","Witchcraft","Alchemy"],oculto:["Divination","Numerology","Esotericism","Secret_societies","Alchemy","Ghosts","Superstitions"],sonhos:["Sleep","Lucid_dreams","Mental_states"],abandonados:["Abandoned_buildings_and_structures"],misterio:["Conspiracy_theories","Cryptids","Unexplained_disappearances","Unidentified_people","Secret_societies"],mitos:["Urban_legends","Folklore","Fairies","Dragons","Mythological_objects"],filosofia:["Thought_experiments","Paradoxes","Philosophy_of_mind"],psicologia:["Cognitive_biases","Phobias","Psychological_effects","Optical_illusions"],retro:["Home_video_game_consoles","1990s_fads_and_trends","1980s_fads_and_trends","Video_game_mascots"],humor:["Internet_memes","Practical_jokes","Hoaxes"],estranho:["Hoaxes","Practical_jokes","Cryptids"],comida:["Street_food","Spices","Fermented_foods","Pastries","Desserts"],idiomas:["Constructed_languages","Fictional_languages"],arte:["Art_movements","Street_art"],design:["Typefaces","Calligraphy","Origami"],jogos:["Board_games","Home_video_game_consoles"],musica:["Electronic_musical_instruments","Musical_instruments"],ciencia:["Neuroscience","Optical_illusions","Paradoxes"],maker:["Woodworking","Origami"],tecnologia:["Inventions"],esportes:["Extreme_sports"]};
 const SRCTAGS={web:['web','ler'],tiny:['web','tecnologia']};for(const k in LIVE)SRCTAGS[k]=LIVE[k].tags;
-const srcTags=k=>SRCTAGS[k]||(typeof k==='string'&&k.startsWith('cat:')&&THEMES.includes(k.slice(4))?[k.slice(4),'ler']:null);
-const BASE={sel:.28,web:.28,tiny:.04,cat:.3};
+function srcTags(k){if(SRCTAGS[k])return SRCTAGS[k];if(typeof k!=='string')return null;if(k.startsWith('cat:'))return THEMES.includes(k.slice(4))?[k.slice(4),'ler']:null;if(/^fn?:/.test(k)){const t=k.slice(k.indexOf(':')+1).split(',').filter(x=>THEMES.includes(x));return t.length?t:['curioso']}return null}
+const BASE={sel:.18,web:.07,tiny:.01,cat:.12,fp:.30,fv:.20,fw:.05,fn:.10};
+let FRESH=null;
 const NOFRAME=new Set(['earth.google.com/web','experiments.withgoogle.com','quickdraw.withgoogle.com','teachablemachine.withgoogle.com','artsandculture.google.com','www.nytimes.com/games/wordle','www.flickr.com/explore']);
 const REDE={web:[],tiny:[]},RSET={web:new Set(),tiny:new Set()};let OK=null,dataP=null;
 const KEY='zap.site.v1';
@@ -283,7 +284,7 @@ function item(id){
   return null;
 }
 const keepMeta=s=>s.src!=='sel'&&!s.id.startsWith('live:');
-function noFrame(s){if(S.noframe.includes(s.id))return true;if(s.src==='sel')return NOFRAME.has(s.id)||!/^https:/.test(s.url)||(!!OK&&!OK.sel.has(s.id));if(LIVE[s.src])return !!OK&&OK.live[s.src]===false;return false}
+function noFrame(s){if(S.noframe.includes(s.id))return true;if(s.nf||String(s.src).startsWith('fn:'))return true;if(s.src==='sel')return NOFRAME.has(s.id)||!/^https:/.test(s.url)||(!!OK&&!OK.sel.has(s.id));if(LIVE[s.src])return !!OK&&OK.live[s.src]===false;return false}
 
 /* capa do dia, calma para os temas flutuarem por cima */
 const today=new Date(),P=ZapCover.plan(today),C=P.palette.c,rs=document.documentElement.style;
@@ -299,22 +300,38 @@ function weights(){const Lk={},D={},w={};for(const id of S.liked){const s=item(i
 const tagw=(tags,w)=>tags.reduce((a,t)=>a+(w[t]??1),0)/tags.length;
 const wrand=ws=>{let r=Math.random()*ws.reduce((a,b)=>a+b,0);for(let i=0;i<ws.length;i++){r-=ws[i];if(r<=0)return i}return ws.length-1};
 let cur=null,next=null;
+const FAM={sel:'sel',cat:'wiki',fp:'news',fn:'news',fv:'video',fw:'wiki',web:'small',tiny:'small',wiby:'small',xkcd:'comic',wiki:'wiki',quote:'wiki',source:'wiki',wiktionary:'wiki',voyage:'wiki',species:'wiki',commons:'wiki'};
+const REC=[],RECH=[];
+const famOf=s=>s.fam||FAM[s.src]||(String(s.src).startsWith('cat:')?'wiki':'other');
+const labelOf=s=>s.via||(/youtube/.test(s.url)?'YouTube':/vimeo/.test(s.url)?'Vimeo':host(s.url));
+function note(s){REC.unshift(famOf(s));REC.length=Math.min(REC.length,3);RECH.unshift(labelOf(s));RECH.length=Math.min(RECH.length,12)}
+const prefLang=()=>(S.lang||navigator.language||'en').slice(0,2).toLowerCase();
 function pick(){
-  const th=new Set(S.themes),dis=new Set(S.disliked),br=new Set(S.broken),seen=new Set(S.seen),{w}=weights(),cid=cur?cur.id:'';
+  const th=new Set(S.themes),dis=new Set(S.disliked),br=new Set(S.broken),seen=new Set(S.seen),{w}=weights(),cid=cur?cur.id:'',rh=new Set(RECH),PL=prefLang();
   const okT=tags=>!th.size||tags.some(t=>th.has(t));
-  const pool=CAT.filter(s=>!dis.has(s.id)&&!br.has(s.id)&&okT(s.tags)&&(!S.skip||!noFrame(s)));
-  const fresh=pool.filter(s=>!seen.has(s.id)&&s.id!==cid),opts=[];
-  const cats=[...th].filter(t=>WCAT[t]);
-  if(pool.length)opts.push(['sel',BASE.sel*(fresh.length?1:.35)]);
-  if(cats.length)opts.push(['cat',BASE.cat]);
-  for(const k of ['web','tiny'])if(REDE[k].length&&okT(SRCTAGS[k]))opts.push([k,BASE[k]*tagw(SRCTAGS[k],w)**2]);
-  for(const k of Object.keys(LIVE)){const id='live:'+k,v=LIVE[k];if(!dis.has(id)&&!br.has(id)&&okT(v.tags)&&(!S.skip||!(OK&&OK.live[k]===false)))opts.push([k,v.w*tagw(v.tags,w)**2])}
+  const okF=x=>okT(x.tags)&&!seen.has(x.id)&&!dis.has(x.id)&&!br.has(x.id)&&x.id!==cid&&!rh.has(labelOf(x));
+  const pool=CAT.filter(x=>!dis.has(x.id)&&!br.has(x.id)&&okT(x.tags)&&(!S.skip||!noFrame(x)));
+  const fresh=pool.filter(x=>!seen.has(x.id)&&x.id!==cid&&!rh.has(host(x.url))),opts=[];
+  const cats=[...th].filter(t=>WCAT[t]),FL={};
+  if(FRESH)for(const k of ['p','v','w','s','n'])FL[k]=k==='n'&&S.skip?[]:FRESH[k].filter(okF);
+  const add=(k,wt)=>{const f=FAM[k]||'other',m=REC[0]===f?.06:REC[1]===f?.45:1;if(wt>0)opts.push([k,wt*m])};
+  if(pool.length)add('sel',BASE.sel*(fresh.length?1:.35));
+  if(cats.length)add('cat',BASE.cat);
+  if(FRESH){if(FL.p.length)add('fp',BASE.fp);if(FL.v.length)add('fv',BASE.fv);if(FL.w.length)add('fw',BASE.fw);if(FL.n.length)add('fn',BASE.fn)}
+  for(const k of ['web','tiny'])if((k==='web'&&FL.s&&FL.s.length)||(REDE[k].length&&okT(SRCTAGS[k])))add(k,BASE[k]*tagw(SRCTAGS[k],w)**2);
+  for(const k of Object.keys(LIVE)){const id='live:'+k,v=LIVE[k];if(!dis.has(id)&&!br.has(id)&&okT(v.tags)&&(!S.skip||!(OK&&OK.live[k]===false)))add(k,v.w*tagw(v.tags,w)**2)}
+  const fromList=(list,pl)=>{const mine=list.filter(x=>x.lang===PL),L2=mine.length&&Math.random()<pl?mine:list;return Math.random()<.2?pickOf(L2):L2[wrand(L2.map(x=>tagw(x.tags,w)**2))]};
   while(opts.length){
     const i=wrand(opts.map(o=>o[1])),k=opts[i][0];opts.splice(i,1);
-    if(k==='sel'){const list=fresh.length?fresh:pool.filter(s=>s.id!==cid);if(!list.length)continue;if(Math.random()<.15)return pickOf(list);return list[wrand(list.map(s=>tagw(s.tags,w)**2))]}
-    if(k==='cat'){const t=pickOf(cats),c=pickOf(WCAT[t]);return{id:'live:cat:'+t,url:`https://en.wikipedia.org/wiki/Category:${c}`,name:'Wikipedia',tags:[t,'ler'],src:'cat:'+t,cat:c}}
-    if(k==='web'||k==='tiny'){const R=REDE[k];for(let n=0;n<25;n++){const u=pickOf(R),id=sid(u);if(seen.has(id)||dis.has(id)||br.has(id)||CATBY[id])continue;return{id,url:https(u),name:host(u),tags:SRCTAGS[k],src:k}}continue}
-    return item('live:'+k);
+    if(k==='sel'){const list=fresh.length?fresh:pool.filter(x=>x.id!==cid);if(!list.length)continue;if(Math.random()<.15)return pickOf(list);return list[wrand(list.map(x=>tagw(x.tags,w)**2))]}
+    if(k==='cat'){const t=pickOf(cats),c=pickOf(WCAT[t]);return{id:'live:cat:'+t,url:`https://en.wikipedia.org/wiki/Category:${c}`,name:'Wikipedia',tags:[t,'ler'],src:'cat:'+t,cat:c,fam:'wiki'}}
+    if(k==='fp')return fromList(FL.p,.35);
+    if(k==='fv')return fromList(FL.v,.35);
+    if(k==='fw')return fromList(FL.w,.6);
+    if(k==='fn')return fromList(FL.n,.35);
+    if(k==='web'&&FL.s&&FL.s.length&&Math.random()<.85)return pickOf(FL.s);
+    if(k==='web'||k==='tiny'){const R=REDE[k];for(let n=0;n<25;n++){const u=pickOf(R),id=sid(u);if(seen.has(id)||dis.has(id)||br.has(id)||CATBY[id])continue;return{id,url:https(u),name:host(u),tags:SRCTAGS[k],src:k,fam:'small'}}continue}
+    const it=item('live:'+k);if(it)it.fam=FAM[k]||'other';return it;
   }
   return null;
 }
@@ -371,8 +388,8 @@ async function preload(){
 }
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},2200)}
 function renderBar(){
-  $('#hostT').textContent=cur?host(cur.url):'';
-  if(cur){hostA.href=cur.url;hostA.setAttribute('aria-disabled','false')}else{hostA.removeAttribute('href');hostA.setAttribute('aria-disabled','true')}
+  $('#hostT').textContent=cur?labelOf(cur):'';
+  if(cur){hostA.href=openUrl(cur);hostA.setAttribute('aria-disabled','false')}else{hostA.removeAttribute('href');hostA.setAttribute('aria-disabled','true')}
   for(const b of [bYes,bNo,bShare,bProb])b.disabled=!cur;
   bYes.setAttribute('aria-pressed',String(!!cur&&S.liked.includes(cur.id)));bNo.setAttribute('aria-pressed',String(!!cur&&S.disliked.includes(cur.id)));
 }
@@ -380,7 +397,7 @@ function renderChips(){$('#chips').innerHTML=THEMES.map(t=>`<button type="button
 function renderTsel(){const el=$('#tsel'),n=S.themes.length;el.hidden=!n;if(n){const names=S.themes.map(tLabel);$('#tselT').textContent=names.slice(0,2).join(' · ')+(n>2?` +${n-2}`:'')}$('#tselX').setAttribute('aria-label',tr('clear'))}
 function refreshNext(){prepNext();if(app.classList.contains('on')&&front()._ok)schedPre(500)}
 function themesChanged(){save();renderChips();renderTsel();fl.sync();fl.geom();refreshNext();if(drawer.classList.contains('on'))remy()}
-function card(s){screen.hidden=false;screen.innerHTML=`<div class="card stk"><h3>${esc(s.name)}</h3><p>${esc(host(s.url))}</p><a class="go" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(tr('openThis'))}<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/></svg></a></div>`}
+function card(s){screen.hidden=false;screen.innerHTML=`<div class="card stk"><h3>${esc(s.name)}</h3><p>${esc(labelOf(s))}</p><a class="go" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(tr('openThis'))}<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/></svg></a></div>`}
 function show(s){
   screen.hidden=true;screen.innerHTML='';
   if(noFrame(s)){face(null);unload(front());card(s);clearTimeout(loadT);loader.classList.add('off');schedPre(800);return}
@@ -396,7 +413,7 @@ function record(s){
 }
 let vTok=0;
 async function visit(s){
-  const tok=++vTok;cur=s;renderBar();
+  const tok=++vTok;cur=s;note(s);renderBar();
   if(needsRes(s)&&!s._r){loaderOn();await resolve(s);if(tok!==vTok)return;renderBar()}
   record(s);show(s);
 }
@@ -424,7 +441,7 @@ function rate(yes){if(!cur)return;const id=cur.id,list=yes?'liked':'disliked',on
 bYes.addEventListener('click',()=>rate(true));bNo.addEventListener('click',()=>rate(false));
 function placePop(p,b){const r=b.getBoundingClientRect();p.style.left=Math.max(8,Math.min(r.right-240,innerWidth-248))+'px'}
 bProb.addEventListener('click',e=>{e.stopPropagation();spop.hidden=true;if(!pop.hidden){pop.hidden=true;return}placePop(pop,bProb);pop.hidden=false});
-bShare.addEventListener('click',e=>{e.stopPropagation();pop.hidden=true;if(!spop.hidden){spop.hidden=true;return}if(!cur)return;$('#sNative').hidden=!navigator.share;$('#sOpen').href=cur.url;placePop(spop,bShare);spop.hidden=false});
+bShare.addEventListener('click',e=>{e.stopPropagation();pop.hidden=true;if(!spop.hidden){spop.hidden=true;return}if(!cur)return;$('#sNative').hidden=!navigator.share;$('#sOpen').href=openUrl(cur);placePop(spop,bShare);spop.hidden=false});
 document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!bProb.contains(e.target))pop.hidden=true;if(!spop.hidden&&!spop.contains(e.target)&&!bShare.contains(e.target))spop.hidden=true});
 addEventListener('blur',()=>{pop.hidden=spop.hidden=true});
 $('#pNot').addEventListener('click',()=>{pop.hidden=true;if(!cur)return;if(LIVE[cur.src]||cur.src.startsWith('cat:')){zap();return}toggle('noframe',cur.id,true);save();toast(tr('tNoframe'));if(S.skip)zap();else card(cur)});
@@ -440,9 +457,15 @@ function fromLink(u){
   if(wk&&x.pathname.startsWith('/wiki/')&&!x.search){let n=x.pathname.slice(6);try{n=decodeURIComponent(n)}catch(e){}return{id,url:x.href,name:n.replace(/_/g,' ').replace(/^File:/,''),tags:LIVE[wk].tags,src:wk,_r:true}}
   if(h==='xkcd.com'&&/^\/\d+\/?$/.test(x.pathname)&&!x.search)return{id,url:x.href,name:'xkcd '+x.pathname.replace(/\D/g,''),tags:LIVE.xkcd.tags,src:'xkcd',_r:true};
   for(const k of ['web','tiny'])if(RSET[k].has(id))return{id,url:x.href,name:host(x.href),tags:SRCTAGS[k],src:k};
+  if(FRESH&&FRESH.by[id])return FRESH.by[id];
+  let v=x.href.match(/^https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]{11})/);
+  if(v)return{id,url:x.href,name:'YouTube',via:'YouTube',tags:['curioso'],src:'f:curioso',kind:'v',fam:'video',_r:true};
+  v=x.href.match(/^https:\/\/player\.vimeo\.com\/video\/(\d+)/);
+  if(v)return{id,url:x.href,name:'Vimeo',via:'Vimeo',tags:['cinema'],src:'f:cinema',kind:'v',fam:'video',_r:true};
   return null;
 }
-const shareUrl=s=>fromLink(s.url)?`${location.origin}${location.pathname}#go=${encodeURIComponent(s.url)}`:s.url;
+function openUrl(s){if(s.open)return s.open;let m=s.url.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})/);if(m)return`https://www.youtube.com/watch?v=${m[1]}`;m=s.url.match(/player\.vimeo\.com\/video\/(\d+)/);if(m)return`https://vimeo.com/${m[1]}`;return s.url}
+const shareUrl=s=>fromLink(s.url)?`${location.origin}${location.pathname}#go=${encodeURIComponent(s.url)}`:openUrl(s);
 function copyText(t){try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
 $('#sNative').addEventListener('click',()=>{spop.hidden=true;if(!cur||!navigator.share)return;navigator.share({title:cur.name,text:tr('found'),url:shareUrl(cur)}).catch(()=>{})});
 $('#sCopy').addEventListener('click',()=>{spop.hidden=true;if(!cur)return;const u=shareUrl(cur);const done=()=>toast(tr('copied'));if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>{if(copyText(u))done()});else if(copyText(u))done()});
@@ -657,8 +680,23 @@ function applyLang(){
 }
 
 const loadList=txt=>{let k=null;REDE.web=[];REDE.tiny=[];for(const line of txt.split('\n')){const v=line.trim();if(!v)continue;if(v[0]==='#'){k=v.slice(1);continue}if(REDE[k])REDE[k].push(v.startsWith('http://')?v:'https://'+v)}};
-const loadData=()=>fetch('ok.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.sel)&&Array.isArray(j.web)){OK={sel:new Set(j.sel),live:j.live||{}};REDE.web=j.web.map(u=>'https://'+u);REDE.tiny=(j.tiny||[]).map(u=>'https://'+u);return}return fetch('rede.txt').then(r=>r.ok?r.text():'').then(loadList)}).catch(()=>fetch('rede.txt').then(r=>r.text()).then(loadList).catch(()=>{})).finally(()=>{for(const k of ['web','tiny'])RSET[k]=new Set(REDE[k].map(sid));prepNext()});
-dataP=new Promise(res=>(window.requestIdleCallback||setTimeout)(()=>loadData().finally(res),{timeout:1200}));
+function loadFresh(j){
+  if(!j||!Array.isArray(j.items))return;
+  const F={p:[],v:[],w:[],s:[],n:[],by:{}};
+  for(const r of j.items){
+    if(!Array.isArray(r)||typeof r[0]!=='string'||!/^https:\/\//.test(r[0]))continue;
+    const tags=String(r[3]||'').split(' ').filter(t=>THEMES.includes(t)),k=r[5],tg=tags.length?tags:['curioso'];
+    const x={id:sid(r[0]),url:r[0],name:String(r[1]||host(r[0])).slice(0,160),via:String(r[2]||'').slice(0,60),tags:tg,lang:String(r[4]||''),kind:k,open:typeof r[6]==='string'&&/^https:\/\//.test(r[6])?r[6]:'',src:(k==='n'?'fn:':'f:')+tg.join(','),_r:true};
+    if(k==='v'){x.fam='video';F.v.push(x)}else if(k==='w'){x.fam='wiki';F.w.push(x)}else if(k==='n'){x.fam='news';x.nf=true;F.n.push(x)}else if(tg[0]==='web'){x.fam='small';F.s.push(x)}else{x.fam='news';F.p.push(x)}
+    F.by[x.id]=x;
+  }
+  FRESH=F;
+}
+const loadData=()=>Promise.all([
+  fetch('ok.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.sel)&&Array.isArray(j.web)){OK={sel:new Set(j.sel),live:j.live||{}};REDE.web=j.web.map(u=>'https://'+u);REDE.tiny=(j.tiny||[]).map(u=>'https://'+u);return}return fetch('rede.txt').then(r=>r.ok?r.text():'').then(loadList)}).catch(()=>fetch('rede.txt').then(r=>r.text()).then(loadList).catch(()=>{})),
+  fetch('fresh.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(loadFresh).catch(()=>{})
+]).finally(()=>{for(const k of ['web','tiny'])RSET[k]=new Set(REDE[k].map(sid));prepNext()});
+dataP=loadData();
 
 /* versões antigas guardavam o site no aparelho; isso acaba aqui */
 if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>{for(const r of rs)r.unregister()}).catch(()=>{});

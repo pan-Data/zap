@@ -16,7 +16,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit
 THEMES = set(json.loads(re.search(r"ZAP_THEMES\s*=\s*(\[.*?\])", open("i18n.js", encoding="utf-8").read(), re.S).group(1)))
 NOW = datetime.now(timezone.utc)
 T0 = time.time()
-STATS = {"feeds": {}, "fail": []}
+STATS = {"feeds": {}, "fail": [], "yt_status": {}}
 DROP = re.compile(r"^(utm_|fbclid|gclid|mc_|ref$|ref_src|cmpid|ocid|ito|at_|CMP|dmcid|guccounter|ncid|sr_share|smid)", re.I)
 
 
@@ -101,7 +101,7 @@ async def probe(s, sem, url):
 
 
 # ---------- páginas de feeds ----------
-async def read_feed(s, sem, feed, via, tags, lang, keep=12, days=21):
+async def read_feed(s, sem, feed, via, tags, lang, keep=20, days=30):
     async with sem:
         txt = await get_text(s, feed)
     if not txt:
@@ -139,9 +139,25 @@ async def resolve_handles(s, sem, handles, cache):
     return ids
 
 
+async def yt_feed(s, sem, cid):
+    """O YouTube às vezes recusa quando chegam muitos pedidos juntos: tenta de novo com calma."""
+    urls = ["https://www.youtube.com/feeds/videos.xml?channel_id=" + cid, "https://www.youtube.com/feeds/videos.xml?playlist_id=UU" + cid[2:]]
+    for i in range(4):
+        async with sem:
+            try:
+                async with s.get(urls[i % 2], timeout=aiohttp.ClientTimeout(total=15)) as r:
+                    STATS["yt_status"][str(r.status)] = STATS["yt_status"].get(str(r.status), 0) + 1
+                    if r.status == 200:
+                        return await r.text(errors="replace")
+            except Exception:
+                STATS["yt_status"]["err"] = STATS["yt_status"].get("err", 0) + 1
+            await asyncio.sleep(1.5 + random.random() * 2)
+        await asyncio.sleep(2 * (i + 1))
+    return None
+
+
 async def read_channel(s, sem, h, cid, tags, lang):
-    async with sem:
-        txt = await get_text(s, "https://www.youtube.com/feeds/videos.xml?channel_id=" + cid)
+    txt = await yt_feed(s, sem, cid)
     if not txt:
         STATS["fail"].append(h)
         return []
@@ -262,7 +278,8 @@ async def main():
         handles = [v[0] for v in cfg["videos"]]
         ids = await resolve_handles(s, asyncio.Semaphore(8), handles, prev.get("yt_ids", {}))
         STATS["yt_missing"] = [h for h in handles if h not in ids]
-        chans = await asyncio.gather(*(read_channel(s, sem, h, ids[h], tags_ok(t), l) for h, t, l in cfg["videos"] if h in ids))
+        ysem = asyncio.Semaphore(3)
+        chans = await asyncio.gather(*(read_channel(s, ysem, h, ids[h], tags_ok(t), l) for h, t, l in cfg["videos"] if h in ids))
         vids = [v for c in chans for v in c]
         esem = asyncio.Semaphore(16)
         oks = await asyncio.gather(*(embeddable(s, esem, v["vid"]) for v in vids))
