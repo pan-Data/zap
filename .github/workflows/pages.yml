@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,7 +64,7 @@ jobs:
           fi
         continue-on-error: true
         env:
-          QA_BUDGET: "1500"
+          QA_BUDGET: "2400"
           QA_WORKERS: "8"
       - name: Publicar o relatório dos testes (ramo qa)
         if: hashFiles('qa_report.json') != ''

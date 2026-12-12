@@ -14,6 +14,8 @@ T0 = time.time()
 SB = "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-presentation allow-downloads"
 AL = "fullscreen; encrypted-media; picture-in-picture; clipboard-write; accelerometer; gyroscope"
 HARNESS_URL = "https://pan-data.github.io/zap/__qa.html"
+MOBILE = {"viewport": {"width": 390, "height": 844}, "device_scale_factor": 2, "is_mobile": True, "has_touch": True,
+          "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1"}
 HARNESS = """<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{margin:0;height:100%;background:#fff;overflow:hidden}
 #bar{position:absolute;top:0;left:0;right:0;height:64px;border-bottom:3px solid #111;display:flex;align-items:center;gap:14px;padding:0 16px;font:800 22px system-ui;background:#fff}
@@ -111,7 +113,8 @@ async def new_page(ctx):
     return page
 
 
-async def run_checks(ctx, items, res):
+async def run_checks(ctx, items, res, until, mobile=False):
+    """No celular, aviso de cookies em tela cheia é normal (um toque fecha): só conta o que impede de ver a página."""
     q = asyncio.Queue()
     for it in items:
         q.put_nowait(it)
@@ -119,10 +122,13 @@ async def run_checks(ctx, items, res):
     async def worker():
         page = await new_page(ctx)
         n = 0
-        while not q.empty() and left() > 240:
+        while not q.empty() and time.time() < until:
             it = q.get_nowait()
             try:
-                res[it["id"]] = await check(page, it)
+                r = await check(page, it)
+                if mobile and r[1] == "consent":
+                    r = (True, "ok", r[2])
+                res[it["id"]] = r
             except Exception:
                 res[it["id"]] = (False, "error", 0)
             n += 1
@@ -205,22 +211,33 @@ async def main():
             for u in random.sample(ok.get(k, []), min(n, len(ok.get(k, [])))):
                 items.append({"id": sid("https://" + u), "url": "https://" + u, "label": u.split("/")[0], "kind": "p", "lang": "", "via": u.split("/")[0], "grp": k})
     # o Playwright às vezes cai com sites cheios de quadros: reabre e continua de onde parou
-    res, crashes = {}, 0
-    for attempt in range(5):
-        todo = [it for it in items if it["id"] not in res]
-        if not todo or left() < 300:
-            break
-        try:
-            async with async_playwright() as p:
-                browser = await p.chromium.launch(args=["--disable-dev-shm-usage", "--blink-settings=imagesEnabled=false", "--autoplay-policy=user-gesture-required", "--mute-audio"])
-                ctx = await browser.new_context(viewport={"width": 1280, "height": 800}, locale="en-US", accept_downloads=False)
-                await ctx.route(HARNESS_URL, lambda r: r.fulfill(status=200, content_type="text/html", body=HARNESS))
-                await run_checks(ctx, todo, res)
-                await ctx.close()
-                await browser.close()
-        except Exception as e:
-            crashes += 1
-            print("Playwright caiu, reabrindo:", str(e)[:120])
+    res, mres, crashes = {}, {}, 0
+    args = ["--disable-dev-shm-usage", "--blink-settings=imagesEnabled=false", "--autoplay-policy=user-gesture-required", "--mute-audio"]
+    # 1) computador: tudo  2) celular (iPhone): só as páginas que passaram no computador
+    for phase, opts, dest, until in (("computador", {"viewport": {"width": 1280, "height": 800}}, res, T0 + BUDGET * .58),
+                                     ("celular", MOBILE, mres, T0 + BUDGET - 200)):
+        pool = items if phase == "computador" else [it for it in items if it["kind"] == "p" and res.get(it["id"], (False,))[0]]
+        for attempt in range(5):
+            todo = [it for it in pool if it["id"] not in dest]
+            if not todo or time.time() > until - 30:
+                break
+            try:
+                async with async_playwright() as p:
+                    browser = await p.chromium.launch(args=args)
+                    ctx = await browser.new_context(**opts, locale="en-US", accept_downloads=False)
+                    await ctx.route(HARNESS_URL, lambda r: r.fulfill(status=200, content_type="text/html", body=HARNESS))
+                    await run_checks(ctx, todo, dest, until, mobile=(phase == "celular"))
+                    await ctx.close()
+                    await browser.close()
+            except Exception as e:
+                crashes += 1
+                print("Playwright caiu, reabrindo:", str(e)[:120])
+        print(phase, "testados:", len(dest), f"({round(time.time() - T0)}s)")
+    mobile_bad = 0
+    for i, r in mres.items():
+        if not r[0]:
+            res[i] = (False, "celular-" + r[1], r[2])
+            mobile_bad += 1
     good = [it for it in items if res.get(it["id"], (False,))[0] and it["grp"].startswith("fresh")]
     picks, seen_via, seen_lang = [], set(), Counter()
     random.shuffle(good)
@@ -264,6 +281,7 @@ async def main():
         if not okk and len(fails) < 400:
             fails.append([it["grp"], it["via"], why, it["url"]])
     report = {"date": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "tested": len(res), "passed": len(passed), "crashes": crashes,
+              "mobile_tested": len(mres), "mobile_failed": mobile_bad,
               "untested": len(items) - len(res), "median_secs": sorted(secs)[len(secs) // 2] if secs else None,
               "by_group": by_grp, "by_lang": by_lang, "reasons": reasons,
               "by_via": dict(sorted(by_via.items(), key=lambda kv: -kv[1][0])[:250]), "fails": fails, "shots": [[it["label"], it["url"]] for it in picks]}
