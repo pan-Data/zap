@@ -1,1756 +1,2209 @@
 {
-"pages": [
-[
-"https://feeds.bbci.co.uk/news/world/rss.xml",
-"BBC News",
-"atualidades mundo",
-"en"
-],
-[
-"https://www.theguardian.com/world/rss",
-"The Guardian",
-"atualidades mundo",
-"en"
-],
-[
-"https://www.theguardian.com/science/rss",
-"The Guardian",
-"ciencia",
-"en"
-],
-[
-"https://www.theguardian.com/culture/rss",
-"The Guardian",
-"arte cinema musica",
-"en"
-],
-[
-"https://feeds.npr.org/1001/rss.xml",
-"NPR",
-"atualidades mundo",
-"en"
-],
-[
-"https://feeds.npr.org/1039/rss.xml",
-"NPR Music",
-"musica",
-"en"
-],
-[
-"https://www.aljazeera.com/xml/rss/all.xml",
-"Al Jazeera",
-"atualidades mundo",
-"en"
-],
-[
-"https://rss.dw.com/rdf/rss-en-all",
-"DW",
-"atualidades mundo",
-"en"
-],
-[
-"https://www.france24.com/en/rss",
-"France 24",
-"atualidades mundo",
-"en"
-],
-[
-"https://restofworld.org/feed/latest/",
-"Rest of World",
-"tecnologia mundo",
-"en"
-],
-[
-"https://www.positive.news/feed/",
-"Positive News",
-"atualidades",
-"en"
-],
-[
-"https://www.goodnewsnetwork.org/feed/",
-"Good News Network",
-"atualidades",
-"en"
-],
-[
-"https://g1.globo.com/rss/g1/",
-"g1",
-"atualidades",
-"pt"
-],
-[
-"https://feeds.folha.uol.com.br/emcimadahora/rss091.xml",
-"Folha",
-"atualidades",
-"pt"
-],
-[
-"https://super.abril.com.br/feed/",
-"Superinteressante",
-"ciencia curioso historia",
-"pt"
-],
-[
-"https://tecnoblog.net/feed/",
-"Tecnoblog",
-"tecnologia",
-"pt"
-],
-[
-"https://www.tecmundo.com.br/rss",
-"TecMundo",
-"tecnologia",
-"pt"
-],
-[
-"https://www.ilpost.it/feed/",
-"Il Post",
-"atualidades mundo",
-"it"
-],
-[
-"https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml",
-"ANSA",
-"atualidades",
-"it"
-],
-[
-"https://www.wired.it/feed/rss",
-"Wired Italia",
-"tecnologia ciencia",
-"it"
-],
-[
-"https://www.focus.it/rss",
-"Focus",
-"ciencia curioso",
-"it"
-],
-[
-"https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
-"El País",
-"atualidades mundo",
-"es"
-],
-[
-"https://www.xataka.com/feedburner.xml",
-"Xataka",
-"tecnologia",
-"es"
-],
-[
-"https://www.muyinteresante.com/feed/",
-"Muy Interesante",
-"ciencia curioso",
-"es"
-],
-[
-"https://www.lemonde.fr/rss/une.xml",
-"Le Monde",
-"atualidades mundo",
-"fr"
-],
-[
-"https://www.tagesschau.de/xml/rss2/",
-"tagesschau",
-"atualidades",
-"de"
-],
-[
-"https://www.sciencedaily.com/rss/all.xml",
-"ScienceDaily",
-"ciencia",
-"en"
-],
-[
-"https://phys.org/rss-feed/",
-"Phys.org",
-"ciencia",
-"en"
-],
-[
-"https://www.quantamagazine.org/feed/",
-"Quanta Magazine",
-"ciencia",
-"en"
-],
-[
-"https://nautil.us/feed/",
-"Nautilus",
-"ciencia filosofia ler",
-"en"
-],
-[
-"https://aeon.co/feed.rss",
-"Aeon",
-"filosofia ler psicologia",
-"en"
-],
-[
-"https://psyche.co/feed.rss",
-"Psyche",
-"psicologia filosofia",
-"en"
-],
-[
-"https://theconversation.com/global/articles.atom",
-"The Conversation",
-"ciencia atualidades ler",
-"en"
-],
-[
-"https://bigthink.com/feed/",
-"Big Think",
-"ciencia filosofia",
-"en"
-],
-[
-"https://www.newscientist.com/feed/home/",
-"New Scientist",
-"ciencia",
-"en"
-],
-[
-"https://www.livescience.com/feeds/all",
-"Live Science",
-"ciencia natureza",
-"en"
-],
-[
-"https://www.space.com/feeds/all",
-"Space.com",
-"espaco",
-"en"
-],
-[
-"https://www.nasa.gov/feed/",
-"NASA",
-"espaco ciencia",
-"en"
-],
-[
-"https://earthsky.org/feed/",
-"EarthSky",
-"espaco natureza",
-"en"
-],
-[
-"https://www.universetoday.com/feed/",
-"Universe Today",
-"espaco",
-"en"
-],
-[
-"https://www.smithsonianmag.com/rss/latest_articles/",
-"Smithsonian",
-"historia ciencia curioso",
-"en"
-],
-[
-"https://www.popsci.com/feed/",
-"Popular Science",
-"ciencia tecnologia",
-"en"
-],
-[
-"https://newatlas.com/index.rss",
-"New Atlas",
-"tecnologia ciencia design",
-"en"
-],
-[
-"https://feeds.arstechnica.com/arstechnica/index",
-"Ars Technica",
-"tecnologia ciencia",
-"en"
-],
-[
-"https://www.theverge.com/rss/index.xml",
-"The Verge",
-"tecnologia",
-"en"
-],
-[
-"https://www.wired.com/feed/rss",
-"WIRED",
-"tecnologia ciencia",
-"en"
-],
-[
-"https://techcrunch.com/feed/",
-"TechCrunch",
-"tecnologia",
-"en"
-],
-[
-"https://www.engadget.com/rss.xml",
-"Engadget",
-"tecnologia",
-"en"
-],
-[
-"https://www.technologyreview.com/feed/",
-"MIT Technology Review",
-"tecnologia ciencia",
-"en"
-],
-[
-"https://www.404media.co/rss/",
-"404 Media",
-"tecnologia web",
-"en"
-],
-[
-"https://hackaday.com/blog/feed/",
-"Hackaday",
-"maker tecnologia",
-"en"
-],
-[
-"https://makezine.com/feed/",
-"Make:",
-"maker",
-"en"
-],
-[
-"https://news.ycombinator.com/rss",
-"Hacker News",
-"tecnologia web curioso",
-"en"
-],
-[
-"https://lobste.rs/rss",
-"Lobsters",
-"tecnologia web",
-"en"
-],
-[
-"https://www.thisiscolossal.com/feed/",
-"Colossal",
-"arte design foto",
-"en"
-],
-[
-"https://kottke.org/main/index.xml",
-"kottke.org",
-"curioso web",
-"en"
-],
-[
-"https://www.openculture.com/feed",
-"Open Culture",
-"curioso ler historia",
-"en"
-],
-[
-"https://www.designboom.com/feed/",
-"designboom",
-"design arte",
-"en"
-],
-[
-"https://www.dezeen.com/feed/",
-"Dezeen",
-"design",
-"en"
-],
-[
-"https://feeds.feedburner.com/Archdaily",
-"ArchDaily",
-"design lugares",
-"en"
-],
-[
-"https://hyperallergic.com/feed/",
-"Hyperallergic",
-"arte",
-"en"
-],
-[
-"https://www.itsnicethat.com/rss",
-"It's Nice That",
-"design arte",
-"en"
-],
-[
-"https://www.creativebloq.com/feeds/all",
-"Creative Bloq",
-"design arte",
-"en"
-],
-[
-"https://www.booooooom.com/feed/",
-"Booooooom",
-"arte foto",
-"en"
-],
-[
-"https://petapixel.com/feed/",
-"PetaPixel",
-"foto",
-"en"
-],
-[
-"https://www.atlasobscura.com/feeds/latest",
-"Atlas Obscura",
-"lugares estranho curioso",
-"en"
-],
-[
-"https://www.mentalfloss.com/rss.xml",
-"Mental Floss",
-"curioso historia",
-"en"
-],
-[
-"https://publicdomainreview.org/rss.xml",
-"The Public Domain Review",
-"historia arte ler",
-"en"
-],
-[
-"https://www.messynessychic.com/feed/",
-"Messy Nessy Chic",
-"historia curioso estranho",
-"en"
-],
-[
-"https://www.amusingplanet.com/feeds/posts/default",
-"Amusing Planet",
-"lugares estranho",
-"en"
-],
-[
-"https://www.futilitycloset.com/feed/",
-"Futility Closet",
-"curioso historia",
-"en"
-],
-[
-"https://www.themarginalian.org/feed/",
-"The Marginalian",
-"filosofia ler arte",
-"en"
-],
-[
-"https://lithub.com/feed/",
-"Literary Hub",
-"ler",
-"en"
-],
-[
-"https://daily.jstor.org/feed/",
-"JSTOR Daily",
-"historia ciencia ler",
-"en"
-],
-[
-"https://laughingsquid.com/feed/",
-"Laughing Squid",
-"estranho humor curioso",
-"en"
-],
-[
-"https://boingboing.net/feed",
-"Boing Boing",
-"curioso estranho",
-"en"
-],
-[
-"https://www.neatorama.com/feed",
-"Neatorama",
-"curioso estranho humor",
-"en"
-],
-[
-"https://www.vintag.es/feeds/posts/default",
-"Vintage Everyday",
-"retro historia foto",
-"en"
-],
-[
-"https://www.timeextension.com/feeds/latest",
-"Time Extension",
-"retro jogos",
-"en"
-],
-[
-"https://www.eater.com/rss/index.xml",
-"Eater",
-"comida",
-"en"
-],
-[
-"https://www.bonappetit.com/feed/rss",
-"Bon Appétit",
-"comida",
-"en"
-],
-[
-"https://www.rockpapershotgun.com/feed",
-"Rock Paper Shotgun",
-"jogos",
-"en"
-],
-[
-"https://www.polygon.com/rss/index.xml",
-"Polygon",
-"jogos cinema series",
-"en"
-],
-[
-"https://kotaku.com/rss",
-"Kotaku",
-"jogos",
-"en"
-],
-[
-"https://www.pcgamer.com/rss/",
-"PC Gamer",
-"jogos",
-"en"
-],
-[
-"https://www.stereogum.com/feed/",
-"Stereogum",
-"musica",
-"en"
-],
-[
-"https://daily.bandcamp.com/feed",
-"Bandcamp Daily",
-"musica",
-"en"
-],
-[
-"https://www.indiewire.com/feed/",
-"IndieWire",
-"cinema series",
-"en"
-],
-[
-"https://www.slashfilm.com/feed/",
-"/Film",
-"cinema series",
-"en"
-],
-[
-"https://www.vulture.com/rss/index.xml",
-"Vulture",
-"series cinema",
-"en"
-],
-[
-"https://www.animenewsnetwork.com/news/rss.xml",
-"Anime News Network",
-"quadrinhos series",
-"en"
-],
-[
-"https://www.cbr.com/feed/",
-"CBR",
-"quadrinhos cinema",
-"en"
-],
-[
-"https://www.psypost.org/feed/",
-"PsyPost",
-"psicologia ciencia",
-"en"
-],
-[
-"https://dailynous.com/feed/",
-"Daily Nous",
-"filosofia",
-"en"
-],
-[
-"https://languagelog.ldc.upenn.edu/nll/?feed=rss2",
-"Language Log",
-"idiomas",
-"en"
-],
-[
-"https://mysteriousuniverse.org/feed/",
-"Mysterious Universe",
-"misterio estranho",
-"en"
-],
-[
-"https://www.ancient-origins.net/rss.xml",
-"Ancient Origins",
-"misterio historia mitos",
-"en"
-],
-[
-"https://www.theblackvault.com/documentarchive/feed/",
-"The Black Vault",
-"misterio",
-"en"
-],
-[
-"https://astrostyle.com/feed/",
-"Astrostyle",
-"astro",
-"en"
-],
-[
-"https://xkcd.com/rss.xml",
-"xkcd",
-"quadrinhos humor ciencia",
-"en"
-],
-[
-"https://www.smbc-comics.com/comic/rss",
-"SMBC",
-"quadrinhos humor",
-"en"
-],
-[
-"https://theoatmeal.com/feed/rss",
-"The Oatmeal",
-"quadrinhos humor",
-"en"
-],
-[
-"https://clickhole.com/feed/",
-"ClickHole",
-"humor estranho",
-"en"
-],
-[
-"https://reductress.com/feed/",
-"Reductress",
-"humor",
-"en"
-],
-[
-"https://www.mcsweeneys.net/feed",
-"McSweeney's",
-"humor ler",
-"en"
-],
-[
-"https://feeds.bbci.co.uk/sport/rss.xml",
-"BBC Sport",
-"esportes",
-"en"
-],
-[
-"https://www.theguardian.com/sport/rss",
-"The Guardian",
-"esportes",
-"en"
-],
-[
-"https://www.creativeboom.com/feed/",
-"Creative Boom",
-"design arte",
-"en"
-],
-[
-"https://design-milk.com/feed/",
-"Design Milk",
-"design",
-"en"
-],
-[
-"https://www.yankodesign.com/feed/",
-"Yanko Design",
-"design tecnologia",
-"en"
-],
-[
-"https://mymodernmet.com/feed/",
-"My Modern Met",
-"arte foto design",
-"en"
-],
-[
-"https://twistedsifter.com/feed/",
-"TwistedSifter",
-"curioso foto estranho",
-"en"
-],
-[
-"https://waitbutwhy.com/feed",
-"Wait But Why",
-"curioso ciencia filosofia",
-"en"
-],
-[
-"https://fs.blog/feed/",
-"Farnam Street",
-"psicologia filosofia ler",
-"en"
-],
-[
-"https://hakaimagazine.com/feed/",
-"Hakai Magazine",
-"natureza ciencia",
-"en"
-],
-[
-"https://undark.org/feed/",
-"Undark",
-"ciencia",
-"en"
-],
-[
-"https://grist.org/feed/",
-"Grist",
-"natureza atualidades",
-"en"
-],
-[
-"https://austinkleon.com/feed/",
-"Austin Kleon",
-"arte ler",
-"en"
-],
-[
-"https://daringfireball.net/feeds/main",
-"Daring Fireball",
-"tecnologia",
-"en"
-],
-[
-"https://pluralistic.net/feed/",
-"Pluralistic",
-"tecnologia web",
-"en"
-],
-[
-"https://www.centauri-dreams.org/feed/",
-"Centauri Dreams",
-"espaco ciencia",
-"en"
-],
-[
-"https://astrobites.org/feed/",
-"Astrobites",
-"espaco ciencia",
-"en"
-],
-[
-"https://skyandtelescope.org/feed/",
-"Sky & Telescope",
-"espaco",
-"en"
-],
-[
-"https://aquariumdrunkard.com/feed/",
-"Aquarium Drunkard",
-"musica",
-"en"
-],
-[
-"https://thequietus.com/feed/",
-"The Quietus",
-"musica",
-"en"
-],
-[
-"https://www.rogerebert.com/feed",
-"RogerEbert.com",
-"cinema series",
-"en"
-],
-[
-"https://lwlies.com/feed/",
-"Little White Lies",
-"cinema",
-"en"
-],
-[
-"https://filmschoolrejects.com/feed/",
-"Film School Rejects",
-"cinema series",
-"en"
-],
-[
-"https://www.gamedeveloper.com/rss.xml",
-"Game Developer",
-"jogos design",
-"en"
-],
-[
-"https://www.eurogamer.net/feed",
-"Eurogamer",
-"jogos",
-"en"
-],
-[
-"https://www.siliconera.com/feed/",
-"Siliconera",
-"jogos quadrinhos",
-"en"
-],
-[
-"https://smittenkitchen.com/feed/",
-"Smitten Kitchen",
-"comida",
-"en"
-],
-[
-"https://www.budgetbytes.com/feed/",
-"Budget Bytes",
-"comida",
-"en"
-],
-[
-"https://www.101cookbooks.com/feed",
-"101 Cookbooks",
-"comida",
-"en"
-],
-[
-"https://www.justonecookbook.com/feed/",
-"Just One Cookbook",
-"comida mundo",
-"en"
-],
-[
-"https://www.nomadicmatt.com/feed/",
-"Nomadic Matt",
-"lugares mundo",
-"en"
-],
-[
-"https://greatergood.berkeley.edu/site/rss/articles",
-"Greater Good",
-"psicologia",
-"en"
-],
-[
-"https://existentialcomics.com/rss.xml",
-"Existential Comics",
-"humor filosofia quadrinhos",
-"en"
-],
-[
-"https://poorlydrawnlines.com/feed/",
-"Poorly Drawn Lines",
-"humor quadrinhos",
-"en"
-],
-[
-"https://www.abandonedspaces.com/feed",
-"Abandoned Spaces",
-"abandonados lugares",
-"en"
-],
-[
-"https://www.urbanghostsmedia.com/feed/",
-"Urban Ghosts",
-"abandonados lugares",
-"en"
-],
-[
-"https://defector.com/feed",
-"Defector",
-"esportes",
-"en"
-],
-[
-"https://hypeness.com.br/feed/",
-"Hypeness",
-"curioso arte",
-"pt"
-],
-[
-"https://jovemnerd.com.br/feed/",
-"Jovem Nerd",
-"cinema series jogos",
-"pt"
-],
-[
-"https://canaltech.com.br/rss/",
-"Canaltech",
-"tecnologia",
-"pt"
-],
-[
-"https://olhardigital.com.br/feed/",
-"Olhar Digital",
-"tecnologia ciencia",
-"pt"
-],
-[
-"https://piaui.folha.uol.com.br/feed/",
-"Revista piauí",
-"atualidades ler",
-"pt"
-],
-[
-"https://www.geopop.it/feed/",
-"Geopop",
-"ciencia curioso",
-"it"
-],
-[
-"https://www.iltascabile.com/feed/",
-"Il Tascabile",
-"ler ciencia arte",
-"it"
-],
-[
-"https://www.artribune.com/feed/",
-"Artribune",
-"arte",
-"it"
-],
-[
-"https://www.yorokobu.es/feed/",
-"Yorokobu",
-"design arte curioso",
-"es"
-],
-[
-"https://hipertextual.com/feed",
-"Hipertextual",
-"tecnologia ciencia",
-"es"
-],
-[
-"https://www.jotdown.es/feed/",
-"Jot Down",
-"ler arte",
-"es"
-],
-[
-"https://www.japantimes.co.jp/feed/",
-"The Japan Times",
-"atualidades mundo",
-"en"
-],
-[
-"https://japantoday.com/feed",
-"Japan Today",
-"atualidades mundo",
-"en"
-],
-[
-"https://www.spoon-tamago.com/feed/",
-"Spoon & Tamago",
-"design arte mundo",
-"en"
-],
-[
-"https://www.tokyoweekender.com/feed/",
-"Tokyo Weekender",
-"lugares mundo",
-"en"
-],
-[
-"https://feeds.feedburner.com/ScrollinArticles.rss",
-"Scroll.in",
-"atualidades mundo",
-"en"
-],
-[
-"https://thewire.in/rss",
-"The Wire",
-"atualidades mundo",
-"en"
-],
-[
-"https://www.thehindu.com/news/international/feeder/default.rss",
-"The Hindu",
-"atualidades mundo",
-"en"
-],
-[
-"https://www.dailymaverick.co.za/dmrss/",
-"Daily Maverick",
-"atualidades mundo",
-"en"
-],
-[
-"https://mg.co.za/feed/",
-"Mail & Guardian",
-"atualidades mundo",
-"en"
-],
-[
-"https://africasacountry.com/feed",
-"Africa Is a Country",
-"mundo ler",
-"en"
-],
-[
-"https://www.premiumtimesng.com/feed",
-"Premium Times",
-"atualidades mundo",
-"en"
-],
-[
-"https://www.infobae.com/arc/outboundfeeds/rss/",
-"Infobae",
-"atualidades mundo",
-"es"
-],
-[
-"https://www.clarin.com/rss/lo-ultimo/",
-"Clarín",
-"atualidades",
-"es"
-],
-[
-"https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
-"La Nación",
-"atualidades",
-"es"
-],
-[
-"https://www.eltiempo.com/rss/colombia.xml",
-"El Tiempo",
-"atualidades",
-"es"
-],
-[
-"https://www.animalpolitico.com/feed",
-"Animal Político",
-"atualidades",
-"es"
-],
-[
-"https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
-"Agência Brasil",
-"atualidades",
-"pt"
-],
-[
-"https://revistapesquisa.fapesp.br/feed/",
-"Pesquisa FAPESP",
-"ciencia",
-"pt"
-],
-[
-"https://www.intercept.com.br/feed/",
-"The Intercept Brasil",
-"atualidades",
-"pt"
-],
-[
-"https://www.publico.pt/rss",
-"Público",
-"atualidades mundo",
-"pt"
-],
-[
-"https://observador.pt/feed/",
-"Observador",
-"atualidades",
-"pt"
-],
-[
-"https://www.abc.net.au/news/feed/2942460/rss.xml",
-"ABC News Australia",
-"atualidades mundo",
-"en"
-],
-[
-"https://www.rnz.co.nz/rss/national.xml",
-"RNZ",
-"atualidades mundo",
-"en"
-],
-[
-"https://thespinoff.co.nz/feed",
-"The Spinoff",
-"atualidades curioso",
-"en"
-],
-[
-"https://www.cbc.ca/webfeed/rss/rss-topstories",
-"CBC",
-"atualidades mundo",
-"en"
-],
-[
-"https://thewalrus.ca/feed/",
-"The Walrus",
-"ler atualidades",
-"en"
-],
-[
-"https://www.euronews.com/rss",
-"Euronews",
-"atualidades mundo",
-"en"
-],
-[
-"https://www.thelocal.it/feeds/rss.php",
-"The Local Italy",
-"atualidades lugares",
-"en"
-],
-[
-"https://meduza.io/rss/en/all",
-"Meduza",
-"atualidades mundo",
-"en"
-],
-[
-"https://kyivindependent.com/news-archive/rss/",
-"The Kyiv Independent",
-"atualidades mundo",
-"en"
-],
-[
-"https://notesfrompoland.com/feed/",
-"Notes from Poland",
-"atualidades mundo",
-"en"
-],
-[
-"https://balkaninsight.com/feed/",
-"Balkan Insight",
-"atualidades mundo",
-"en"
-],
-[
-"https://www.eldiario.es/rss/",
-"elDiario.es",
-"atualidades",
-"es"
-],
-[
-"https://www.20minutos.es/rss/",
-"20minutos",
-"atualidades",
-"es"
-],
-[
-"https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406",
-"Spektrum",
-"ciencia",
-"de"
-],
-[
-"https://www.heise.de/rss/heise-atom.xml",
-"heise",
-"tecnologia",
-"de"
-],
-[
-"https://rss.golem.de/rss.php?feed=RSS2.0",
-"Golem",
-"tecnologia",
-"de"
-],
-[
-"https://www.numerama.com/feed/",
-"Numerama",
-"tecnologia ciencia",
-"fr"
-],
-[
-"https://legrandcontinent.eu/fr/feed/",
-"Le Grand Continent",
-"atualidades mundo",
-"fr"
-],
-[
-"https://www.valigiablu.it/feed/",
-"Valigia Blu",
-"atualidades",
-"it"
-],
-[
-"https://www.linkiesta.it/feed/",
-"Linkiesta",
-"atualidades",
-"it"
-],
-[
-"https://www.middleeasteye.net/rss",
-"Middle East Eye",
-"atualidades mundo",
-"en"
-],
-[
-"https://www.al-monitor.com/rss",
-"Al-Monitor",
-"atualidades mundo",
-"en"
-],
-[
-"https://coconuts.co/feed/",
-"Coconuts",
-"mundo curioso",
-"en"
-],
-[
-"https://www.rappler.com/feed/",
-"Rappler",
-"atualidades mundo",
-"en"
-],
-[
-"https://thediplomat.com/feed/",
-"The Diplomat",
-"atualidades mundo",
-"en"
-],
-[
-"https://www.channelnewsasia.com/rssfeeds/8395986",
-"CNA",
-"atualidades mundo",
-"en"
-],
-[
-"https://globalvoices.org/feed/",
-"Global Voices",
-"mundo atualidades",
-"en"
-],
-[
-"https://pt.globalvoices.org/feed/",
-"Global Voices",
-"mundo atualidades",
-"pt"
-],
-[
-"https://es.globalvoices.org/feed/",
-"Global Voices",
-"mundo atualidades",
-"es"
-],
-[
-"https://knowablemagazine.org/rss",
-"Knowable Magazine",
-"ciencia",
-"en"
-],
-[
-"https://eos.org/feed",
-"Eos",
-"ciencia natureza",
-"en"
-],
-[
-"https://news.mongabay.com/feed/",
-"Mongabay",
-"natureza mundo",
-"en"
-],
-[
-"https://www.earth.com/feed/",
-"Earth.com",
-"natureza ciencia",
-"en"
-]
-],
-"videos": [
-[
-"@kurzgesagt",
-"ciencia espaco",
-"en"
-],
-[
-"@veritasium",
-"ciencia",
-"en"
-],
-[
-"@Vsauce",
-"curioso ciencia",
-"en"
-],
-[
-"@TEDEd",
-"curioso ler historia",
-"en"
-],
-[
-"@TED",
-"curioso ciencia",
-"en"
-],
-[
-"@Vox",
-"atualidades mundo",
-"en"
-],
-[
-"@smartereveryday",
-"ciencia maker",
-"en"
-],
-[
-"@3blue1brown",
-"ciencia",
-"en"
-],
-[
-"@numberphile",
-"ciencia",
-"en"
-],
-[
-"@MarkRober",
-"ciencia maker",
-"en"
-],
-[
-"@TomScottGo",
-"curioso lugares",
-"en"
-],
-[
-"@NileRed",
-"ciencia estranho",
-"en"
-],
-[
-"@minutephysics",
-"ciencia",
-"en"
-],
-[
-"@CGPGrey",
-"curioso historia",
-"en"
-],
-[
-"@RealEngineering",
-"tecnologia",
-"en"
-],
-[
-"@Wendoverproductions",
-"mundo tecnologia",
-"en"
-],
-[
-"@johnnyharris",
-"mundo atualidades",
-"en"
-],
-[
-"@PolyMatter",
-"mundo",
-"en"
-],
-[
-"@SciShow",
-"ciencia",
-"en"
-],
-[
-"@crashcourse",
-"historia ciencia",
-"en"
-],
-[
-"@NASA",
-"espaco",
-"en"
-],
-[
-"@pbsspacetime",
-"espaco ciencia",
-"en"
-],
-[
-"@eons",
-"natureza historia",
-"en"
-],
-[
-"@BBCEarth",
-"natureza",
-"en"
-],
-[
-"@NatGeo",
-"natureza lugares",
-"en"
-],
-[
-"@TheB1M",
-"design tecnologia",
-"en"
-],
-[
-"@PracticalEngineeringChannel",
-"tecnologia maker",
-"en"
-],
-[
-"@StuffMadeHere",
-"maker",
-"en"
-],
-[
-"@tested",
-"maker",
-"en"
-],
-[
-"@WIRED",
-"tecnologia curioso",
-"en"
-],
-[
-"@mkbhd",
-"tecnologia",
-"en"
-],
-[
-"@Fireship",
-"tecnologia web",
-"en"
-],
-[
-"@bonappetit",
-"comida",
-"en"
-],
-[
-"@babishculinaryuniverse",
-"comida",
-"en"
-],
-[
-"@MarkWiens",
-"comida lugares",
-"en"
-],
-[
-"@nprmusic",
-"musica",
-"en"
-],
-[
-"@COLORSxSTUDIOS",
-"musica",
-"en"
-],
-[
-"@KEXP",
-"musica",
-"en"
-],
-[
-"@Polyphonic",
-"musica",
-"en"
-],
-[
-"@andrewhuang",
-"musica",
-"en"
-],
-[
-"@Nerdwriter1",
-"cinema arte",
-"en"
-],
-[
-"@LessonsfromtheScreenplay",
-"cinema",
-"en"
-],
-[
-"@CinemaTherapyShow",
-"cinema psicologia",
-"en"
-],
-[
-"@GreatArtExplained",
-"arte",
-"en"
-],
-[
-"@theschooloflifetv",
-"psicologia filosofia",
-"en"
-],
-[
-"@PhilosophyTube",
-"filosofia",
-"en"
-],
-[
-"@wisecrack",
-"filosofia cinema",
-"en"
-],
-[
-"@Psych2go",
-"psicologia sonhos",
-"en"
-],
-[
-"@LEMMiNO",
-"misterio",
-"en"
-],
-[
-"@Nexpo",
-"misterio estranho",
-"en"
-],
-[
-"@Thoughty2",
-"curioso misterio",
-"en"
-],
-[
-"@TheEsotericaChannel",
-"oculto magia filosofia",
-"en"
-],
-[
-"@ChrisRamsay52",
-"magia",
-"en"
-],
-[
-"@TheAstrologyPodcast",
-"astro",
-"en"
-],
-[
-"@OverlySarcasticProductions",
-"mitos historia",
-"en"
-],
-[
-"@SimpleHistory",
-"historia",
-"en"
-],
-[
-"@BrightSunFilms",
-"abandonados lugares",
-"en"
-],
-[
-"@ExploringwithJosh",
-"abandonados",
-"en"
-],
-[
-"@Defunctland",
-"retro abandonados",
-"en"
-],
-[
-"@LGR",
-"retro tecnologia",
-"en"
-],
-[
-"@Techmoan",
-"retro tecnologia",
-"en"
-],
-[
-"@The8BitGuy",
-"retro tecnologia",
-"en"
-],
-[
-"@OddityArchive",
-"retro estranho",
-"en"
-],
-[
-"@GMTK",
-"jogos design",
-"en"
-],
-[
-"@NoclipDocs",
-"jogos",
-"en"
-],
-[
-"@PeopleMakeGames",
-"jogos",
-"en"
-],
-[
-"@secretbase",
-"esportes",
-"en"
-],
-[
-"@Langfocus",
-"idiomas",
-"en"
-],
-[
-"@NativLang",
-"idiomas historia",
-"en"
-],
-[
-"@RyanGeorge",
-"humor",
-"en"
-],
-[
-"@astrumspace",
-"espaco",
-"en"
-],
-[
-"@CoolWorldsLab",
-"espaco",
-"en"
-],
-[
-"@drewbinsky",
-"lugares mundo",
-"en"
-],
-[
-"@ManualdoMundo",
-"ciencia maker",
-"pt"
-],
-[
-"@CienciaTodoDia",
-"ciencia",
-"pt"
-],
-[
-"@nerdologia",
-"ciencia cinema",
-"pt"
-],
-[
-"@canalnostalgia",
-"retro historia",
-"pt"
-],
-[
-"@SpaceToday",
-"espaco",
-"pt"
-],
-[
-"@BuenasIdeias",
-"historia",
-"pt"
-],
-[
-"@MinutosPsiquicos",
-"psicologia",
-"pt"
-],
-[
-"@geopop",
-"ciencia mundo",
-"it"
-],
-[
-"@BarbascuraX",
-"natureza ciencia",
-"it"
-],
-[
-"@NovaLectio",
-"historia",
-"it"
-],
-[
-"@QuantumFracture",
-"ciencia",
-"es"
-],
-[
-"@CdeCiencia",
-"ciencia",
-"es"
-],
-[
-"@DateunVoltio",
-"ciencia tecnologia",
-"es"
-],
-[
-"@lahiperactina",
-"natureza ciencia",
-"es"
-],
-[
-"@Academiaplay",
-"historia",
-"es"
-],
-[
-"@ScienceEtonnante",
-"ciencia",
-"fr"
-],
-[
-"@maiLab",
-"ciencia",
-"de"
-],
-[
-"@AbroadinJapan",
-"lugares mundo",
-"en"
-],
-[
-"@Mrwhosetheboss",
-"tecnologia",
-"en"
-],
-[
-"@WODEMAYA",
-"lugares mundo",
-"en"
-],
-[
-"@luisitocomunica",
-"lugares mundo",
-"es"
-],
-[
-"@koreanenglishman",
-"mundo comida",
-"en"
-],
-[
-"@BestEverFoodReviewShow",
-"comida mundo",
-"en"
-],
-[
-"@Yes.Theory",
-"lugares mundo",
-"en"
-],
-[
-"@NatGeoBrasil",
-"natureza",
-"pt"
-],
-[
-"@BBCNewsBrasil",
-"atualidades",
-"pt"
-],
-[
-"@DWDocumentary",
-"mundo historia",
-"en"
-]
-],
-"vimeo": [
-[
-"https://vimeo.com/channels/staffpicks/videos/rss",
-"Vimeo Staff Picks",
-"cinema arte",
-"en"
-]
-]
+ "pages": [
+  [
+   "https://feeds.bbci.co.uk/news/world/rss.xml",
+   "BBC News",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/world/rss",
+   "The Guardian",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/science/rss",
+   "The Guardian",
+   "ciencia",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/culture/rss",
+   "The Guardian",
+   "arte cinema musica",
+   "en"
+  ],
+  [
+   "https://feeds.npr.org/1001/rss.xml",
+   "NPR",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://feeds.npr.org/1039/rss.xml",
+   "NPR Music",
+   "musica",
+   "en"
+  ],
+  [
+   "https://www.aljazeera.com/xml/rss/all.xml",
+   "Al Jazeera",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://rss.dw.com/rdf/rss-en-all",
+   "DW",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://www.france24.com/en/rss",
+   "France 24",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://restofworld.org/feed/latest/",
+   "Rest of World",
+   "tecnologia mundo negocios",
+   "en"
+  ],
+  [
+   "https://www.positive.news/feed/",
+   "Positive News",
+   "atualidades bemestar",
+   "en"
+  ],
+  [
+   "https://www.goodnewsnetwork.org/feed/",
+   "Good News Network",
+   "atualidades",
+   "en"
+  ],
+  [
+   "https://g1.globo.com/rss/g1/",
+   "g1",
+   "atualidades",
+   "pt"
+  ],
+  [
+   "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml",
+   "Folha",
+   "atualidades",
+   "pt"
+  ],
+  [
+   "https://super.abril.com.br/feed/",
+   "Superinteressante",
+   "ciencia curioso historia",
+   "pt"
+  ],
+  [
+   "https://tecnoblog.net/feed/",
+   "Tecnoblog",
+   "tecnologia",
+   "pt"
+  ],
+  [
+   "https://www.tecmundo.com.br/rss",
+   "TecMundo",
+   "tecnologia",
+   "pt"
+  ],
+  [
+   "https://www.ilpost.it/feed/",
+   "Il Post",
+   "atualidades mundo",
+   "it"
+  ],
+  [
+   "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml",
+   "ANSA",
+   "atualidades",
+   "it"
+  ],
+  [
+   "https://www.wired.it/feed/rss",
+   "Wired Italia",
+   "tecnologia ciencia",
+   "it"
+  ],
+  [
+   "https://www.focus.it/rss",
+   "Focus",
+   "ciencia curioso",
+   "it"
+  ],
+  [
+   "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+   "El País",
+   "atualidades mundo",
+   "es"
+  ],
+  [
+   "https://www.xataka.com/feedburner.xml",
+   "Xataka",
+   "tecnologia",
+   "es"
+  ],
+  [
+   "https://www.muyinteresante.com/feed/",
+   "Muy Interesante",
+   "ciencia curioso",
+   "es"
+  ],
+  [
+   "https://www.lemonde.fr/rss/une.xml",
+   "Le Monde",
+   "atualidades mundo",
+   "fr"
+  ],
+  [
+   "https://www.tagesschau.de/xml/rss2/",
+   "tagesschau",
+   "atualidades",
+   "de"
+  ],
+  [
+   "https://www.sciencedaily.com/rss/all.xml",
+   "ScienceDaily",
+   "ciencia",
+   "en"
+  ],
+  [
+   "https://phys.org/rss-feed/",
+   "Phys.org",
+   "ciencia",
+   "en"
+  ],
+  [
+   "https://www.quantamagazine.org/feed/",
+   "Quanta Magazine",
+   "ciencia matematica",
+   "en"
+  ],
+  [
+   "https://nautil.us/feed/",
+   "Nautilus",
+   "ciencia filosofia ler",
+   "en"
+  ],
+  [
+   "https://aeon.co/feed.rss",
+   "Aeon",
+   "filosofia ler psicologia",
+   "en"
+  ],
+  [
+   "https://psyche.co/feed.rss",
+   "Psyche",
+   "psicologia filosofia bemestar",
+   "en"
+  ],
+  [
+   "https://theconversation.com/global/articles.atom",
+   "The Conversation",
+   "ciencia atualidades ler",
+   "en"
+  ],
+  [
+   "https://bigthink.com/feed/",
+   "Big Think",
+   "ciencia filosofia",
+   "en"
+  ],
+  [
+   "https://www.newscientist.com/feed/home/",
+   "New Scientist",
+   "ciencia",
+   "en"
+  ],
+  [
+   "https://www.livescience.com/feeds/all",
+   "Live Science",
+   "ciencia natureza animais",
+   "en"
+  ],
+  [
+   "https://www.space.com/feeds/all",
+   "Space.com",
+   "espaco",
+   "en"
+  ],
+  [
+   "https://www.nasa.gov/feed/",
+   "NASA",
+   "espaco ciencia",
+   "en"
+  ],
+  [
+   "https://earthsky.org/feed/",
+   "EarthSky",
+   "espaco natureza",
+   "en"
+  ],
+  [
+   "https://www.universetoday.com/feed/",
+   "Universe Today",
+   "espaco",
+   "en"
+  ],
+  [
+   "https://www.smithsonianmag.com/rss/latest_articles/",
+   "Smithsonian",
+   "historia ciencia curioso arqueologia",
+   "en"
+  ],
+  [
+   "https://www.popsci.com/feed/",
+   "Popular Science",
+   "ciencia tecnologia gadgets",
+   "en"
+  ],
+  [
+   "https://newatlas.com/index.rss",
+   "New Atlas",
+   "tecnologia ciencia design gadgets",
+   "en"
+  ],
+  [
+   "https://feeds.arstechnica.com/arstechnica/index",
+   "Ars Technica",
+   "tecnologia ciencia",
+   "en"
+  ],
+  [
+   "https://www.theverge.com/rss/index.xml",
+   "The Verge",
+   "tecnologia gadgets",
+   "en"
+  ],
+  [
+   "https://www.wired.com/feed/rss",
+   "WIRED",
+   "tecnologia ciencia ia",
+   "en"
+  ],
+  [
+   "https://techcrunch.com/feed/",
+   "TechCrunch",
+   "tecnologia startups ia",
+   "en"
+  ],
+  [
+   "https://www.engadget.com/rss.xml",
+   "Engadget",
+   "tecnologia gadgets",
+   "en"
+  ],
+  [
+   "https://www.technologyreview.com/feed/",
+   "MIT Technology Review",
+   "tecnologia ciencia ia",
+   "en"
+  ],
+  [
+   "https://www.404media.co/rss/",
+   "404 Media",
+   "tecnologia web",
+   "en"
+  ],
+  [
+   "https://hackaday.com/blog/feed/",
+   "Hackaday",
+   "maker tecnologia",
+   "en"
+  ],
+  [
+   "https://makezine.com/feed/",
+   "Make:",
+   "maker",
+   "en"
+  ],
+  [
+   "https://news.ycombinator.com/rss",
+   "Hacker News",
+   "tecnologia web curioso programacao startups",
+   "en"
+  ],
+  [
+   "https://lobste.rs/rss",
+   "Lobsters",
+   "tecnologia web programacao",
+   "en"
+  ],
+  [
+   "https://www.thisiscolossal.com/feed/",
+   "Colossal",
+   "arte design foto artesanato",
+   "en"
+  ],
+  [
+   "https://kottke.org/main/index.xml",
+   "kottke.org",
+   "curioso web",
+   "en"
+  ],
+  [
+   "https://www.openculture.com/feed",
+   "Open Culture",
+   "curioso ler historia",
+   "en"
+  ],
+  [
+   "https://www.designboom.com/feed/",
+   "designboom",
+   "design arte arquitetura",
+   "en"
+  ],
+  [
+   "https://www.dezeen.com/feed/",
+   "Dezeen",
+   "design arquitetura casa",
+   "en"
+  ],
+  [
+   "https://feeds.feedburner.com/Archdaily",
+   "ArchDaily",
+   "design lugares arquitetura cidades",
+   "en"
+  ],
+  [
+   "https://hyperallergic.com/feed/",
+   "Hyperallergic",
+   "arte",
+   "en"
+  ],
+  [
+   "https://www.itsnicethat.com/rss",
+   "It's Nice That",
+   "design arte",
+   "en"
+  ],
+  [
+   "https://www.creativebloq.com/feeds/all",
+   "Creative Bloq",
+   "design arte",
+   "en"
+  ],
+  [
+   "https://www.booooooom.com/feed/",
+   "Booooooom",
+   "arte foto",
+   "en"
+  ],
+  [
+   "https://petapixel.com/feed/",
+   "PetaPixel",
+   "foto",
+   "en"
+  ],
+  [
+   "https://www.atlasobscura.com/feeds/latest",
+   "Atlas Obscura",
+   "lugares estranho curioso viagem",
+   "en"
+  ],
+  [
+   "https://www.mentalfloss.com/rss.xml",
+   "Mental Floss",
+   "curioso historia",
+   "en"
+  ],
+  [
+   "https://publicdomainreview.org/rss.xml",
+   "The Public Domain Review",
+   "historia arte ler",
+   "en"
+  ],
+  [
+   "https://www.messynessychic.com/feed/",
+   "Messy Nessy Chic",
+   "historia curioso estranho viagem",
+   "en"
+  ],
+  [
+   "https://www.amusingplanet.com/feeds/posts/default",
+   "Amusing Planet",
+   "lugares estranho viagem",
+   "en"
+  ],
+  [
+   "https://www.futilitycloset.com/feed/",
+   "Futility Closet",
+   "curioso historia",
+   "en"
+  ],
+  [
+   "https://www.themarginalian.org/feed/",
+   "The Marginalian",
+   "filosofia ler arte",
+   "en"
+  ],
+  [
+   "https://lithub.com/feed/",
+   "Literary Hub",
+   "ler",
+   "en"
+  ],
+  [
+   "https://daily.jstor.org/feed/",
+   "JSTOR Daily",
+   "historia ciencia ler",
+   "en"
+  ],
+  [
+   "https://laughingsquid.com/feed/",
+   "Laughing Squid",
+   "estranho humor curioso culturapop",
+   "en"
+  ],
+  [
+   "https://boingboing.net/feed",
+   "Boing Boing",
+   "curioso estranho",
+   "en"
+  ],
+  [
+   "https://www.neatorama.com/feed",
+   "Neatorama",
+   "curioso estranho humor",
+   "en"
+  ],
+  [
+   "https://www.vintag.es/feeds/posts/default",
+   "Vintage Everyday",
+   "retro historia foto",
+   "en"
+  ],
+  [
+   "https://www.timeextension.com/feeds/latest",
+   "Time Extension",
+   "retro jogos",
+   "en"
+  ],
+  [
+   "https://www.eater.com/rss/index.xml",
+   "Eater",
+   "comida",
+   "en"
+  ],
+  [
+   "https://www.bonappetit.com/feed/rss",
+   "Bon Appétit",
+   "comida",
+   "en"
+  ],
+  [
+   "https://www.rockpapershotgun.com/feed",
+   "Rock Paper Shotgun",
+   "jogos",
+   "en"
+  ],
+  [
+   "https://www.polygon.com/rss/index.xml",
+   "Polygon",
+   "jogos cinema series culturapop",
+   "en"
+  ],
+  [
+   "https://kotaku.com/rss",
+   "Kotaku",
+   "jogos",
+   "en"
+  ],
+  [
+   "https://www.pcgamer.com/rss/",
+   "PC Gamer",
+   "jogos",
+   "en"
+  ],
+  [
+   "https://www.stereogum.com/feed/",
+   "Stereogum",
+   "musica",
+   "en"
+  ],
+  [
+   "https://daily.bandcamp.com/feed",
+   "Bandcamp Daily",
+   "musica",
+   "en"
+  ],
+  [
+   "https://www.indiewire.com/feed/",
+   "IndieWire",
+   "cinema series",
+   "en"
+  ],
+  [
+   "https://www.slashfilm.com/feed/",
+   "/Film",
+   "cinema series",
+   "en"
+  ],
+  [
+   "https://www.vulture.com/rss/index.xml",
+   "Vulture",
+   "series cinema culturapop",
+   "en"
+  ],
+  [
+   "https://www.animenewsnetwork.com/news/rss.xml",
+   "Anime News Network",
+   "quadrinhos series anime",
+   "en"
+  ],
+  [
+   "https://www.cbr.com/feed/",
+   "CBR",
+   "quadrinhos cinema",
+   "en"
+  ],
+  [
+   "https://www.psypost.org/feed/",
+   "PsyPost",
+   "psicologia ciencia saude",
+   "en"
+  ],
+  [
+   "https://dailynous.com/feed/",
+   "Daily Nous",
+   "filosofia",
+   "en"
+  ],
+  [
+   "https://languagelog.ldc.upenn.edu/nll/?feed=rss2",
+   "Language Log",
+   "idiomas",
+   "en"
+  ],
+  [
+   "https://mysteriousuniverse.org/feed/",
+   "Mysterious Universe",
+   "misterio estranho ovnis",
+   "en"
+  ],
+  [
+   "https://www.ancient-origins.net/rss.xml",
+   "Ancient Origins",
+   "misterio historia mitos arqueologia",
+   "en"
+  ],
+  [
+   "https://www.theblackvault.com/documentarchive/feed/",
+   "The Black Vault",
+   "misterio ovnis",
+   "en"
+  ],
+  [
+   "https://astrostyle.com/feed/",
+   "Astrostyle",
+   "astro",
+   "en"
+  ],
+  [
+   "https://xkcd.com/rss.xml",
+   "xkcd",
+   "quadrinhos humor ciencia",
+   "en"
+  ],
+  [
+   "https://www.smbc-comics.com/comic/rss",
+   "SMBC",
+   "quadrinhos humor",
+   "en"
+  ],
+  [
+   "https://theoatmeal.com/feed/rss",
+   "The Oatmeal",
+   "quadrinhos humor",
+   "en"
+  ],
+  [
+   "https://clickhole.com/feed/",
+   "ClickHole",
+   "humor estranho",
+   "en"
+  ],
+  [
+   "https://reductress.com/feed/",
+   "Reductress",
+   "humor",
+   "en"
+  ],
+  [
+   "https://www.mcsweeneys.net/feed",
+   "McSweeney's",
+   "humor ler",
+   "en"
+  ],
+  [
+   "https://feeds.bbci.co.uk/sport/rss.xml",
+   "BBC Sport",
+   "esportes",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/sport/rss",
+   "The Guardian",
+   "esportes",
+   "en"
+  ],
+  [
+   "https://www.creativeboom.com/feed/",
+   "Creative Boom",
+   "design arte",
+   "en"
+  ],
+  [
+   "https://design-milk.com/feed/",
+   "Design Milk",
+   "design casa",
+   "en"
+  ],
+  [
+   "https://www.yankodesign.com/feed/",
+   "Yanko Design",
+   "design tecnologia gadgets",
+   "en"
+  ],
+  [
+   "https://mymodernmet.com/feed/",
+   "My Modern Met",
+   "arte foto design artesanato",
+   "en"
+  ],
+  [
+   "https://twistedsifter.com/feed/",
+   "TwistedSifter",
+   "curioso foto estranho",
+   "en"
+  ],
+  [
+   "https://waitbutwhy.com/feed",
+   "Wait But Why",
+   "curioso ciencia filosofia",
+   "en"
+  ],
+  [
+   "https://fs.blog/feed/",
+   "Farnam Street",
+   "psicologia filosofia ler produtividade",
+   "en"
+  ],
+  [
+   "https://hakaimagazine.com/feed/",
+   "Hakai Magazine",
+   "natureza ciencia oceanos",
+   "en"
+  ],
+  [
+   "https://undark.org/feed/",
+   "Undark",
+   "ciencia saude",
+   "en"
+  ],
+  [
+   "https://grist.org/feed/",
+   "Grist",
+   "natureza atualidades clima",
+   "en"
+  ],
+  [
+   "https://austinkleon.com/feed/",
+   "Austin Kleon",
+   "arte ler",
+   "en"
+  ],
+  [
+   "https://daringfireball.net/feeds/main",
+   "Daring Fireball",
+   "tecnologia gadgets",
+   "en"
+  ],
+  [
+   "https://pluralistic.net/feed/",
+   "Pluralistic",
+   "tecnologia web",
+   "en"
+  ],
+  [
+   "https://www.centauri-dreams.org/feed/",
+   "Centauri Dreams",
+   "espaco ciencia",
+   "en"
+  ],
+  [
+   "https://astrobites.org/feed/",
+   "Astrobites",
+   "espaco ciencia",
+   "en"
+  ],
+  [
+   "https://skyandtelescope.org/feed/",
+   "Sky & Telescope",
+   "espaco",
+   "en"
+  ],
+  [
+   "https://aquariumdrunkard.com/feed/",
+   "Aquarium Drunkard",
+   "musica",
+   "en"
+  ],
+  [
+   "https://thequietus.com/feed/",
+   "The Quietus",
+   "musica",
+   "en"
+  ],
+  [
+   "https://www.rogerebert.com/feed",
+   "RogerEbert.com",
+   "cinema series",
+   "en"
+  ],
+  [
+   "https://lwlies.com/feed/",
+   "Little White Lies",
+   "cinema",
+   "en"
+  ],
+  [
+   "https://filmschoolrejects.com/feed/",
+   "Film School Rejects",
+   "cinema series",
+   "en"
+  ],
+  [
+   "https://www.gamedeveloper.com/rss.xml",
+   "Game Developer",
+   "jogos design programacao",
+   "en"
+  ],
+  [
+   "https://www.eurogamer.net/feed",
+   "Eurogamer",
+   "jogos",
+   "en"
+  ],
+  [
+   "https://www.siliconera.com/feed/",
+   "Siliconera",
+   "jogos quadrinhos anime",
+   "en"
+  ],
+  [
+   "https://smittenkitchen.com/feed/",
+   "Smitten Kitchen",
+   "comida",
+   "en"
+  ],
+  [
+   "https://www.budgetbytes.com/feed/",
+   "Budget Bytes",
+   "comida",
+   "en"
+  ],
+  [
+   "https://www.101cookbooks.com/feed",
+   "101 Cookbooks",
+   "comida",
+   "en"
+  ],
+  [
+   "https://www.justonecookbook.com/feed/",
+   "Just One Cookbook",
+   "comida mundo",
+   "en"
+  ],
+  [
+   "https://www.nomadicmatt.com/feed/",
+   "Nomadic Matt",
+   "lugares mundo viagem",
+   "en"
+  ],
+  [
+   "https://greatergood.berkeley.edu/site/rss/articles",
+   "Greater Good",
+   "psicologia bemestar",
+   "en"
+  ],
+  [
+   "https://existentialcomics.com/rss.xml",
+   "Existential Comics",
+   "humor filosofia quadrinhos",
+   "en"
+  ],
+  [
+   "https://poorlydrawnlines.com/feed/",
+   "Poorly Drawn Lines",
+   "humor quadrinhos",
+   "en"
+  ],
+  [
+   "https://www.abandonedspaces.com/feed",
+   "Abandoned Spaces",
+   "abandonados lugares",
+   "en"
+  ],
+  [
+   "https://www.urbanghostsmedia.com/feed/",
+   "Urban Ghosts",
+   "abandonados lugares cidades",
+   "en"
+  ],
+  [
+   "https://defector.com/feed",
+   "Defector",
+   "esportes",
+   "en"
+  ],
+  [
+   "https://hypeness.com.br/feed/",
+   "Hypeness",
+   "curioso arte culturapop",
+   "pt"
+  ],
+  [
+   "https://jovemnerd.com.br/feed/",
+   "Jovem Nerd",
+   "cinema series jogos culturapop",
+   "pt"
+  ],
+  [
+   "https://canaltech.com.br/rss/",
+   "Canaltech",
+   "tecnologia",
+   "pt"
+  ],
+  [
+   "https://olhardigital.com.br/feed/",
+   "Olhar Digital",
+   "tecnologia ciencia",
+   "pt"
+  ],
+  [
+   "https://piaui.folha.uol.com.br/feed/",
+   "Revista piauí",
+   "atualidades ler",
+   "pt"
+  ],
+  [
+   "https://www.geopop.it/feed/",
+   "Geopop",
+   "ciencia curioso",
+   "it"
+  ],
+  [
+   "https://www.iltascabile.com/feed/",
+   "Il Tascabile",
+   "ler ciencia arte",
+   "it"
+  ],
+  [
+   "https://www.artribune.com/feed/",
+   "Artribune",
+   "arte",
+   "it"
+  ],
+  [
+   "https://www.yorokobu.es/feed/",
+   "Yorokobu",
+   "design arte curioso",
+   "es"
+  ],
+  [
+   "https://hipertextual.com/feed",
+   "Hipertextual",
+   "tecnologia ciencia",
+   "es"
+  ],
+  [
+   "https://www.jotdown.es/feed/",
+   "Jot Down",
+   "ler arte",
+   "es"
+  ],
+  [
+   "https://www.japantimes.co.jp/feed/",
+   "The Japan Times",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://japantoday.com/feed",
+   "Japan Today",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://www.spoon-tamago.com/feed/",
+   "Spoon & Tamago",
+   "design arte mundo viagem",
+   "en"
+  ],
+  [
+   "https://www.tokyoweekender.com/feed/",
+   "Tokyo Weekender",
+   "lugares mundo viagem",
+   "en"
+  ],
+  [
+   "https://feeds.feedburner.com/ScrollinArticles.rss",
+   "Scroll.in",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://thewire.in/rss",
+   "The Wire",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://www.thehindu.com/news/international/feeder/default.rss",
+   "The Hindu",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://www.dailymaverick.co.za/dmrss/",
+   "Daily Maverick",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://mg.co.za/feed/",
+   "Mail & Guardian",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://africasacountry.com/feed",
+   "Africa Is a Country",
+   "mundo ler",
+   "en"
+  ],
+  [
+   "https://www.premiumtimesng.com/feed",
+   "Premium Times",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://www.infobae.com/arc/outboundfeeds/rss/",
+   "Infobae",
+   "atualidades mundo",
+   "es"
+  ],
+  [
+   "https://www.clarin.com/rss/lo-ultimo/",
+   "Clarín",
+   "atualidades",
+   "es"
+  ],
+  [
+   "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+   "La Nación",
+   "atualidades",
+   "es"
+  ],
+  [
+   "https://www.eltiempo.com/rss/colombia.xml",
+   "El Tiempo",
+   "atualidades",
+   "es"
+  ],
+  [
+   "https://www.animalpolitico.com/feed",
+   "Animal Político",
+   "atualidades",
+   "es"
+  ],
+  [
+   "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+   "Agência Brasil",
+   "atualidades",
+   "pt"
+  ],
+  [
+   "https://revistapesquisa.fapesp.br/feed/",
+   "Pesquisa FAPESP",
+   "ciencia",
+   "pt"
+  ],
+  [
+   "https://www.intercept.com.br/feed/",
+   "The Intercept Brasil",
+   "atualidades",
+   "pt"
+  ],
+  [
+   "https://www.publico.pt/rss",
+   "Público",
+   "atualidades mundo",
+   "pt"
+  ],
+  [
+   "https://observador.pt/feed/",
+   "Observador",
+   "atualidades",
+   "pt"
+  ],
+  [
+   "https://www.abc.net.au/news/feed/2942460/rss.xml",
+   "ABC News Australia",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://www.rnz.co.nz/rss/national.xml",
+   "RNZ",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://thespinoff.co.nz/feed",
+   "The Spinoff",
+   "atualidades curioso",
+   "en"
+  ],
+  [
+   "https://www.cbc.ca/webfeed/rss/rss-topstories",
+   "CBC",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://thewalrus.ca/feed/",
+   "The Walrus",
+   "ler atualidades",
+   "en"
+  ],
+  [
+   "https://www.euronews.com/rss",
+   "Euronews",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://www.thelocal.it/feeds/rss.php",
+   "The Local Italy",
+   "atualidades lugares",
+   "en"
+  ],
+  [
+   "https://meduza.io/rss/en/all",
+   "Meduza",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://kyivindependent.com/news-archive/rss/",
+   "The Kyiv Independent",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://notesfrompoland.com/feed/",
+   "Notes from Poland",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://balkaninsight.com/feed/",
+   "Balkan Insight",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://www.eldiario.es/rss/",
+   "elDiario.es",
+   "atualidades",
+   "es"
+  ],
+  [
+   "https://www.20minutos.es/rss/",
+   "20minutos",
+   "atualidades",
+   "es"
+  ],
+  [
+   "https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406",
+   "Spektrum",
+   "ciencia",
+   "de"
+  ],
+  [
+   "https://www.heise.de/rss/heise-atom.xml",
+   "heise",
+   "tecnologia",
+   "de"
+  ],
+  [
+   "https://rss.golem.de/rss.php?feed=RSS2.0",
+   "Golem",
+   "tecnologia",
+   "de"
+  ],
+  [
+   "https://www.numerama.com/feed/",
+   "Numerama",
+   "tecnologia ciencia",
+   "fr"
+  ],
+  [
+   "https://legrandcontinent.eu/fr/feed/",
+   "Le Grand Continent",
+   "atualidades mundo",
+   "fr"
+  ],
+  [
+   "https://www.valigiablu.it/feed/",
+   "Valigia Blu",
+   "atualidades",
+   "it"
+  ],
+  [
+   "https://www.linkiesta.it/feed/",
+   "Linkiesta",
+   "atualidades",
+   "it"
+  ],
+  [
+   "https://www.middleeasteye.net/rss",
+   "Middle East Eye",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://www.al-monitor.com/rss",
+   "Al-Monitor",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://coconuts.co/feed/",
+   "Coconuts",
+   "mundo curioso",
+   "en"
+  ],
+  [
+   "https://www.rappler.com/feed/",
+   "Rappler",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://thediplomat.com/feed/",
+   "The Diplomat",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://www.channelnewsasia.com/rssfeeds/8395986",
+   "CNA",
+   "atualidades mundo",
+   "en"
+  ],
+  [
+   "https://globalvoices.org/feed/",
+   "Global Voices",
+   "mundo atualidades",
+   "en"
+  ],
+  [
+   "https://pt.globalvoices.org/feed/",
+   "Global Voices",
+   "mundo atualidades",
+   "pt"
+  ],
+  [
+   "https://es.globalvoices.org/feed/",
+   "Global Voices",
+   "mundo atualidades",
+   "es"
+  ],
+  [
+   "https://knowablemagazine.org/rss",
+   "Knowable Magazine",
+   "ciencia",
+   "en"
+  ],
+  [
+   "https://eos.org/feed",
+   "Eos",
+   "ciencia natureza clima",
+   "en"
+  ],
+  [
+   "https://news.mongabay.com/feed/",
+   "Mongabay",
+   "natureza mundo animais",
+   "en"
+  ],
+  [
+   "https://www.earth.com/feed/",
+   "Earth.com",
+   "natureza ciencia animais",
+   "en"
+  ],
+  [
+   "https://flowingdata.com/feed",
+   "FlowingData",
+   "dados",
+   "en"
+  ],
+  [
+   "https://www.visualcapitalist.com/feed/",
+   "Visual Capitalist",
+   "dados negocios",
+   "en"
+  ],
+  [
+   "https://ourworldindata.org/atom.xml",
+   "Our World in Data",
+   "dados ciencia",
+   "en"
+  ],
+  [
+   "https://fashionista.com/.rss/full/",
+   "Fashionista",
+   "moda",
+   "en"
+  ],
+  [
+   "https://www.health.harvard.edu/blog/feed",
+   "Harvard Health",
+   "saude bemestar",
+   "en"
+  ],
+  [
+   "https://www.outsideonline.com/feed/",
+   "Outside",
+   "aventura viagem",
+   "en"
+  ],
+  [
+   "https://rattle.com/feed/",
+   "Rattle",
+   "poesia",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/football/rss",
+   "The Guardian",
+   "futebol esportes",
+   "en"
+  ],
+  [
+   "https://feeds.bbci.co.uk/sport/football/rss.xml",
+   "BBC Sport",
+   "futebol esportes",
+   "en"
+  ],
+  [
+   "https://bloody-disgusting.com/feed/",
+   "Bloody Disgusting",
+   "terror cinema",
+   "en"
+  ],
+  [
+   "https://crimereads.com/feed/",
+   "CrimeReads",
+   "crime ler",
+   "en"
+  ],
+  [
+   "https://punchdrink.com/feed/",
+   "PUNCH",
+   "bebidas",
+   "en"
+  ],
+  [
+   "https://www.chess.com/rss/news",
+   "Chess.com",
+   "xadrez",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/travel/rss",
+   "The Guardian",
+   "viagem",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/fashion/rss",
+   "The Guardian",
+   "moda",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/lifeandstyle/gardens/rss",
+   "The Guardian",
+   "jardinagem",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/environment/climate-crisis/rss",
+   "The Guardian",
+   "clima",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/money/rss",
+   "The Guardian",
+   "financas",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/books/poetry/rss",
+   "The Guardian",
+   "poesia ler",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/technology/artificialintelligenceai/rss",
+   "The Guardian",
+   "ia tecnologia",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/science/dinosaurs/rss",
+   "The Guardian",
+   "dinossauros ciencia",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/world/animals/rss",
+   "The Guardian",
+   "animais natureza",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/environment/oceans/rss",
+   "The Guardian",
+   "oceanos natureza",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/artanddesign/architecture/rss",
+   "The Guardian",
+   "arquitetura",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/cities/rss",
+   "The Guardian",
+   "cidades",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/business/rss",
+   "The Guardian",
+   "negocios",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/sport/motorsports/rss",
+   "The Guardian",
+   "motor esportes",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/sport/chess/rss",
+   "The Guardian",
+   "xadrez",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/tv-and-radio/documentary/rss",
+   "The Guardian",
+   "documentarios",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/world/ufos/rss",
+   "The Guardian",
+   "ovnis misterio",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/science/archaeology/rss",
+   "The Guardian",
+   "arqueologia historia",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/lifeandstyle/health-and-wellbeing/rss",
+   "The Guardian",
+   "saude bemestar",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/food/rss",
+   "The Guardian",
+   "comida",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/lifeandstyle/homes/rss",
+   "The Guardian",
+   "casa",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/lifeandstyle/craft/rss",
+   "The Guardian",
+   "artesanato",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/culture/anime/rss",
+   "The Guardian",
+   "anime",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/news/series/the-long-read/rss",
+   "The Guardian",
+   "ler",
+   "en"
+  ],
+  [
+   "https://www.theguardian.com/uk-news/true-crime/rss",
+   "The Guardian",
+   "crime",
+   "en"
+  ]
+ ],
+ "videos": [
+  [
+   "@kurzgesagt",
+   "ciencia espaco",
+   "en"
+  ],
+  [
+   "@veritasium",
+   "ciencia matematica",
+   "en"
+  ],
+  [
+   "@Vsauce",
+   "curioso ciencia",
+   "en"
+  ],
+  [
+   "@TEDEd",
+   "curioso ler historia",
+   "en"
+  ],
+  [
+   "@TED",
+   "curioso ciencia",
+   "en"
+  ],
+  [
+   "@Vox",
+   "atualidades mundo documentarios",
+   "en"
+  ],
+  [
+   "@smartereveryday",
+   "ciencia maker",
+   "en"
+  ],
+  [
+   "@3blue1brown",
+   "ciencia matematica",
+   "en"
+  ],
+  [
+   "@numberphile",
+   "ciencia matematica",
+   "en"
+  ],
+  [
+   "@MarkRober",
+   "ciencia maker",
+   "en"
+  ],
+  [
+   "@TomScottGo",
+   "curioso lugares viagem",
+   "en"
+  ],
+  [
+   "@NileRed",
+   "ciencia estranho",
+   "en"
+  ],
+  [
+   "@minutephysics",
+   "ciencia",
+   "en"
+  ],
+  [
+   "@CGPGrey",
+   "curioso historia",
+   "en"
+  ],
+  [
+   "@RealEngineering",
+   "tecnologia transporte",
+   "en"
+  ],
+  [
+   "@Wendoverproductions",
+   "mundo tecnologia transporte viagem",
+   "en"
+  ],
+  [
+   "@johnnyharris",
+   "mundo atualidades",
+   "en"
+  ],
+  [
+   "@PolyMatter",
+   "mundo negocios",
+   "en"
+  ],
+  [
+   "@SciShow",
+   "ciencia",
+   "en"
+  ],
+  [
+   "@crashcourse",
+   "historia ciencia",
+   "en"
+  ],
+  [
+   "@NASA",
+   "espaco",
+   "en"
+  ],
+  [
+   "@pbsspacetime",
+   "espaco ciencia",
+   "en"
+  ],
+  [
+   "@eons",
+   "natureza historia dinossauros animais",
+   "en"
+  ],
+  [
+   "@BBCEarth",
+   "natureza animais oceanos",
+   "en"
+  ],
+  [
+   "@NatGeo",
+   "natureza lugares animais viagem",
+   "en"
+  ],
+  [
+   "@TheB1M",
+   "design tecnologia arquitetura cidades",
+   "en"
+  ],
+  [
+   "@PracticalEngineeringChannel",
+   "tecnologia maker",
+   "en"
+  ],
+  [
+   "@StuffMadeHere",
+   "maker",
+   "en"
+  ],
+  [
+   "@tested",
+   "maker",
+   "en"
+  ],
+  [
+   "@WIRED",
+   "tecnologia curioso",
+   "en"
+  ],
+  [
+   "@mkbhd",
+   "tecnologia gadgets",
+   "en"
+  ],
+  [
+   "@Fireship",
+   "tecnologia web programacao",
+   "en"
+  ],
+  [
+   "@bonappetit",
+   "comida",
+   "en"
+  ],
+  [
+   "@babishculinaryuniverse",
+   "comida",
+   "en"
+  ],
+  [
+   "@MarkWiens",
+   "comida lugares viagem",
+   "en"
+  ],
+  [
+   "@nprmusic",
+   "musica",
+   "en"
+  ],
+  [
+   "@COLORSxSTUDIOS",
+   "musica",
+   "en"
+  ],
+  [
+   "@KEXP",
+   "musica",
+   "en"
+  ],
+  [
+   "@Polyphonic",
+   "musica",
+   "en"
+  ],
+  [
+   "@andrewhuang",
+   "musica",
+   "en"
+  ],
+  [
+   "@Nerdwriter1",
+   "cinema arte culturapop",
+   "en"
+  ],
+  [
+   "@LessonsfromtheScreenplay",
+   "cinema",
+   "en"
+  ],
+  [
+   "@CinemaTherapyShow",
+   "cinema psicologia culturapop",
+   "en"
+  ],
+  [
+   "@GreatArtExplained",
+   "arte",
+   "en"
+  ],
+  [
+   "@theschooloflifetv",
+   "psicologia filosofia bemestar",
+   "en"
+  ],
+  [
+   "@PhilosophyTube",
+   "filosofia",
+   "en"
+  ],
+  [
+   "@wisecrack",
+   "filosofia cinema culturapop",
+   "en"
+  ],
+  [
+   "@Psych2go",
+   "psicologia sonhos bemestar",
+   "en"
+  ],
+  [
+   "@LEMMiNO",
+   "misterio documentarios",
+   "en"
+  ],
+  [
+   "@Nexpo",
+   "misterio estranho terror",
+   "en"
+  ],
+  [
+   "@Thoughty2",
+   "curioso misterio",
+   "en"
+  ],
+  [
+   "@TheEsotericaChannel",
+   "oculto magia filosofia",
+   "en"
+  ],
+  [
+   "@ChrisRamsay52",
+   "magia",
+   "en"
+  ],
+  [
+   "@TheAstrologyPodcast",
+   "astro",
+   "en"
+  ],
+  [
+   "@OverlySarcasticProductions",
+   "mitos historia",
+   "en"
+  ],
+  [
+   "@SimpleHistory",
+   "historia",
+   "en"
+  ],
+  [
+   "@BrightSunFilms",
+   "abandonados lugares",
+   "en"
+  ],
+  [
+   "@ExploringwithJosh",
+   "abandonados",
+   "en"
+  ],
+  [
+   "@Defunctland",
+   "retro abandonados culturapop",
+   "en"
+  ],
+  [
+   "@LGR",
+   "retro tecnologia",
+   "en"
+  ],
+  [
+   "@Techmoan",
+   "retro tecnologia",
+   "en"
+  ],
+  [
+   "@The8BitGuy",
+   "retro tecnologia",
+   "en"
+  ],
+  [
+   "@OddityArchive",
+   "retro estranho",
+   "en"
+  ],
+  [
+   "@GMTK",
+   "jogos design",
+   "en"
+  ],
+  [
+   "@NoclipDocs",
+   "jogos",
+   "en"
+  ],
+  [
+   "@PeopleMakeGames",
+   "jogos",
+   "en"
+  ],
+  [
+   "@secretbase",
+   "esportes futebol",
+   "en"
+  ],
+  [
+   "@Langfocus",
+   "idiomas",
+   "en"
+  ],
+  [
+   "@NativLang",
+   "idiomas historia",
+   "en"
+  ],
+  [
+   "@RyanGeorge",
+   "humor",
+   "en"
+  ],
+  [
+   "@astrumspace",
+   "espaco",
+   "en"
+  ],
+  [
+   "@CoolWorldsLab",
+   "espaco",
+   "en"
+  ],
+  [
+   "@drewbinsky",
+   "lugares mundo viagem",
+   "en"
+  ],
+  [
+   "@ManualdoMundo",
+   "ciencia maker",
+   "pt"
+  ],
+  [
+   "@CienciaTodoDia",
+   "ciencia",
+   "pt"
+  ],
+  [
+   "@nerdologia",
+   "ciencia cinema",
+   "pt"
+  ],
+  [
+   "@canalnostalgia",
+   "retro historia",
+   "pt"
+  ],
+  [
+   "@SpaceToday",
+   "espaco",
+   "pt"
+  ],
+  [
+   "@BuenasIdeias",
+   "historia",
+   "pt"
+  ],
+  [
+   "@MinutosPsiquicos",
+   "psicologia",
+   "pt"
+  ],
+  [
+   "@geopop",
+   "ciencia mundo",
+   "it"
+  ],
+  [
+   "@BarbascuraX",
+   "natureza ciencia animais",
+   "it"
+  ],
+  [
+   "@NovaLectio",
+   "historia",
+   "it"
+  ],
+  [
+   "@QuantumFracture",
+   "ciencia",
+   "es"
+  ],
+  [
+   "@CdeCiencia",
+   "ciencia",
+   "es"
+  ],
+  [
+   "@DateunVoltio",
+   "ciencia tecnologia",
+   "es"
+  ],
+  [
+   "@lahiperactina",
+   "natureza ciencia animais",
+   "es"
+  ],
+  [
+   "@Academiaplay",
+   "historia",
+   "es"
+  ],
+  [
+   "@ScienceEtonnante",
+   "ciencia",
+   "fr"
+  ],
+  [
+   "@maiLab",
+   "ciencia",
+   "de"
+  ],
+  [
+   "@AbroadinJapan",
+   "lugares mundo viagem",
+   "en"
+  ],
+  [
+   "@Mrwhosetheboss",
+   "tecnologia gadgets",
+   "en"
+  ],
+  [
+   "@WODEMAYA",
+   "lugares mundo viagem",
+   "en"
+  ],
+  [
+   "@luisitocomunica",
+   "lugares mundo viagem",
+   "es"
+  ],
+  [
+   "@koreanenglishman",
+   "mundo comida",
+   "en"
+  ],
+  [
+   "@BestEverFoodReviewShow",
+   "comida mundo",
+   "en"
+  ],
+  [
+   "@Yes.Theory",
+   "lugares mundo viagem aventura",
+   "en"
+  ],
+  [
+   "@NatGeoBrasil",
+   "natureza animais",
+   "pt"
+  ],
+  [
+   "@BBCNewsBrasil",
+   "atualidades",
+   "pt"
+  ],
+  [
+   "@DWDocumentary",
+   "mundo historia documentarios",
+   "en"
+  ],
+  [
+   "@TheDodo",
+   "animais",
+   "en"
+  ],
+  [
+   "@BraveWilderness",
+   "animais aventura",
+   "en"
+  ],
+  [
+   "@ClimateTown",
+   "clima humor",
+   "en"
+  ],
+  [
+   "@EpicGardening",
+   "jardinagem",
+   "en"
+  ],
+  [
+   "@DamiLeeArch",
+   "arquitetura cidades",
+   "en"
+  ],
+  [
+   "@NeverTooSmall",
+   "casa arquitetura design",
+   "en"
+  ],
+  [
+   "@Gigguk",
+   "anime culturapop",
+   "en"
+  ],
+  [
+   "@RealStories",
+   "documentarios",
+   "en"
+  ],
+  [
+   "@FreeDocumentary",
+   "documentarios natureza",
+   "en"
+  ],
+  [
+   "@ButtonPoetry",
+   "poesia",
+   "en"
+  ],
+  [
+   "@StefanMilo",
+   "arqueologia historia",
+   "en"
+  ],
+  [
+   "@BarelySociable",
+   "crime misterio",
+   "en"
+  ],
+  [
+   "@NightMind",
+   "terror misterio",
+   "en"
+  ],
+  [
+   "@MrBallen",
+   "crime misterio terror",
+   "en"
+  ],
+  [
+   "@TheWhyFiles",
+   "ovnis misterio",
+   "en"
+  ],
+  [
+   "@DoctorMike",
+   "saude",
+   "en"
+  ],
+  [
+   "@AliAbdaal",
+   "produtividade",
+   "en"
+  ],
+  [
+   "@JamesHoffmann",
+   "bebidas",
+   "en"
+  ],
+  [
+   "@HowToDrink",
+   "bebidas",
+   "en"
+  ],
+  [
+   "@TifoFootball_",
+   "futebol",
+   "en"
+  ],
+  [
+   "@GothamChess",
+   "xadrez",
+   "en"
+  ],
+  [
+   "@agadmator",
+   "xadrez",
+   "en"
+  ],
+  [
+   "@DonutMedia",
+   "motor",
+   "en"
+  ],
+  [
+   "@jaylenosgarage",
+   "motor",
+   "en"
+  ],
+  [
+   "@carwow",
+   "motor",
+   "en"
+  ],
+  [
+   "@EconomicsExplained",
+   "negocios financas",
+   "en"
+  ],
+  [
+   "@PBoyle",
+   "financas negocios",
+   "en"
+  ],
+  [
+   "@ycombinator",
+   "startups negocios",
+   "en"
+  ],
+  [
+   "@TwoMinutePapers",
+   "ia",
+   "en"
+  ],
+  [
+   "@Computerphile",
+   "programacao tecnologia",
+   "en"
+  ],
+  [
+   "@standupmaths",
+   "matematica humor",
+   "en"
+  ],
+  [
+   "@KaraandNate",
+   "viagem",
+   "en"
+  ],
+  [
+   "@NotJustBikes",
+   "cidades transporte",
+   "en"
+  ],
+  [
+   "@CityBeautiful",
+   "cidades",
+   "en"
+  ],
+  [
+   "@MentourPilot",
+   "transporte",
+   "en"
+  ],
+  [
+   "@OceanX",
+   "oceanos",
+   "en"
+  ],
+  [
+   "@Kurzgesagt_DE",
+   "ciencia",
+   "de"
+  ],
+  [
+   "@AlessandroBarbero",
+   "historia",
+   "it"
+  ],
+  [
+   "@Dropout",
+   "humor culturapop",
+   "en"
+  ],
+  [
+   "@puzzlemadness",
+   "enigmas",
+   "en"
+  ],
+  [
+   "@CrackingTheCryptic",
+   "enigmas",
+   "en"
+  ],
+  [
+   "@BBCGlobalNews",
+   "documentarios",
+   "en"
+  ],
+  [
+   "@Fashionista",
+   "moda",
+   "en"
+  ],
+  [
+   "@JennyMustard",
+   "moda",
+   "en"
+  ],
+  [
+   "@Pipocando",
+   "cinema series",
+   "pt"
+  ]
+ ],
+ "vimeo": [
+  [
+   "https://vimeo.com/channels/staffpicks/videos/rss",
+   "Vimeo Staff Picks",
+   "cinema arte",
+   "en"
+  ]
+ ]
 }
