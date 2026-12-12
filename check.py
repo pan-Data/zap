@@ -113,6 +113,9 @@ async def main():
         for k in ("web", "tiny"):
             if len(out[k]) < len(old.get(k, [])):
                 out[k] = sorted(set(out[k]) | set(old[k]))
+            if old.get(k + "_ok"):  # guarda o que já passou no teste de navegador
+                still = set(out[k])
+                out[k + "_ok"] = [u for u in old[k + "_ok"] if u in still]
     except Exception:
         pass
     json.dump(out, open("ok.json", "w", encoding="utf-8"), separators=(",", ":"))

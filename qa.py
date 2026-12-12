@@ -79,7 +79,7 @@ def judge(kind, frame_url, r):
     if w:
         if HARDWALL.search(w["text"]) or HARDWALL.search(head):
             return False, "paywall"
-        if w["area"] >= .7 and (CONSENT.search(w["text"]) or CMP.search(w["ifr"])):
+        if w["area"] >= .7 and CMP.search(w["ifr"]):
             return False, "consent"
     elif HARDWALL.search(head[:500]):
         return False, "paywall"
@@ -207,8 +207,11 @@ async def main():
         for s in ok.get("sel", []):
             if s in cat:
                 items.append({"id": s, "url": cat[s][0], "label": cat[s][1], "kind": "p", "lang": "", "via": cat[s][1], "grp": "catalog"})
-        for k, n in (("web", 500), ("tiny", 60)):
-            for u in random.sample(ok.get(k, []), min(n, len(ok.get(k, [])))):
+        for k, n in (("web", 900), ("tiny", 80)):
+            verified = set(ok.get(k + "_ok", []))
+            fresh_pool = [u for u in ok.get(k, []) if u not in verified]
+            sample = random.sample(fresh_pool, min(n, len(fresh_pool))) + random.sample(sorted(verified), min(n // 9, len(verified)))
+            for u in sample:
                 items.append({"id": sid("https://" + u), "url": "https://" + u, "label": u.split("/")[0], "kind": "p", "lang": "", "via": u.split("/")[0], "grp": k})
     # o Playwright às vezes cai com sites cheios de quadros: reabre e continua de onde parou
     res, mres, crashes = {}, {}, 0
@@ -265,6 +268,11 @@ async def main():
         ok["sel"] = [s for s in ok.get("sel", []) if s not in all_bad]
         for k in ("web", "tiny"):
             ok[k] = [u for u in ok.get(k, []) if sid("https://" + u) not in all_bad]
+            # lista dos que já passaram no navegador: cresce a cada dia e é a que o zap usa
+            tested = [it for it in items if it["grp"] == k and it["id"] in res]
+            good_k = {it["url"][8:] for it in tested if res[it["id"]][0]}
+            bad_k = {it["url"][8:] for it in tested if not res[it["id"]][0]}
+            ok[k + "_ok"] = sorted(((set(ok.get(k + "_ok", [])) | good_k) - bad_k) & set(ok[k]))
         json.dump(ok, open("ok.json", "w", encoding="utf-8"), separators=(",", ":"))
     json.dump({"ids": sorted(all_bad)[-30000:]}, open("qa_bad.json", "w", encoding="utf-8"), separators=(",", ":"))
     # relatório

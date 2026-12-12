@@ -57,7 +57,7 @@ jobs:
           if [ -f .run_qa ]; then
             pip install playwright pillow
             python -m playwright install --with-deps chromium
-            python qa.py
+            python qa.py || { echo "O teste falhou: publica a lista já testada de ontem"; if [ -s prev_fresh.json ]; then cp prev_fresh.json fresh.json; fi; }
           else
             echo "Sem conteúdo novo: usa o teste de antes."
             if [ -s prev_qa_bad.json ]; then cp prev_qa_bad.json qa_bad.json; fi

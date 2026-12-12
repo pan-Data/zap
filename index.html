@@ -234,11 +234,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
 
-<script src="config.js?v=1797072000"></script>
-<script src="cover.js?v=1797072000"></script>
-<script src="catalogo.js?v=1797072000"></script>
-<script src="i18n.js?v=1797072000"></script>
-<script src="i18n-site.js?v=1797072000"></script>
+<script src="config.js?v=1797074000"></script>
+<script src="cover.js?v=1797074000"></script>
+<script src="catalogo.js?v=1797074000"></script>
+<script src="i18n.js?v=1797074000"></script>
+<script src="i18n-site.js?v=1797074000"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -708,7 +708,7 @@ function loadFresh(j){
   FRESH=F;
 }
 const loadData=()=>Promise.all([
-  fetch('ok.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.sel)&&Array.isArray(j.web)){OK={sel:new Set(j.sel),live:j.live||{}};REDE.web=j.web.map(u=>'https://'+u);REDE.tiny=(j.tiny||[]).map(u=>'https://'+u);return}return fetch('rede.txt').then(r=>r.ok?r.text():'').then(loadList)}).catch(()=>fetch('rede.txt').then(r=>r.text()).then(loadList).catch(()=>{})),
+  fetch('ok.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.sel)&&Array.isArray(j.web)){OK={sel:new Set(j.sel),live:j.live||{}};const W=Array.isArray(j.web_ok)&&j.web_ok.length>=300?j.web_ok:j.web,Tn=Array.isArray(j.tiny_ok)&&j.tiny_ok.length>=30?j.tiny_ok:(j.tiny||[]);REDE.web=W.map(u=>'https://'+u);REDE.tiny=Tn.map(u=>'https://'+u);return}return fetch('rede.txt').then(r=>r.ok?r.text():'').then(loadList)}).catch(()=>fetch('rede.txt').then(r=>r.text()).then(loadList).catch(()=>{})),
   fetch('fresh.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(loadFresh).catch(()=>{})
 ]).finally(()=>{for(const k of ['web','tiny'])RSET[k]=new Set(REDE[k].map(sid));prepNext()});
 dataP=loadData();
