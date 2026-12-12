@@ -27,11 +27,19 @@ f.onload=()=>{window.__done=Date.now()};st.appendChild(f);window.__t0=Date.now()
 </script></body></html>""".replace("'SB'", "'" + SB + "'").replace("'AL'", "'" + AL + "'")
 PROBE = """() => {const b=document.body;if(!b)return{nobody:true,title:document.title||''};
 const cs=getComputedStyle(b),de=getComputedStyle(document.documentElement),t=(b.innerText||'').replace(/\\s+/g,' ').trim();
-return{title:document.title||'',len:t.length,head:t.slice(0,500),media:document.querySelectorAll('img,video,canvas,svg,picture,iframe').length,
+const vw=innerWidth,vh=innerHeight;let wall=null;
+for(const [px,py] of [[.5,.5],[.5,.3],[.5,.72]]){let e=document.elementFromPoint(vw*px,vh*py);
+while(e&&e!==b&&e!==document.documentElement){const c=getComputedStyle(e);if(c.position==='fixed'||c.position==='sticky'){const r=e.getBoundingClientRect();
+const a=Math.max(0,Math.min(r.right,vw)-Math.max(r.left,0))*Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/(vw*vh);
+if(a>.25){const f=e.tagName==='IFRAME'?e:e.querySelector('iframe');wall={area:Math.round(a*100)/100,text:(e.innerText||'').replace(/\\s+/g,' ').slice(0,700),ifr:f?(f.src||''):''};break}}e=e.parentElement}if(wall)break}
+return{title:document.title||'',len:t.length,head:t.slice(0,500),media:document.querySelectorAll('img,video,canvas,svg,picture,iframe').length,wall,
 hidden:cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)<0.1||de.display==='none'||de.visibility==='hidden'}}"""
 BOT = re.compile(r"just a moment|checking your browser|verify you are human|attention required|access denied|403 forbidden|request blocked|not acceptable|enable javascript and cookies|are you a robot|unusual traffic|captcha|ddos protection|security check|you have been blocked|error 1020", re.I)
 YTBAD = re.compile(r"video unavailable|playback on other websites has been disabled|this video is private|this video is unavailable|sign in to confirm|error 15[0-3]|video player configuration error|v[ií]deo indispon[ií]vel|video non disponibile", re.I)
 NOTF = re.compile(r"\b404\b|page not found|not found|p[aá]gina n[aã]o encontrada|pagina non trovata|page introuvable|seite nicht gefunden", re.I)
+CONSENT = re.compile(r"cookie|consent|privacy|gdpr|datenschutz|zustimm|einwillig|akzeptier|accetta|consenso|aceptar|consentimiento|accepter|consentement|aceitar|consentimento|werbung|abonn|subscri|abbonati|suscr|assin", re.I)
+HARDWALL = re.compile(r"consent is not possible inside an iframe|open (this )?page in its own window|nicht (innerhalb|in) eine[sm] iframe|with advertising.{0,80}(subscri|abo)|mit werbung.{0,120}(abo|werbefrei)|pur[- ]?abo|accept and continue.{0,160}subscri|subscribe and decline|rifiuta e abbonati|accetta e continua.{0,160}abbona|aceptar y continuar.{0,160}suscr|aceitar e continuar.{0,160}assin", re.I)
+CMP = re.compile(r"sourcepoint|sp-prod|privacy-mgmt|consensu|cookiebot|didomi|onetrust|quantcast|usercentrics|trustarc|consentmanager|iubenda|cmp\.", re.I)
 FRAMEMSG = re.compile(r"cannot be displayed in a frame|can't be displayed in a frame|refused to connect|framing is not allowed|open this page in a new window", re.I)
 
 
@@ -65,6 +73,14 @@ def judge(kind, frame_url, r):
         return False, "404"
     if r["len"] < 60 and r["media"] == 0:
         return False, "blank"
+    w = r.get("wall")
+    if w:
+        if HARDWALL.search(w["text"]) or HARDWALL.search(head):
+            return False, "paywall"
+        if w["area"] >= .7 and (CONSENT.search(w["text"]) or CMP.search(w["ifr"])):
+            return False, "consent"
+    elif HARDWALL.search(head[:500]):
+        return False, "paywall"
     return True, "ok"
 
 

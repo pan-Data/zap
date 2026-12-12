@@ -78,7 +78,7 @@ jobs:
       - name: Montar o site
         run: |
           mkdir -p _site
-          cp -r index.html config.js cover.js catalogo.js i18n.js i18n-site.js rede.txt manifest.webmanifest sw.js icons _site/
+          cp -r index.html config.js cover.js catalogo.js i18n.js i18n-site.js rede.txt manifest.webmanifest sw.js og.jpg icons _site/
           if [ -f ok.json ]; then cp ok.json _site/; fi
           if [ -s fresh.json ]; then cp fresh.json _site/; fi
           if [ -s qa_bad.json ]; then cp qa_bad.json _site/; fi
@@ -95,3 +95,29 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  e2e:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
+      - name: Esperar o site novo entrar no ar
+        run: sleep 40
+      - name: Testar o site publicado, no computador e no celular
+        run: python e2e.py
+        continue-on-error: true
+        env:
+          SITE: https://pan-data.github.io/zap/
+          E2E_HITS: "40"
+      - name: Publicar o resultado (ramo e2e)
+        if: hashFiles('e2e_report.json') != ''
+        run: |
+          mkdir -p /tmp/e2e && cp e2e_report.json /tmp/e2e/ && (cp e2e_sheet.jpg /tmp/e2e/ || true)
+          cd /tmp/e2e && git init -q && git checkout -q -b e2e
+          git -c user.name=zap-bot -c user.email=zap-bot@users.noreply.github.com add -A
+          git -c user.name=zap-bot -c user.email=zap-bot@users.noreply.github.com commit -qm "Teste do site $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" e2e
