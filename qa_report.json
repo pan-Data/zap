@@ -1,0 +1,3606 @@
+{
+ "date": "2027-01-01 13:33 UTC",
+ "tested": 3683,
+ "passed": 2928,
+ "crashes": 0,
+ "mobile_tested": 2231,
+ "mobile_failed": 193,
+ "untested": 0,
+ "median_secs": 1.4,
+ "by_group": {
+  "fresh-p": [
+   1557,
+   1109
+  ],
+  "fresh-v": [
+   892,
+   890
+  ],
+  "catalog": [
+   226,
+   173
+  ],
+  "web": [
+   1000,
+   748
+  ],
+  "tiny": [
+   8,
+   8
+  ]
+ },
+ "by_lang": {
+  "pt": [
+   173,
+   148
+  ],
+  "en": [
+   1729,
+   1448
+  ],
+  "?": [
+   1558,
+   1147
+  ],
+  "it": [
+   48,
+   38
+  ],
+  "es": [
+   102,
+   86
+  ],
+  "de": [
+   40,
+   29
+  ],
+  "fr": [
+   33,
+   32
+  ]
+ },
+ "reasons": {
+  "ok": 2928,
+  "blocked": 423,
+  "celular-blocked": 30,
+  "nobody": 85,
+  "celular-nobody": 39,
+  "bot": 15,
+  "celular-bot": 119,
+  "celular-blank": 2,
+  "blank": 15,
+  "celular-paywall": 2,
+  "paywall": 9,
+  "hidden": 9,
+  "404": 2,
+  "video": 2,
+  "noeval": 2,
+  "celular-noeval": 1
+ },
+ "by_via": {
+  "Global Voices": [
+   31,
+   20
+  ],
+  "The Marginalian": [
+   21,
+   21
+  ],
+  "Aeon": [
+   21,
+   21
+  ],
+  "g1": [
+   21,
+   18
+  ],
+  "Mental Floss": [
+   21,
+   21
+  ],
+  "ArchDaily": [
+   21,
+   21
+  ],
+  "Focus": [
+   20,
+   20
+  ],
+  "Folha": [
+   20,
+   14
+  ],
+  "Meduza": [
+   20,
+   20
+  ],
+  "The Diplomat": [
+   20,
+   0
+  ],
+  "The Quietus": [
+   20,
+   0
+  ],
+  "Scroll.in": [
+   20,
+   0
+  ],
+  "Popular Science": [
+   20,
+   20
+  ],
+  "Infobae": [
+   20,
+   20
+  ],
+  "Spektrum": [
+   20,
+   20
+  ],
+  "PsyPost": [
+   20,
+   10
+  ],
+  "Balkan Insight": [
+   20,
+   0
+  ],
+  "Observador": [
+   20,
+   14
+  ],
+  "Bloody Disgusting": [
+   20,
+   0
+  ],
+  "The Japan Times": [
+   20,
+   18
+  ],
+  "Earth.com": [
+   20,
+   20
+  ],
+  "Grist": [
+   20,
+   15
+  ],
+  "Psyche": [
+   20,
+   20
+  ],
+  "Game Developer": [
+   20,
+   20
+  ],
+  "Good News Network": [
+   20,
+   20
+  ],
+  "elDiario.es": [
+   20,
+   20
+  ],
+  "Canaltech": [
+   20,
+   20
+  ],
+  "Stereogum": [
+   20,
+   20
+  ],
+  "Golem": [
+   20,
+   9
+  ],
+  "Africa Is a Country": [
+   20,
+   20
+  ],
+  "Universe Today": [
+   20,
+   20
+  ],
+  "PetaPixel": [
+   20,
+   0
+  ],
+  "Laughing Squid": [
+   20,
+   20
+  ],
+  "Creative Boom": [
+   20,
+   20
+  ],
+  "ScienceDaily": [
+   20,
+   20
+  ],
+  "RNZ": [
+   20,
+   20
+  ],
+  "Greater Good": [
+   18,
+   18
+  ],
+  "Mongabay": [
+   17,
+   17
+  ],
+  "The Local Italy": [
+   17,
+   15
+  ],
+  "Open Culture": [
+   16,
+   1
+  ],
+  "Yanko Design": [
+   16,
+   16
+  ],
+  "Aquarium Drunkard": [
+   15,
+   15
+  ],
+  "404 Media": [
+   15,
+   14
+  ],
+  "Eos": [
+   15,
+   6
+  ],
+  "Numerama": [
+   15,
+   15
+  ],
+  "Siliconera": [
+   15,
+   0
+  ],
+  "Lobsters": [
+   15,
+   14
+  ],
+  "NPR Music": [
+   13,
+   4
+  ],
+  "Design Milk": [
+   12,
+   12
+  ],
+  "Notes from Poland": [
+   12,
+   12
+  ],
+  "Visual Capitalist": [
+   11,
+   0
+  ],
+  "Futility Closet": [
+   11,
+   9
+  ],
+  "Make:": [
+   11,
+   7
+  ],
+  "Nautilus": [
+   11,
+   11
+  ],
+  "Reductress": [
+   11,
+   0
+  ],
+  "Agência Brasil": [
+   10,
+   10
+  ],
+  "Jot Down": [
+   10,
+   0
+  ],
+  "CrimeReads": [
+   10,
+   9
+  ],
+  "EarthSky": [
+   10,
+   10
+  ],
+  "NPR": [
+   10,
+   0
+  ],
+  "Valigia Blu": [
+   10,
+   0
+  ],
+  "Pluralistic": [
+   10,
+   5
+  ],
+  "Le Grand Continent": [
+   10,
+   9
+  ],
+  "Defector": [
+   10,
+   10
+  ],
+  "PUNCH": [
+   10,
+   10
+  ],
+  "Clarín": [
+   10,
+   10
+  ],
+  "Pesquisa FAPESP": [
+   10,
+   0
+  ],
+  "Outside": [
+   10,
+   10
+  ],
+  "Big Think": [
+   10,
+   0
+  ],
+  "Literary Hub": [
+   10,
+   9
+  ],
+  "Daily Nous": [
+   10,
+   0
+  ],
+  "Vimeo Staff Picks": [
+   10,
+   10
+  ],
+  "Vintage Everyday": [
+   9,
+   4
+  ],
+  "Daring Fireball": [
+   9,
+   9
+  ],
+  "Hackaday": [
+   8,
+   8
+  ],
+  "Language Log": [
+   8,
+   7
+  ],
+  "Overly Sarcastic Productions": [
+   8,
+   8
+  ],
+  "Jenny Mustard": [
+   8,
+   8
+  ],
+  "ESOTERICA": [
+   8,
+   8
+  ],
+  "Bright Sun Films": [
+   8,
+   8
+  ],
+  "ScienceEtonnante": [
+   8,
+   8
+  ],
+  "Adam Savage’s Tested": [
+   8,
+   8
+  ],
+  "agadmator's Chess Channel": [
+   8,
+   8
+  ],
+  "Fireship": [
+   8,
+   8
+  ],
+  "How To Drink": [
+   8,
+   8
+  ],
+  "Nova Lectio": [
+   8,
+   8
+  ],
+  "Vsauce": [
+   8,
+   8
+  ],
+  "Jay Leno's Garage": [
+   8,
+   8
+  ],
+  "TED-Ed": [
+   8,
+   8
+  ],
+  "Night Mind": [
+   8,
+   8
+  ],
+  "NASA": [
+   8,
+   8
+  ],
+  "SpaceToday": [
+   8,
+   8
+  ],
+  "minutephysics": [
+   8,
+   8
+  ],
+  "Langfocus": [
+   8,
+   8
+  ],
+  "Astrum": [
+   8,
+   8
+  ],
+  "James Hoffmann": [
+   8,
+   8
+  ],
+  "The Why Files": [
+   8,
+   8
+  ],
+  "Numberphile": [
+   8,
+   8
+  ],
+  "Exploring With Josh": [
+   8,
+   8
+  ],
+  "Kara and Nate": [
+   8,
+   8
+  ],
+  "Real Engineering": [
+   8,
+   8
+  ],
+  "MrBallen": [
+   8,
+   8
+  ],
+  "Economics Explained": [
+   8,
+   8
+  ],
+  "Cracking The Cryptic": [
+   8,
+   8
+  ],
+  "Buenas Ideias": [
+   8,
+   8
+  ],
+  "Patrick Boyle": [
+   8,
+   8
+  ],
+  "OceanX": [
+   8,
+   8
+  ],
+  "Abroad in Japan": [
+   8,
+   8
+  ],
+  "People Make Games": [
+   8,
+   8
+  ],
+  "Stand-up Maths": [
+   8,
+   8
+  ],
+  "Mark Wiens": [
+   8,
+   8
+  ],
+  "National Geographic Brasil": [
+   8,
+   8
+  ],
+  "Cool Worlds": [
+   8,
+   8
+  ],
+  "Geopop": [
+   8,
+   8
+  ],
+  "/noclip": [
+   8,
+   8
+  ],
+  "Psych2Go": [
+   8,
+   8
+  ],
+  "NativLang": [
+   8,
+   8
+  ],
+  "OddityArchive": [
+   8,
+   8
+  ],
+  "Luisito Comunica": [
+   8,
+   8
+  ],
+  "Dropout": [
+   8,
+   8
+  ],
+  "SciShow": [
+   8,
+   8
+  ],
+  "Canal Nostalgia TV": [
+   8,
+   8
+  ],
+  "Ryan George": [
+   8,
+   8
+  ],
+  "CrashCourse": [
+   8,
+   8
+  ],
+  "Stefan Milo": [
+   8,
+   8
+  ],
+  "LGR": [
+   8,
+   8
+  ],
+  "BBC Earth": [
+   8,
+   8
+  ],
+  "City Beautiful": [
+   8,
+   7
+  ],
+  "SmarterEveryDay": [
+   8,
+   8
+  ],
+  "PolyMatter": [
+   8,
+   8
+  ],
+  "The 8-Bit Guy": [
+   8,
+   8
+  ],
+  "Lessons from the Screenplay": [
+   8,
+   8
+  ],
+  "Mrwhosetheboss": [
+   8,
+   8
+  ],
+  "Two Minute Papers": [
+   8,
+   8
+  ],
+  "Free Documentary": [
+   8,
+   8
+  ],
+  "Tom Scott": [
+   8,
+   8
+  ],
+  "The Dodo": [
+   8,
+   8
+  ],
+  "Wendover Productions": [
+   8,
+   8
+  ],
+  "Nerdologia": [
+   8,
+   8
+  ],
+  "Button Poetry": [
+   8,
+   8
+  ],
+  "Nerdwriter1": [
+   8,
+   8
+  ],
+  "WODE MAYA": [
+   8,
+   8
+  ],
+  "Marques Brownlee": [
+   8,
+   8
+  ],
+  "National Geographic": [
+   8,
+   8
+  ],
+  "Date un Voltio": [
+   8,
+   8
+  ],
+  "Brave Wilderness": [
+   8,
+   8
+  ],
+  "Techmoan": [
+   8,
+   8
+  ],
+  "KEXP": [
+   8,
+   8
+  ],
+  "Chris Ramsay": [
+   8,
+   8
+  ],
+  "Game Maker's Toolkit": [
+   8,
+   8
+  ],
+  "Doctor Mike": [
+   8,
+   8
+  ],
+  "PBS Eons": [
+   8,
+   8
+  ],
+  "Practical Engineering": [
+   8,
+   8
+  ],
+  "Gigguk": [
+   8,
+   7
+  ],
+  "DW Documentary": [
+   8,
+   8
+  ],
+  "The Black Vault": [
+   7,
+   7
+  ],
+  "Amusing Planet": [
+   7,
+   0
+  ],
+  "Hacker News": [
+   7,
+   4
+  ],
+  "Booooooom": [
+   7,
+   6
+  ],
+  "The B1M": [
+   7,
+   7
+  ],
+  "TED": [
+   7,
+   7
+  ],
+  "GothamChess": [
+   7,
+   7
+  ],
+  "WIRED": [
+   7,
+   7
+  ],
+  "Bon Appétit": [
+   7,
+   7
+  ],
+  "Philosophy Tube": [
+   7,
+   7
+  ],
+  "Best Ever Food Review Show": [
+   7,
+   7
+  ],
+  "Great Art Explained": [
+   7,
+   7
+  ],
+  "Polyphonic": [
+   7,
+   7
+  ],
+  "Y Combinator": [
+   7,
+   7
+  ],
+  "Drew Binsky": [
+   7,
+   7
+  ],
+  "Minutos Psíquicos": [
+   7,
+   7
+  ],
+  "QuantumFracture": [
+   6,
+   6
+  ],
+  "COLORS": [
+   6,
+   6
+  ],
+  "Pipocando": [
+   6,
+   6
+  ],
+  "Ciência Todo Dia": [
+   6,
+   6
+  ],
+  "Kurzgesagt – In a Nutshell": [
+   6,
+   6
+  ],
+  "Epic Gardening": [
+   6,
+   6
+  ],
+  "Stuff Made Here": [
+   6,
+   6
+  ],
+  "Mentour Pilot": [
+   6,
+   6
+  ],
+  "Manual do Mundo": [
+   6,
+   6
+  ],
+  "101 Cookbooks": [
+   5,
+   0
+  ],
+  "Existential Comics": [
+   5,
+   5
+  ],
+  "xkcd": [
+   5,
+   5
+  ],
+  "Simple History": [
+   5,
+   5
+  ],
+  "Climate Town": [
+   5,
+   5
+  ],
+  "PBS Space Time": [
+   5,
+   5
+  ],
+  "Computerphile": [
+   5,
+   5
+  ],
+  "Cinema Therapy": [
+   5,
+   5
+  ],
+  "Veritasium": [
+   5,
+   5
+  ],
+  "3Blue1Brown": [
+   5,
+   5
+  ],
+  "La Hiperactina": [
+   5,
+   5
+  ],
+  "Austin Kleon": [
+   4,
+   4
+  ],
+  "Centauri Dreams": [
+   4,
+   4
+  ],
+  "Our World in Data": [
+   4,
+   4
+  ],
+  "Fashionista": [
+   4,
+   4
+  ],
+  "Nexpo": [
+   4,
+   4
+  ],
+  "Academia Play": [
+   4,
+   4
+  ],
+  "The School of Life": [
+   4,
+   4
+  ],
+  "Johnny Harris": [
+   4,
+   4
+  ],
+  "carwow": [
+   4,
+   4
+  ],
+  "Mark Rober": [
+   4,
+   4
+  ],
+  "ANDREW HUANG": [
+   3,
+   3
+  ],
+  "Defunctland": [
+   3,
+   3
+  ],
+  "Thoughty2": [
+   3,
+   3
+  ],
+  "Ali Abdaal": [
+   3,
+   3
+  ],
+  "The Astrology Podcast": [
+   3,
+   3
+  ],
+  "CGP Grey": [
+   3,
+   3
+  ],
+  "Messy Nessy Chic": [
+   2,
+   2
+  ],
+  "hearinglosshelp.com": [
+   2,
+   2
+  ],
+  "galaxycow.com": [
+   2,
+   2
+  ],
+  "itsallaboutthebit.com": [
+   2,
+   2
+  ],
+  "NileRed": [
+   2,
+   2
+  ],
+  "Not Just Bikes": [
+   2,
+   2
+  ],
+  "Barbascura X": [
+   2,
+   2
+  ],
+  "DamiLee": [
+   2,
+   2
+  ],
+  "Vox": [
+   2,
+   2
+  ],
+  "BBC News Brasil": [
+   2,
+   2
+  ],
+  "NEVER TOO SMALL": [
+   2,
+   2
+  ],
+  "영국남자 Korean Englishman": [
+   2,
+   2
+  ],
+  "boxofcables.dev": [
+   1,
+   1
+  ],
+  "edmundlam.github.io": [
+   1,
+   1
+  ],
+  "urbansurvival.com": [
+   1,
+   1
+  ],
+  "milesberry.net": [
+   1,
+   1
+  ],
+  "mackow.ski": [
+   1,
+   1
+  ],
+  "programmingbrain.com": [
+   1,
+   1
+  ],
+  "instituteofcaninebiology.org": [
+   1,
+   1
+  ],
+  "sharpee.plover.net": [
+   1,
+   1
+  ],
+  "foolsgold.bearblog.dev": [
+   1,
+   0
+  ],
+  "candycornsoldiers.bearblog.dev": [
+   1,
+   0
+  ],
+  "mariobergeron.com": [
+   1,
+   1
+  ],
+  "darlamsands.blogspot.com": [
+   1,
+   0
+  ],
+  "tonyalicea.dev": [
+   1,
+   1
+  ],
+  "blindaccessjournal.com": [
+   1,
+   1
+  ],
+  "blog.sulimans.space": [
+   1,
+   0
+  ],
+  "allthoughts.me": [
+   1,
+   1
+  ],
+  "bytefish.de": [
+   1,
+   1
+  ],
+  "trueblue.bearblog.dev": [
+   1,
+   0
+  ],
+  "greatwhitecon.info": [
+   1,
+   1
+  ],
+  "justfielding.com": [
+   1,
+   1
+  ],
+  "links.narf.pl": [
+   1,
+   1
+  ],
+  "psychotronicpaul.blogspot.com": [
+   1,
+   0
+  ],
+  "nancy.cc": [
+   1,
+   0
+  ],
+  "destevez.net": [
+   1,
+   0
+  ],
+  "crt.the-mori.com": [
+   1,
+   1
+  ],
+  "essentialwilderness.com": [
+   1,
+   0
+  ],
+  "douglasjohnson.ghost.io": [
+   1,
+   1
+  ],
+  "astrohacker.com": [
+   1,
+   0
+  ],
+  "developer-capybara.bearblog.dev": [
+   1,
+   0
+  ],
+  "rosesecurity.dev": [
+   1,
+   1
+  ],
+  "whereabout-f.bearblog.dev": [
+   1,
+   0
+  ]
+ },
+ "fails": [
+  [
+   "fresh-p",
+   "101 Cookbooks",
+   "blocked",
+   "https://www.101cookbooks.com/black-bean-soup/"
+  ],
+  [
+   "fresh-p",
+   "Vintage Everyday",
+   "celular-blocked",
+   "https://www.vintag.es/2026/12/1890s-athens.html"
+  ],
+  [
+   "fresh-p",
+   "Visual Capitalist",
+   "blocked",
+   "https://www.visualcapitalist.com/ranked-annual-working-hours-across-the-oecd/"
+  ],
+  [
+   "fresh-p",
+   "Visual Capitalist",
+   "blocked",
+   "https://www.visualcapitalist.com/mapped-u-s-states-with-the-oldest-and-youngest-populations/"
+  ],
+  [
+   "fresh-p",
+   "Folha",
+   "blocked",
+   "https://f5.folha.uol.com.br/astrologia/2027/01/com-marte-retrogrado-a-pressa-pode-atrapalhar-seus-planos-em-janeiro-confira-previsoes.shtml"
+  ],
+  [
+   "fresh-p",
+   "Global Voices",
+   "nobody",
+   "https://globalvoices.org/2026/12/31/an-uneasy-calm-inside-the-cuban-city-of-matanzas-after-us-attack/"
+  ],
+  [
+   "fresh-p",
+   "Open Culture",
+   "celular-nobody",
+   "https://www.openculture.com/2026/12/the-complete-sherlock-holmes-audiobook-collection.html"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2026/12/in-malaysia-anwar-and-zahids-uneasy-political-marriage-dissolves/"
+  ],
+  [
+   "fresh-p",
+   "Jot Down",
+   "blocked",
+   "https://www.jotdown.es/2026/12/raul-magallon-entrevista/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/subscriber-area/organic-intelligence/organic-intelligence-lxiii-bone-chilling-folk-carols-for-christmas/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098048/side-quest-glued-to-the-life-of-birds-with-my-new-binoculars"
+  ],
+  [
+   "fresh-p",
+   "Vintage Everyday",
+   "bot",
+   "https://www.vintag.es/2026/12/bettina-graziani.html"
+  ],
+  [
+   "fresh-p",
+   "Folha",
+   "nobody",
+   "https://www1.folha.uol.com.br/mercado/2027/01/china-promete-retaliar-contra-lei-dos-eua-que-proibe-carros-chineses.shtml"
+  ],
+  [
+   "fresh-p",
+   "CrimeReads",
+   "celular-nobody",
+   "https://crimereads.com/the-best-crime-movies-of-2026/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098042/side-quest-hobnobbing-with-kolkatas-cacophony-of-ghosts"
+  ],
+  [
+   "fresh-p",
+   "Folha",
+   "celular-nobody",
+   "https://www1.folha.uol.com.br/colunas/mauro-calliari/2027/01/a-aventura-das-palavras-em-tres-tempos-e-tres-livros.shtml"
+  ],
+  [
+   "fresh-p",
+   "PsyPost",
+   "blocked",
+   "https://www.psypost.org/psychology-study-finds-popular-new-years-resolution-advice-shows-no-convincing-payoff-over-12-months/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "nobody",
+   "https://balkaninsight.com/2026/12/30/on-bulgarias-black-sea-coast-reformists-struggle-to-stay-above-water/bi/"
+  ],
+  [
+   "fresh-p",
+   "NPR",
+   "blocked",
+   "https://www.npr.org/2027/01/01/g-s1-162026/up-first-newsletter-trump-iran-east-potomac-park-canada-tariffs-world-changes-2027"
+  ],
+  [
+   "fresh-p",
+   "NPR",
+   "nobody",
+   "https://www.npr.org/2027/01/01/nx-s1-6087782/new-year-new-chapter"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "nobody",
+   "https://balkaninsight.com/2026/12/29/europes-heatwaves-expose-widening-divide-over-who-can-stay-cool/rd/"
+  ],
+  [
+   "fresh-p",
+   "foolsgold.bearblog.dev",
+   "blocked",
+   "https://foolsgold.bearblog.dev/hello-again/"
+  ],
+  [
+   "fresh-p",
+   "candycornsoldiers.bearblog.dev",
+   "blocked",
+   "https://candycornsoldiers.bearblog.dev/an-apology-to-galaxian/"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/interviews/3979634/hokum-editor-witch-scene-best-of-2026/"
+  ],
+  [
+   "fresh-p",
+   "Global Voices",
+   "celular-blocked",
+   "https://globalvoices.org/2026/12/28/the-urgent-need-for-legal-reform-equal-protection-and-justice-for-marital-rape-survivors-in-nepal/"
+  ],
+  [
+   "fresh-p",
+   "NPR Music",
+   "nobody",
+   "https://www.npr.org/2026/12/31/nx-s1-6088807/british-indie-label-that-brought-the-world-the-smiths-and-the-strokes-turned-50"
+  ],
+  [
+   "fresh-p",
+   "darlamsands.blogspot.com",
+   "celular-bot",
+   "https://darlamsands.blogspot.com/2026/12/more-of-my-typical-silliness-and-much.html"
+  ],
+  [
+   "fresh-p",
+   "NPR",
+   "blocked",
+   "https://www.npr.org/2027/01/01/nx-s1-6097248/year-ahead-world-2027"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2026/12/the-middle-corridor-to-further-strengthen-sino-kazakh-relations/"
+  ],
+  [
+   "fresh-p",
+   "Valigia Blu",
+   "blocked",
+   "https://www.valigiablu.it/trump-musk-fondi-destre-pressioni-europa-no-veto/"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/video-games/3979702/recreate-dog-soldiers-in-upcoming-pvp-game-prey-for-dawn-teaser/"
+  ],
+  [
+   "fresh-p",
+   "blog.sulimans.space",
+   "blocked",
+   "https://blog.sulimans.space/sex-on-the-beat/"
+  ],
+  [
+   "fresh-p",
+   "Pluralistic",
+   "blocked",
+   "https://pluralistic.net/2026/12/10/wouldja-like-to-buy-an-o/"
+  ],
+  [
+   "fresh-p",
+   "Le Grand Continent",
+   "celular-nobody",
+   "https://legrandcontinent.eu/fr/2026/12/31/lia-a-deja-commence-a-percer-les-secrets-cryptographiques-dinternet/"
+  ],
+  [
+   "fresh-p",
+   "Amusing Planet",
+   "blocked",
+   "https://www.amusingplanet.com/2026/12/the-south-pointing-chariot.html"
+  ],
+  [
+   "fresh-p",
+   "trueblue.bearblog.dev",
+   "blocked",
+   "https://trueblue.bearblog.dev/sleep-deprived-september/"
+  ],
+  [
+   "fresh-p",
+   "Hacker News",
+   "blocked",
+   "https://scitechdaily.com/squid-are-breaking-the-rules-of-how-brains-grow/"
+  ],
+  [
+   "fresh-p",
+   "Pluralistic",
+   "celular-blocked",
+   "https://pluralistic.net/2026/12/12/vaderism/"
+  ],
+  [
+   "fresh-p",
+   "NPR Music",
+   "blocked",
+   "https://www.npr.org/2026/12/28/nx-s1-6088774/ken-tucker-year-end-music-2026"
+  ],
+  [
+   "fresh-p",
+   "PsyPost",
+   "blocked",
+   "https://www.psypost.org/why-does-mdma-make-heavy-drinking-rats-cut-back-neuroscientists-point-to-the-amygdala/"
+  ],
+  [
+   "fresh-p",
+   "g1",
+   "blocked",
+   "https://g1.globo.com/sp/santos-regiao/noticia/2027/01/01/familiares-e-amigos-chegam-ao-velorio-do-goleiro-diogenes-da-mae-e-do-filho-bebe-em-santos-video.ghtml"
+  ],
+  [
+   "fresh-p",
+   "Folha",
+   "celular-nobody",
+   "https://www1.folha.uol.com.br/cotidiano/2027/01/trajetoria-de-queda-da-populacao-pode-comecar-em-2027-em-alagoas-e-no-rio-grande-do-sul.shtml"
+  ],
+  [
+   "fresh-p",
+   "Make:",
+   "celular-nobody",
+   "https://makezine.com/article/craft/fine-art/trees-transistors-and-time/"
+  ],
+  [
+   "fresh-p",
+   "Jot Down",
+   "blocked",
+   "https://www.jotdown.es/2027/01/diderot-monja/"
+  ],
+  [
+   "fresh-p",
+   "NPR",
+   "blocked",
+   "https://www.npr.org/2027/01/01/nx-s1-6098528/california-high-court-rejects-governors-request-commute-hundreds-death-row-sentences"
+  ],
+  [
+   "fresh-p",
+   "PsyPost",
+   "blocked",
+   "https://www.psypost.org/new-study-reveals-higher-average-narcissism-is-linked-to-more-searches-for-ozempic-in-high-obesity-states/"
+  ],
+  [
+   "fresh-p",
+   "g1",
+   "celular-blocked",
+   "https://g1.globo.com/pa/santarem-regiao/noticia/2027/01/01/incendios-mobilizam-corpo-de-bombeiros-em-diferentes-bairros-de-santarem.ghtml"
+  ],
+  [
+   "fresh-p",
+   "psychotronicpaul.blogspot.com",
+   "celular-bot",
+   "https://psychotronicpaul.blogspot.com/2026/12/christmas-2026-means-fun-for-all-ages.html"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/video-games/3979697/steam-demo-for-upcoming-first-person-psychological-horror-game-jiaohun-now-available-trailer/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/opinion-and-essays/black-sky-thinking/steve-reich-four-organs-review/"
+  ],
+  [
+   "fresh-p",
+   "NPR Music",
+   "celular-blocked",
+   "https://www.npr.org/2026/12/26/nx-s1-5753674-e1/how-cmat-blends-country-rock-and-traditional-irish-music-on-euro-country"
+  ],
+  [
+   "fresh-p",
+   "nancy.cc",
+   "blocked",
+   "https://www.nancy.cc/2026/12/29/popular-baby-names-australia-2025/"
+  ],
+  [
+   "fresh-p",
+   "destevez.net",
+   "nobody",
+   "https://destevez.net/2026/12/dbpsk-ber-and-fer/"
+  ],
+  [
+   "fresh-p",
+   "essentialwilderness.com",
+   "celular-blocked",
+   "https://essentialwilderness.com/tired-of-sleeping-cold-improve-your-sleeping-mat-first/"
+  ],
+  [
+   "fresh-p",
+   "astrohacker.com",
+   "blocked",
+   "https://astrohacker.com/blog/2026-12-31-the-year-programmers-stopped-reading-code"
+  ],
+  [
+   "fresh-p",
+   "developer-capybara.bearblog.dev",
+   "blocked",
+   "https://developer-capybara.bearblog.dev/separation-of-concerns-from-the-perspective-of-a-large-rodent/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "nobody",
+   "https://balkaninsight.com/2026/12/28/instagram-is-a-marketplace-for-unapproved-weight-loss-drugs-in-montenegro/bi/"
+  ],
+  [
+   "fresh-p",
+   "whereabout-f.bearblog.dev",
+   "blocked",
+   "https://whereabout-f.bearblog.dev/what-the-philosopher-king-learns-early-on/"
+  ],
+  [
+   "fresh-p",
+   "Reductress",
+   "blocked",
+   "https://reductress.com/post/dad-achieves-flow-state-arranging-logs-on-fire/"
+  ],
+  [
+   "fresh-p",
+   "Amusing Planet",
+   "blocked",
+   "https://www.amusingplanet.com/2026/12/ingalls-building-worlds-first.html"
+  ],
+  [
+   "fresh-p",
+   "Global Voices",
+   "nobody",
+   "https://es.globalvoices.org/2026/12/28/lo-que-los-medios-estatales-de-china-piden-a-un-torneo-de-futbol-que-demuestre/"
+  ],
+  [
+   "fresh-p",
+   "Folha",
+   "celular-nobody",
+   "https://www1.folha.uol.com.br/cotidiano/2027/01/aquele-arrepio-outra-vez.shtml"
+  ],
+  [
+   "fresh-p",
+   "liberalengland.blogspot.com",
+   "celular-bot",
+   "https://liberalengland.blogspot.com/2027/01/the-accusations-of-animal-cruelty.html"
+  ],
+  [
+   "fresh-p",
+   "Valigia Blu",
+   "blocked",
+   "https://www.valigiablu.it/kyiv-vivere-sotto-bombe-quinto-inverno-guerra/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/31/the-best-of-the-rest-2026-gear-we-love-but-didnt-talk-about/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/30/after-five-million-wildlife-camera-trap-photos-in-15-years-researchers-spot-a-sixth-jaguar/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1097815/sans-ai-new-font-resists-scraping-by-confounding-crawlers"
+  ],
+  [
+   "fresh-p",
+   "Pesquisa FAPESP",
+   "nobody",
+   "https://revistapesquisa.fapesp.br/como-tecnicas-de-remocao-de-carbono-ajudaram-a-implodir-a-cop31/"
+  ],
+  [
+   "fresh-p",
+   "Valigia Blu",
+   "blocked",
+   "https://www.valigiablu.it/trump-fascismo-attacco-cuba-avana-perche/"
+  ],
+  [
+   "fresh-p",
+   "Make:",
+   "blocked",
+   "https://makezine.com/article/maker-news/youtube-secret-santa-makers-keep-on-giving/"
+  ],
+  [
+   "fresh-p",
+   "Make:",
+   "blocked",
+   "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/"
+  ],
+  [
+   "fresh-p",
+   "Grist",
+   "celular-blank",
+   "https://grist.org/economics/could-wind-and-solar-reinvigorate-this-rural-indiana-county/"
+  ],
+  [
+   "fresh-p",
+   "gannett-hscp.blogspot.com",
+   "celular-bot",
+   "https://gannett-hscp.blogspot.com/2026/12/years-of-work-could-be-gone-in-milli.html"
+  ],
+  [
+   "fresh-p",
+   "PsyPost",
+   "blocked",
+   "https://www.psypost.org/parents-happiness-is-linked-to-how-their-culture-handles-uncertainty-new-study-suggests/"
+  ],
+  [
+   "fresh-p",
+   "emanueldanci.com",
+   "blocked",
+   "https://emanueldanci.com/building-knowledge-note-1-finding-the-gaps/"
+  ],
+  [
+   "fresh-p",
+   "aporiae.bearblog.dev",
+   "blocked",
+   "https://aporiae.bearblog.dev/within-discipline-should-be-play/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "nobody",
+   "https://balkaninsight.com/2026/12/31/sound-of-a-lost-country-americans-quest-to-preserve-yugoslav-rocks-legacy/bi/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2027/01/what-the-us-strike-on-cuba-means-for-taiwan/"
+  ],
+  [
+   "fresh-p",
+   "Siliconera",
+   "blocked",
+   "https://www.siliconera.com/siliconeras-anime-of-the-year-2026/"
+  ],
+  [
+   "fresh-p",
+   "mementomori.bearblog.dev",
+   "blocked",
+   "https://mementomori.bearblog.dev/day-out-to-oarai-aqua-world/"
+  ],
+  [
+   "fresh-p",
+   "jorgelongobardo.xyz",
+   "blocked",
+   "https://jorgelongobardo.xyz/sobre-lo-fisico/"
+  ],
+  [
+   "fresh-p",
+   "rexsal.bearblog.dev",
+   "blocked",
+   "https://rexsal.bearblog.dev/stuck-deciding-on-a-creative-outlet/"
+  ],
+  [
+   "fresh-p",
+   "dfdoom.com",
+   "blocked",
+   "https://www.dfdoom.com/tutorial-silent-teleporters-to-simulate-room-over-room-and-other-tricks/"
+  ],
+  [
+   "fresh-p",
+   "Eos",
+   "blocked",
+   "https://eos.org/articles/slow-earthquakes-are-reshaping-how-we-pinpoint-where-the-big-ones-will-happen-spanish"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2026/12/sheikh-hasina-and-the-theater-of-the-absurd/"
+  ],
+  [
+   "fresh-p",
+   "Big Think",
+   "blocked",
+   "https://bigthink.com/mind-behavior/you-are-underestimating-your-self/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "nobody",
+   "https://balkaninsight.com/2027/01/01/week-in-review-after-the-upheavals-where-next/bi/"
+  ],
+  [
+   "fresh-p",
+   "pehar.dev",
+   "blank",
+   "https://pehar.dev/blog/the-framework-is-not-you/"
+  ],
+  [
+   "fresh-p",
+   "Literary Hub",
+   "celular-nobody",
+   "https://lithub.com/lit-hub-daily-december-22-2026/"
+  ],
+  [
+   "fresh-p",
+   "Open Culture",
+   "nobody",
+   "https://www.openculture.com/2026/12/whats-entering-the-public-domain-in-2027.html"
+  ],
+  [
+   "fresh-p",
+   "Pluralistic",
+   "celular-nobody",
+   "https://pluralistic.net/2026/12/16/see-you-in-2027/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/31/the-sony-a7-v-is-the-best-selling-camera-of-2026/"
+  ],
+  [
+   "fresh-p",
+   "foundintheberrypatch.blog",
+   "blocked",
+   "https://foundintheberrypatch.blog/what-to-call-us/"
+  ],
+  [
+   "fresh-p",
+   "Reductress",
+   "blocked",
+   "https://reductress.com/post/i-lived-it-im-only-the-second-coolest-gay-cousin/"
+  ],
+  [
+   "fresh-p",
+   "tbr.bearblog.dev",
+   "blocked",
+   "https://tbr.bearblog.dev/guest-post-heists-in-ttrpgs/"
+  ],
+  [
+   "fresh-p",
+   "bensettle.com",
+   "celular-nobody",
+   "https://bensettle.com/blog/how-to-foil-people-using-so-called-ai-avatars-to-read-your-emails/"
+  ],
+  [
+   "fresh-p",
+   "Golem",
+   "celular-paywall",
+   "https://www.golem.de/sonstiges/zustimmung/auswahl.html?from=https%3A%2F%2Fwww.golem.de%2Fnews%2Fbgh-urteil-lange-lieferzeit-rechtfertigt-keinen-teureren-tesla-nach-unfall-2612-216848.html"
+  ],
+  [
+   "fresh-p",
+   "The Local Italy",
+   "nobody",
+   "https://www.thelocal.it/20261211/the-planned-changes-to-immigration-and-citizenship-in-italy-in-2027"
+  ],
+  [
+   "fresh-p",
+   "bookishmk.bearblog.dev",
+   "blocked",
+   "https://bookishmk.bearblog.dev/arc-review-the-archaeology-of-falling-worlds-by-megan-chee/"
+  ],
+  [
+   "fresh-p",
+   "urbanbohemian.com",
+   "blocked",
+   "https://urbanbohemian.com/2026/12/28/ttrpg-world-building-games-folger-shakespeare-library/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "nobody",
+   "https://balkaninsight.com/2026/12/28/serbian-city-bus-chief-arrested-for-enabling-staff-to-attend-political-rallies-while-at-work/bi/"
+  ],
+  [
+   "fresh-p",
+   "civillitigationbrief.com",
+   "blocked",
+   "https://www.civillitigationbrief.com/2027/01/01/waging-war-on-bogus-solicitors-keeping-the-public-safe-in-2027-ten-steps-to-avoid-becoming-a-victim/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/quietus-reviews/folk-music-reviews/new-experimental-folk-music-review-tanz-mein-herz-tresque-milkweed/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098040/side-quest-my-impromptu-trip-to-the-golden-temple-was-rescued-by-stranger-on-a-bike"
+  ],
+  [
+   "fresh-p",
+   "Visual Capitalist",
+   "blocked",
+   "https://www.visualcapitalist.com/ranked-fastest-growing-and-shrinking-jobs-by-2032/"
+  ],
+  [
+   "fresh-p",
+   "Open Culture",
+   "nobody",
+   "https://www.openculture.com/2026/12/a-charlie-brown-christmas-performed-live.html"
+  ],
+  [
+   "fresh-p",
+   "foreignmap.com",
+   "blocked",
+   "https://foreignmap.com/sorry-no-english-2/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2026/12/indonesian-minister-denies-allowing-the-re-export-of-frontier-nvidia-ai-chips/"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/video-games/3978752/the-10-best-horror-games-of-2026-that-terrified-shocked-and-surprised-us/"
+  ],
+  [
+   "fresh-p",
+   "Big Think",
+   "blocked",
+   "https://bigthink.com/series/conversations/jimmy-wales-on-truth/"
+  ],
+  [
+   "fresh-p",
+   "Siliconera",
+   "blocked",
+   "https://www.siliconera.com/siliconeras-best-remake-or-remaster-of-2026/"
+  ],
+  [
+   "fresh-p",
+   "blog.chrisnaude.com",
+   "blocked",
+   "https://blog.chrisnaude.com/mt-elden/"
+  ],
+  [
+   "fresh-p",
+   "bethsbobbins.blogspot.com",
+   "celular-bot",
+   "https://bethsbobbins.blogspot.com/2027/01/happy-new-year.html"
+  ],
+  [
+   "fresh-p",
+   "blog.plip.com",
+   "blocked",
+   "https://blog.plip.com/2026/09/30/lxd-container-wont-start-zpool-is-missing-after-ubuntu-upgrade-to-26-04/"
+  ],
+  [
+   "fresh-p",
+   "Global Voices",
+   "nobody",
+   "https://es.globalvoices.org/2026/12/27/mama-aleta-de-indonesia-no-esperes-autorizacion-para-proteger-a-la-madre-naturaleza/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/30/sony-in-2026-sonys-best-year-in-a-long-time/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098019/side-quest-searching-for-breudher-in-kochi"
+  ],
+  [
+   "fresh-p",
+   "Global Voices",
+   "celular-blank",
+   "https://globalvoices.org/2026/12/29/in-nigerias-repressed-civic-space-online-organizing-offers-both-refuge-and-risk-ahead-of-elections/"
+  ],
+  [
+   "fresh-p",
+   "PsyPost",
+   "blocked",
+   "https://www.psypost.org/fear-of-rejection-and-pressure-to-be-a-man-linked-to-deeper-frustration-over-not-finding-a-partner/"
+  ],
+  [
+   "fresh-p",
+   "Golem",
+   "celular-paywall",
+   "https://www.golem.de/sonstiges/zustimmung/auswahl.html?from=https%3A%2F%2Fwww.golem.de%2Fnews%2Fanzeige-microsoft-365-nach-dem-zero-trust-prinzip-absichern-2612-216808.html"
+  ],
+  [
+   "fresh-p",
+   "101 Cookbooks",
+   "blocked",
+   "https://www.101cookbooks.com/high-fiber-recipes/"
+  ],
+  [
+   "fresh-p",
+   "Jot Down",
+   "blocked",
+   "https://www.jotdown.es/2026/12/cambiar-para-seguir-siendo/"
+  ],
+  [
+   "fresh-p",
+   "Eos",
+   "blocked",
+   "https://eos.org/articles/slow-earthquakes-are-reshaping-how-we-pinpoint-where-the-big-ones-will-happen"
+  ],
+  [
+   "fresh-p",
+   "Visual Capitalist",
+   "blocked",
+   "https://www.visualcapitalist.com/ranked-the-worlds-25-biggest-armies-in-2027/"
+  ],
+  [
+   "fresh-p",
+   "Golem",
+   "paywall",
+   "https://www.golem.de/sonstiges/zustimmung/auswahl.html?from=https%3A%2F%2Fwww.golem.de%2Fnews%2Fdie-grosse-vorschau-diese-sci-fi-und-fantasy-filme-erwarten-uns-im-jahr-2027-2612-215916.html"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/quietus-reviews/qasu-serpent-of-the-invisible/"
+  ],
+  [
+   "fresh-p",
+   "Valigia Blu",
+   "blocked",
+   "https://www.valigiablu.it/unbroken-lviv-centro-protesi-ucraina/"
+  ],
+  [
+   "fresh-p",
+   "yizcounty.rodeo",
+   "blocked",
+   "https://yizcounty.rodeo/duckstory/"
+  ],
+  [
+   "fresh-p",
+   "Hacker News",
+   "blocked",
+   "https://www.os2museum.com/wp/how-not-to-release-historic-source-code/"
+  ],
+  [
+   "fresh-p",
+   "syedtalha.bearblog.dev",
+   "blocked",
+   "https://syedtalha.bearblog.dev/diary-2027/"
+  ],
+  [
+   "fresh-p",
+   "Pesquisa FAPESP",
+   "nobody",
+   "https://revistapesquisa.fapesp.br/as-reportagens-mais-lidas-de-cada-edicao/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2026/12/will-2027-be-the-year-of-arms-control-in-space/"
+  ],
+  [
+   "fresh-p",
+   "sharon-drew.com",
+   "nobody",
+   "https://sharon-drew.com/lets-make-sales-relevant-again-by-sharon-drew-morgen"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098049/side-quest-surfing-lessons-from-the-bay-of-bengal"
+  ],
+  [
+   "fresh-p",
+   "Global Voices",
+   "celular-blocked",
+   "https://es.globalvoices.org/2026/12/30/netflix-estrena-serie-original-pakistani-en-medio-de-prohibicion-encubierta-en-india/"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/movie/3978076/why-2026-was-the-year-of-analog-horror-and-what-that-means-for-the-future/"
+  ],
+  [
+   "fresh-p",
+   "NPR",
+   "blocked",
+   "https://www.npr.org/2026/12/31/nx-s1-6097400/trump-dc-golf-course-planning-commission-approval"
+  ],
+  [
+   "fresh-p",
+   "Observador",
+   "celular-nobody",
+   "https://observador.pt/programas/gabinete-de-guerra/eua-querem-uma-cuba-que-nao-seja-um-fardo/"
+  ],
+  [
+   "fresh-p",
+   "blog.thms.uk",
+   "celular-nobody",
+   "https://blog.thms.uk/2026/11/forage-for-mastodon/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/quietus-reviews/kali-malone-burning-song/"
+  ],
+  [
+   "fresh-p",
+   "skop.finitynetwork.com",
+   "blocked",
+   "https://skop.finitynetwork.com/p/53b9042b-a6fd-4d5e-b5ee-3fc3b176985b"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/culture/books/from-aberdeen-to-zeal-monachorum-exploring-the-a-z-of-half-man-half-biscuit/"
+  ],
+  [
+   "fresh-p",
+   "blog.crakestraw.xyz",
+   "blocked",
+   "https://blog.crakestraw.xyz/site-update-12-20-2026/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/30/satellite-captures-astronaut-as-he-spacewalks-outside-the-iss/"
+  ],
+  [
+   "fresh-p",
+   "Daily Nous",
+   "nobody",
+   "https://dailynous.com/2026/12/24/mini-heap-744/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "celular-nobody",
+   "https://balkaninsight.com/2026/12/29/democracy-suffocated-albanian-ex-minister-says-govt-holding-back-eu-accession/bi/"
+  ],
+  [
+   "fresh-p",
+   "ericchi.moe",
+   "blocked",
+   "https://ericchi.moe/toukou/banned-from-instagram/"
+  ],
+  [
+   "fresh-p",
+   "Observador",
+   "celular-blocked",
+   "https://observador.pt/2027/01/01/uniao-europeia-inicia-proibicao-de-importacoes-de-gas-natural-liquefeito-da-russia/"
+  ],
+  [
+   "fresh-p",
+   "johndbrown.com",
+   "nobody",
+   "https://www.johndbrown.com/assassin-is-finished/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/latest/1098130/j-k-avalanche-rescue-operations-continue-in-gurez-amid-adverse-weather-107-brought-to-safety"
+  ],
+  [
+   "fresh-p",
+   "Siliconera",
+   "blocked",
+   "https://www.siliconera.com/girls-frontline-the-lunasia-covenant-pre-registration-opens/"
+  ],
+  [
+   "fresh-p",
+   "Observador",
+   "celular-blocked",
+   "https://observador.pt/programas/resposta-pronta/ordem-dos-psicologos-pede-educacao-para-a-paz-nas-escolas/"
+  ],
+  [
+   "fresh-p",
+   "Visual Capitalist",
+   "blocked",
+   "https://www.visualcapitalist.com/how-average-american-household-spends-81905/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "celular-nobody",
+   "https://balkaninsight.com/2026/12/31/bosnian-serb-interior-ministry-ex-official-charged-with-war-crimes/bi/"
+  ],
+  [
+   "fresh-p",
+   "Observador",
+   "celular-blocked",
+   "https://observador.pt/2027/01/01/incidentes-de-privacidade-levam-anthropic-a-auditar-dados-recolhidos-aos-utilizadores-e-relacao-com-fornecedores/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/subscriber-area/low-culture-essay/low-culture-essay-melissa-harrison-on-ladybirds-seasons-books/"
+  ],
+  [
+   "fresh-p",
+   "NPR Music",
+   "celular-blocked",
+   "https://www.npr.org/2026/12/25/nx-s1-6088801/singer-jill-scott-is-doing-what-she-wants-everything-has-led-me-to-this-place"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098002/side-quest-impromptu-delhi-museum-trotting"
+  ],
+  [
+   "fresh-p",
+   "Grist",
+   "celular-nobody",
+   "https://grist.org/health/the-deadly-pollution-behind-americans-data-center-boom-in-4-charts/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2027/01/china-us-relations-in-2026-surprises-and-the-status-quo/"
+  ],
+  [
+   "fresh-p",
+   "NPR Music",
+   "celular-blocked",
+   "https://www.npr.org/2026/12/31/nx-s1-6021464/toast-of-the-nation-2027"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/31/20-awe-inspiring-winners-from-the-global-lens-photography-awards/"
+  ],
+  [
+   "fresh-p",
+   "secretsofmeowgic.bearblog.dev",
+   "blocked",
+   "https://secretsofmeowgic.bearblog.dev/of-feminism-foreigners-and-vampires/"
+  ],
+  [
+   "fresh-p",
+   "Open Culture",
+   "nobody",
+   "https://www.openculture.com/2026/12/what-happened-to-the-seven-wonders-of-the-ancient-world.html"
+  ],
+  [
+   "fresh-p",
+   "Daily Nous",
+   "hidden",
+   "https://dailynous.com/2026/12/28/struggling-students-without-diagnoses/"
+  ],
+  [
+   "fresh-p",
+   "folkmoss.space",
+   "blocked",
+   "https://folkmoss.space/changelog-15/"
+  ],
+  [
+   "fresh-p",
+   "NPR",
+   "blocked",
+   "https://www.npr.org/2027/01/01/g-s1-162028/pope-new-year-message"
+  ],
+  [
+   "fresh-p",
+   "Make:",
+   "blocked",
+   "https://makezine.com/article/technology/open-source/open-source-hardware-certifications-for-november-2026/"
+  ],
+  [
+   "fresh-p",
+   "Siliconera",
+   "blocked",
+   "https://www.siliconera.com/even-more-ananta-characters-introduced-before-2026-ends/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/30/insta360s-long-awaited-mirrorless-camera-eyes-the-entry-level-market/"
+  ],
+  [
+   "fresh-p",
+   "Jot Down",
+   "blocked",
+   "https://www.jotdown.es/2026/12/gimferrer-adolescente-simultaneo/"
+  ],
+  [
+   "fresh-p",
+   "Amusing Planet",
+   "blocked",
+   "https://www.amusingplanet.com/2026/12/the-monster-of-glamis.html"
+  ],
+  [
+   "fresh-p",
+   "gauravjain.bearblog.dev",
+   "blocked",
+   "https://gauravjain.bearblog.dev/unburden-the-user-from-agent-swarm-scaling/"
+  ],
+  [
+   "fresh-p",
+   "Jot Down",
+   "blocked",
+   "https://www.jotdown.es/2026/12/tradiciones-rancias-i-el-concierto-de-ano-nuevo-de-viena/"
+  ],
+  [
+   "fresh-p",
+   "Eos",
+   "blocked",
+   "https://eos.org/articles/our-favorite-science-stories-of-2026"
+  ],
+  [
+   "fresh-p",
+   "101 Cookbooks",
+   "blocked",
+   "https://www.101cookbooks.com/holiday-baking-beyond-cookies/"
+  ],
+  [
+   "fresh-p",
+   "Reductress",
+   "blocked",
+   "https://reductress.com/post/woman-waiting-to-find-the-perfect-gift-for-everyone-organically-in-her-instagram-ads/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098043/side-quest-seeking-kolkata-biryani-in-delhi-inspires-many-adventures"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/quietus-reviews/kemialliset-ystavat-joskussaaret-review/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2026/12/a-quiet-buddhist-ceremony-signals-restraint-before-mongolias-presidential-election/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2027/01/imprisoned-for-a-book-in-vietnam/"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/editorials/3979618/the-6-best-horror-video-game-adaptations-of-2026-ranked/"
+  ],
+  [
+   "fresh-p",
+   "Open Culture",
+   "nobody",
+   "https://www.openculture.com/2026/12/the-brooklyn-bridge-should-have-been-impossible-in-1870.html"
+  ],
+  [
+   "fresh-p",
+   "Observador",
+   "celular-blocked",
+   "https://observador.pt/2027/01/01/el-salvador-soma-quase-94-000-detencoes-desde-inicio-da-guerra-contra-os-gangues/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2027/01/dont-be-fooled-by-political-gridlock-taiwanese-will-fight-for-taiwan/"
+  ],
+  [
+   "fresh-p",
+   "Siliconera",
+   "blocked",
+   "https://www.siliconera.com/preview-hell-maiden-mixes-bullet-hell-elements-with-vampire-survivors/"
+  ],
+  [
+   "fresh-p",
+   "30squaresofontario.blogspot.com",
+   "celular-bot",
+   "https://30squaresofontario.blogspot.com/2027/01/ground-floor-lighting-test.html"
+  ],
+  [
+   "fresh-p",
+   "gloamingdaydream.bearblog.dev",
+   "blocked",
+   "https://gloamingdaydream.bearblog.dev/burning-dreams/"
+  ],
+  [
+   "fresh-p",
+   "keithpetri.com",
+   "celular-nobody",
+   "https://keithpetri.com/2026/11/04/an-unreasonable-standard/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098121/side-quest-a-bollywood-film-sent-me-to-the-kitchen"
+  ],
+  [
+   "fresh-p",
+   "Vintage Everyday",
+   "bot",
+   "https://www.vintag.es/2026/12/death-on-the-nile.html"
+  ],
+  [
+   "fresh-p",
+   "Reductress",
+   "blocked",
+   "https://reductress.com/post/aunt-still-judgy-regardless-of-whether-you-lost-or-gained-weight/"
+  ],
+  [
+   "fresh-p",
+   "reesamarris.bearblog.dev",
+   "blocked",
+   "https://reesamarris.bearblog.dev/tbr-mountain-pile-in-2027/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/quietus-reviews/niknak-azul/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/30/pgytechs-new-sd-card-reader-clips-to-your-camera-bag/"
+  ],
+  [
+   "fresh-p",
+   "Siliconera",
+   "blocked",
+   "https://www.siliconera.com/persona-5-the-phantom-x-getting-persona-4-characters/"
+  ],
+  [
+   "fresh-p",
+   "NPR Music",
+   "nobody",
+   "https://www.npr.org/2026/12/30/nx-s1-5664056/the-musicians-we-lost-in-2026"
+  ],
+  [
+   "fresh-p",
+   "Eos",
+   "blocked",
+   "https://eos.org/research-spotlights/the-salty-depths-of-ice-shelves-may-creep-a-bit-faster-than-we-thought"
+  ],
+  [
+   "fresh-p",
+   "Lobsters",
+   "blocked",
+   "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+  ],
+  [
+   "fresh-p",
+   "Pesquisa FAPESP",
+   "nobody",
+   "https://revistapesquisa.fapesp.br/ciencia-mundial-cresce-cinco-vezes-em-30-anos-com-asia-no-topo/"
+  ],
+  [
+   "fresh-p",
+   "Reductress",
+   "blocked",
+   "https://reductress.com/post/woman-3-5-glasses-of-wine-down-starting-to-feel-magic-of-christmas-again/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "celular-nobody",
+   "https://balkaninsight.com/2026/12/31/violence-for-its-own-sake-tests-polands-response-to-youth-radicalisation/rd/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "celular-nobody",
+   "https://balkaninsight.com/2026/12/29/serbias-historic-elections-offer-a-lesson-in-democracy/bi/"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/editorials/3979612/the-10-best-horror-novels-of-2026-every-horror-fan-should-read/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/31/can-nikon-afford-a-seven-year-flagship-cycle/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2027/01/chinas-expanding-hollywood-censorship-from-kundun-to-dune/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098057/side-quest-when-a-cancelled-trek-led-us-to-a-secret-waterfall"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/editorials/3979715/2026-was-a-banner-year-for-raging-women-horror/"
+  ],
+  [
+   "fresh-p",
+   "arthurjordao.dev",
+   "blocked",
+   "https://arthurjordao.dev/posts/a-place-to-put-the-thinking/"
+  ],
+  [
+   "fresh-p",
+   "Valigia Blu",
+   "blocked",
+   "https://www.valigiablu.it/gaza-milizie-armate-israele-linea-gialla/"
+  ],
+  [
+   "fresh-p",
+   "Pesquisa FAPESP",
+   "nobody",
+   "https://revistapesquisa.fapesp.br/doacao-privada-para-a-ciencia-ganha-terreno-no-brasil/"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/video-games/3979700/playtest-for-upcoming-narrative-horror-game-moonlit-vigil-now-available-trailer/"
+  ],
+  [
+   "fresh-p",
+   "Eos",
+   "blocked",
+   "https://eos.org/research-spotlights/how-bystander-intervention-training-can-make-science-more-inclusive"
+  ],
+  [
+   "fresh-p",
+   "syslinuxos.com",
+   "celular-blocked",
+   "https://syslinuxos.com/ssd-frozen-sanitize-failed-linux/"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/books/3978760/the-5-best-horror-tabletop-rpgs-of-2026-that-deserve-a-spot-on-your-shelf/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2026/12/trumps-china-friendly-remarks-may-be-less-than-meets-the-eye/"
+  ],
+  [
+   "fresh-p",
+   "Open Culture",
+   "celular-nobody",
+   "https://www.openculture.com/2026/12/disneyland-was-built-in-just-one-year-original-footage-takes-you-from-start-to-finish.html"
+  ],
+  [
+   "fresh-p",
+   "jazmck.bearblog.dev",
+   "blocked",
+   "https://jazmck.bearblog.dev/overcoming-flushing-the-toilet/"
+  ],
+  [
+   "fresh-p",
+   "The Japan Times",
+   "celular-nobody",
+   "https://www.japantimes.co.jp/culture/2027/01/01/film/japanese-cinema-130th-anniversary/"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/movie/3979757/10-new-horror-movies-releasing-in-january-2027/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2026/12/australia-wakes-to-middle-power-potential/"
+  ],
+  [
+   "fresh-p",
+   "amitp.blogspot.com",
+   "celular-bot",
+   "https://amitp.blogspot.com/2026/11/find-files-anywhere-updated-for-2026.html"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098115/side-quest-how-i-ended-up-making-press-on-nails-and-teaching-art"
+  ],
+  [
+   "fresh-p",
+   "Global Voices",
+   "nobody",
+   "https://globalvoices.org/2026/12/30/a-community-fighting-over-lithium-mining-in-portugal-is-using-social-media-to-gain-new-allies/"
+  ],
+  [
+   "fresh-p",
+   "NPR Music",
+   "blocked",
+   "https://www.npr.org/2026/12/21/nx-s1-6022274/new-orleans-steve-gleason-rebirth-album"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/news/c2c-p5f-festivals-unveil-collaboration/"
+  ],
+  [
+   "fresh-p",
+   "elgan.com",
+   "nobody",
+   "https://elgan.com/give-the-gift-of-epic-culinary-travel"
+  ],
+  [
+   "fresh-p",
+   "Pesquisa FAPESP",
+   "nobody",
+   "https://revistapesquisa.fapesp.br/ia-propoe-270-descobertas-em-biologia-ainda-por-comprovar/"
+  ],
+  [
+   "fresh-p",
+   "pthm.dev",
+   "blocked",
+   "https://pthm.dev/leeroy-making-ai-agents-play-world-of-warcraft/"
+  ],
+  [
+   "fresh-p",
+   "ourobengr.com",
+   "celular-nobody",
+   "https://ourobengr.com/2026/12/a-new-beginning/"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/editorials/3979602/best-horror-movies-of-2026/"
+  ],
+  [
+   "fresh-p",
+   "pacomiscelaneousstuff.blogspot.com",
+   "celular-bot",
+   "https://pacomiscelaneousstuff.blogspot.com/2026/10/random-character-generator-5th-wfrp.html"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "nobody",
+   "https://balkaninsight.com/2026/12/29/kosovos-pm-kurti-voices-caution-over-serbias-democratic-change/bi/"
+  ],
+  [
+   "fresh-p",
+   "osaker.bearblog.dev",
+   "blocked",
+   "https://osaker.bearblog.dev/what-kind-of-work-do-i-want-to-do/"
+  ],
+  [
+   "fresh-p",
+   "fatefellshort.bearblog.dev",
+   "blocked",
+   "https://fatefellshort.bearblog.dev/i-will-play-at-evo/"
+  ],
+  [
+   "fresh-p",
+   "Siliconera",
+   "blocked",
+   "https://www.siliconera.com/startou-stargazer-closed-beta-test-sign-ups-open/"
+  ],
+  [
+   "fresh-p",
+   "Grist",
+   "celular-blocked",
+   "https://grist.org/science/environmentalists-are-warming-up-to-geoengineering/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "nobody",
+   "https://balkaninsight.com/2027/01/01/power-money-and-influence-what-birn-investigated-in-2026/uncategorized/"
+  ],
+  [
+   "fresh-p",
+   "pigsonthewing.org.uk",
+   "blocked",
+   "https://pigsonthewing.org.uk/remembering-war-memorials/"
+  ],
+  [
+   "fresh-p",
+   "NPR",
+   "blocked",
+   "https://www.npr.org/2026/12/31/nx-s1-6097409/a-federal-planning-panel-holds-a-new-years-eve-vote-on-trumps-d-c-projects"
+  ],
+  [
+   "fresh-p",
+   "Futility Closet",
+   "celular-nobody",
+   "https://www.futilitycloset.com/2026/12/29/unquote-724/"
+  ],
+  [
+   "fresh-p",
+   "jetgirl.art",
+   "blocked",
+   "https://jetgirl.art/whatever-you-do-dont-get-the-flu/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "blocked",
+   "https://balkaninsight.com/2026/12/29/bosnia-court-case-blows-lid-on-horrors-risked-by-chinese-migrants/bi/"
+  ],
+  [
+   "fresh-p",
+   "samantha.wiki",
+   "celular-blocked",
+   "https://blog.samantha.wiki/"
+  ],
+  [
+   "fresh-p",
+   "trialandfailure.net",
+   "blocked",
+   "https://trialandfailure.net/re-xkcd-free-speech/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/30/unoscra-lets-you-view-the-world-through-a-camera-lens-without-taking-photos/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/quietus-reviews/on-fillmore-inferno-review/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/news/aphex-twin-biography-selected-ambient-words/"
+  ],
+  [
+   "fresh-p",
+   "meghna.bearblog.dev",
+   "blocked",
+   "https://meghna.bearblog.dev/lessons-from-bhagwad-gita/"
+  ],
+  [
+   "fresh-p",
+   "The Japan Times",
+   "hidden",
+   "https://www.japantimes.co.jp/life/2027/01/01/lifestyle/sheep-2027-astrology-zodiac/"
+  ],
+  [
+   "fresh-p",
+   "zephnet.biz",
+   "blocked",
+   "https://zephnet.biz/phillyhwc14recap/"
+  ],
+  [
+   "fresh-p",
+   "iamrain.net",
+   "blocked",
+   "https://iamrain.net/three-finger-drag-on-windows-11/"
+  ],
+  [
+   "fresh-p",
+   "Open Culture",
+   "celular-nobody",
+   "https://www.openculture.com/2026/12/borges-draws-a-self-portrait-after-going-blind.html"
+  ],
+  [
+   "fresh-p",
+   "NPR Music",
+   "blocked",
+   "https://www.npr.org/2026/12/29/g-s1-158938/in-memoriam-2026-the-musicians-we-lost"
+  ],
+  [
+   "fresh-p",
+   "protome.bearblog.dev",
+   "blocked",
+   "https://protome.bearblog.dev/game-of-the-year-2026/"
+  ],
+  [
+   "fresh-p",
+   "blog.vrplumber.com",
+   "celular-blocked",
+   "https://blog.vrplumber.com/b/2026/12/30/swappable-apis-in-openglcontext-300a10/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098045/side-quest-in-pursuit-of-a-pull-up"
+  ],
+  [
+   "fresh-p",
+   "jackcuthbert.dev",
+   "blocked",
+   "https://jackcuthbert.dev/blog/why-are-most-free-meditation-timers-bad/"
+  ],
+  [
+   "fresh-p",
+   "Daily Nous",
+   "hidden",
+   "https://dailynous.com/2026/12/30/mini-heap-745/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/news/an-ting-ian-gallagher-heave-beneath-the-waves-for-underwater/"
+  ],
+  [
+   "fresh-p",
+   "eddie.com",
+   "celular-nobody",
+   "https://eddie.com/2026/12/30/play-some-virtual-pinball/"
+  ],
+  [
+   "fresh-p",
+   "jrients.blogspot.com",
+   "bot",
+   "https://jrients.blogspot.com/2026/12/merry-lotfp-mas.html"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/editorials/3979704/operation-leading-edge-is-a-great-entrypoint-for-new-alien-rpg-players/"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/editorials/3976756/best-of-2026-the-15-best-international-horror-films-of-the-year/"
+  ],
+  [
+   "fresh-p",
+   "Visual Capitalist",
+   "blocked",
+   "https://www.visualcapitalist.com/mapped-americas-healthiest-and-unhealthiest-states-in-2026/"
+  ],
+  [
+   "fresh-p",
+   "haraiva.bearblog.dev",
+   "blocked",
+   "https://haraiva.bearblog.dev/chain-reactions-a-manifesto-jam-2026-retrospective/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/31/former-toolmaker-david-bailey-awarded-mbe-for-wildlife-photography/"
+  ],
+  [
+   "fresh-p",
+   "Open Culture",
+   "nobody",
+   "https://www.openculture.com/2026/12/watch-the-worlds-most-popular-new-years-eve-movie.html"
+  ],
+  [
+   "fresh-p",
+   "NPR",
+   "nobody",
+   "https://www.npr.org/2027/01/01/nx-s1-6090557/morning-news-brief"
+  ],
+  [
+   "fresh-p",
+   "Pesquisa FAPESP",
+   "nobody",
+   "https://revistapesquisa.fapesp.br/as-entrevistas-de-pesquisa-fapesp/"
+  ],
+  [
+   "fresh-p",
+   "Reductress",
+   "blocked",
+   "https://reductress.com/post/woman-asks-carolers-if-they-know-any-ethel-cain/"
+  ],
+  [
+   "fresh-p",
+   "nicholasrossis.me",
+   "blocked",
+   "https://nicholasrossis.me/2026/12/14/taking-orders-on-your-own-author-website-what-to-set-up-first/"
+  ],
+  [
+   "fresh-p",
+   "Open Culture",
+   "nobody",
+   "https://www.openculture.com/2026/12/the-weird-christmas-cards-of-victorian-england.html"
+  ],
+  [
+   "fresh-p",
+   "Pesquisa FAPESP",
+   "nobody",
+   "https://revistapesquisa.fapesp.br/beach-tennis-e-pickleball-ciencia-revela-os-beneficios-da-pratica-e-os-riscos-do-excesso/"
+  ],
+  [
+   "fresh-p",
+   "Golem",
+   "paywall",
+   "https://www.golem.de/sonstiges/zustimmung/auswahl.html?from=https%3A%2F%2Fwww.golem.de%2Fnews%2Fdocker-compose-maker-mit-wenigen-klicks-zum-eigenen-docker-stack-2701-216850.html"
+  ],
+  [
+   "fresh-p",
+   "Global Voices",
+   "celular-nobody",
+   "https://es.globalvoices.org/2026/12/31/inquieta-calma-en-la-ciudad-cubana-de-matanzas-tras-el-ataque-estadounidense/"
+  ],
+  [
+   "fresh-p",
+   "Amusing Planet",
+   "blocked",
+   "https://www.amusingplanet.com/2026/12/stanley-greens-anti-protein-campaign.html"
+  ],
+  [
+   "fresh-p",
+   "Open Culture",
+   "celular-nobody",
+   "https://www.openculture.com/2026/12/vince-guaraldis-a-charlie-brown-christmas-has-become-the-best-selling-jazz-album-of-all-time.html"
+  ],
+  [
+   "fresh-p",
+   "Reductress",
+   "blocked",
+   "https://reductress.com/post/woman-changes-her-mind-about-wanting-hot-chocolate-after-finding-out-it-being-made-with-water/"
+  ],
+  [
+   "fresh-p",
+   "paras.ink",
+   "blocked",
+   "https://paras.ink/is-ai-the-next-rung-of-life/"
+  ],
+  [
+   "fresh-p",
+   "PsyPost",
+   "blocked",
+   "https://www.psypost.org/psychology-says-family-weight-teasing-in-teen-girls-is-linked-to-emotional-eating-and-higher-obesity-odds-15-years-later/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/tq-charts/columns-of-the-year/hyperspecific-the-best-electronic-music-of-2026/"
+  ],
+  [
+   "fresh-p",
+   "Pesquisa FAPESP",
+   "nobody",
+   "https://revistapesquisa.fapesp.br/a-mineracao-do-futuro-e-o-futuro-da-mineracao/"
+  ],
+  [
+   "fresh-p",
+   "g1",
+   "blocked",
+   "https://g1.globo.com/pb/paraiba/noticia/2027/01/01/reveillon-2027-reune-multidao-com-shows-e-queima-de-fogos-em-joao-pessoa.ghtml"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098039/side-quest-searching-for-the-tailor-of-my-dreams-i-discovered-indias-textile-culture"
+  ],
+  [
+   "fresh-p",
+   "Daily Nous",
+   "hidden",
+   "https://dailynous.com/2026/12/30/philosophers-against-malaria-2026-competition-results/"
+  ],
+  [
+   "fresh-p",
+   "PsyPost",
+   "blocked",
+   "https://www.psypost.org/new-study-sheds-light-on-how-appreciating-your-body-relates-to-sexual-difficulties-for-both-you-and-your-partner/"
+  ],
+  [
+   "fresh-p",
+   "PsyPost",
+   "blocked",
+   "https://www.psypost.org/about-1-in-20-undergraduates-at-a-u-s-university-reported-sugar-dating-study-fin/"
+  ],
+  [
+   "fresh-p",
+   "tusacentral.net",
+   "nobody",
+   "https://tusacentral.net/index.php/mysql-blogs/275-what-the-duck-speeding-up-mysql-analytics-without-a-whole-second-system"
+  ],
+  [
+   "fresh-p",
+   "bannalia.blogspot.com",
+   "celular-bot",
+   "https://bannalia.blogspot.com/2026/09/inside-boostpolycollection.html"
+  ],
+  [
+   "fresh-p",
+   "paultm.nl",
+   "blocked",
+   "https://paultm.nl/paren-thesis"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098052/side-quest-how-i-became-the-neighbourhood-sheriff"
+  ],
+  [
+   "fresh-p",
+   "kraftpaperhat.net",
+   "blocked",
+   "https://kraftpaperhat.net/rules-for-good-players/"
+  ],
+  [
+   "fresh-p",
+   "imagico.de",
+   "nobody",
+   "https://imagico.de/blog/en/satellite-imagery-costs-some-observations/"
+  ],
+  [
+   "fresh-p",
+   "Reductress",
+   "blocked",
+   "https://reductress.com/post/favorite-cousin-demoted/"
+  ],
+  [
+   "fresh-p",
+   "Valigia Blu",
+   "blocked",
+   "https://www.valigiablu.it/guerra-ucraina-2026-fronte-russia-vicolo-cieco/"
+  ],
+  [
+   "fresh-p",
+   "Big Think",
+   "blocked",
+   "https://bigthink.com/books/nick-bostrom-accelerationism/"
+  ],
+  [
+   "fresh-p",
+   "Golem",
+   "paywall",
+   "https://www.golem.de/sonstiges/zustimmung/auswahl.html?from=https%3A%2F%2Fwww.golem.de%2Fnews%2Fspacex-hat-das-starship-den-heiligen-gral-der-raumfahrt-gefunden-2612-216840.html"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2027/01/deadly-avalanche-swallows-an-entire-village-in-indian-kashmir/"
+  ],
+  [
+   "fresh-p",
+   "Big Think",
+   "blocked",
+   "https://bigthink.com/mini-philosophy/5-of-the-best-philosophical-tv-shows-and-movies-this-year/"
+  ],
+  [
+   "fresh-p",
+   "lifebythesea.bearblog.dev",
+   "blocked",
+   "https://lifebythesea.bearblog.dev/the-meaning-of-life-is-not-something-to-be-sought-meaning-is-given-to-life/"
+  ],
+  [
+   "fresh-p",
+   "Booooooom",
+   "celular-nobody",
+   "https://www.booooooom.com/2026/12/24/fav-art-found-in-2026/"
+  ],
+  [
+   "fresh-p",
+   "Golem",
+   "paywall",
+   "https://www.golem.de/sonstiges/zustimmung/auswahl.html?from=https%3A%2F%2Fwww.golem.de%2Fnews%2Fthe-audacity-bei-magentatv-grosse-egos-im-silicon-valley-was-gibt-s-sonst-neues-2701-216579.html"
+  ],
+  [
+   "fresh-p",
+   "PsyPost",
+   "blocked",
+   "https://www.psypost.org/psychologists-tested-six-partner-qualities-but-found-just-two-sensory-traits-independently-linked-to-sexual-intimacy/"
+  ],
+  [
+   "fresh-p",
+   "Global Voices",
+   "nobody",
+   "https://globalvoices.org/2026/12/29/how-romance-author-kit-rocha-turned-a-fandom-into-a-force-for-change/"
+  ],
+  [
+   "fresh-p",
+   "Pluralistic",
+   "blocked",
+   "https://pluralistic.net/2026/12/14/filial-piety-2/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "nobody",
+   "https://balkaninsight.com/2026/12/30/old-routes-new-business-smuggling-chinese-migrants-through-the-balkans/bi/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2026/12/nuclear-power-alone-wont-solve-taiwans-energy-security-woes/"
+  ],
+  [
+   "fresh-p",
+   "Golem",
+   "paywall",
+   "https://www.golem.de/sonstiges/zustimmung/auswahl.html?from=https%3A%2F%2Fwww.golem.de%2Fnews%2F57-sekunden-ki-hat-15-jahre-alten-weltrekord-in-super-mario-bros-geknackt-2612-216856.html"
+  ],
+  [
+   "fresh-p",
+   "benoror.bearblog.dev",
+   "blocked",
+   "https://benoror.bearblog.dev/wabridge-beta-whatsapp-for-ai-agents-that-sleep/"
+  ],
+  [
+   "fresh-p",
+   "Visual Capitalist",
+   "blocked",
+   "https://www.visualcapitalist.com/cp/which-cities-beat-new-york-salary-purchasing-power/"
+  ],
+  [
+   "fresh-p",
+   "m1a1-thesockmonkey.blogspot.com",
+   "celular-bot",
+   "https://m1a1-thesockmonkey.blogspot.com/2026/12/current-projects-news-and-updates.html"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2026/12/is-the-china-us-trade-war-about-to-restart/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/tq-charts/columns-of-the-year/inner-ear-the-best-central-and-eastern-european-music-of-2026/"
+  ],
+  [
+   "fresh-p",
+   "heylon.ca",
+   "blocked",
+   "https://heylon.ca/weve-all-had-our-eras/"
+  ],
+  [
+   "fresh-p",
+   "Siliconera",
+   "blocked",
+   "https://www.siliconera.com/new-junji-ito-pop-up-store-sells-uzumaki-gyo-merchandise/"
+  ],
+  [
+   "fresh-p",
+   "insatiablereaders.blogspot.com",
+   "celular-bot",
+   "https://insatiablereaders.blogspot.com/2026/11/awareness-tour-merry-christmas-dragon.html"
+  ],
+  [
+   "fresh-p",
+   "Siliconera",
+   "blocked",
+   "https://www.siliconera.com/siliconeras-switch-2-game-of-the-year-2026/"
+  ],
+  [
+   "fresh-p",
+   "Grist",
+   "celular-nobody",
+   "https://grist.org/regulation/congress-sped-up-permitting-fishing-communities-fear-for-their-livelihood/"
+  ],
+  [
+   "fresh-p",
+   "petertwigg.com",
+   "celular-nobody",
+   "https://petertwigg.com/2026/12/29/the-forty-days/"
+  ],
+  [
+   "fresh-p",
+   "101 Cookbooks",
+   "blocked",
+   "https://www.101cookbooks.com/panettone-waffles/"
+  ],
+  [
+   "fresh-p",
+   "Siliconera",
+   "blocked",
+   "https://www.siliconera.com/fire-emblem-heroes-new-years-banner-debuts-on-january-1st/"
+  ],
+  [
+   "fresh-p",
+   "agilejava.eu",
+   "nobody",
+   "https://www.agilejava.eu/2026/12/31/conferences-and-events-2026/"
+  ],
+  [
+   "fresh-p",
+   "Daily Nous",
+   "hidden",
+   "https://dailynous.com/2026/12/29/philosophy-summer-programs-2027/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098050/side-quest-in-search-of-fried-silkworms-across-nagaland-and-meghalaya"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/video-games/3979690/warhammer-40000-dark-heresy-delayed-to-february-25th/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2026/12/myanmar-concludes-regional-peace-conferences-major-armed-groups-stay-away/"
+  ],
+  [
+   "fresh-p",
+   "Valigia Blu",
+   "blocked",
+   "https://www.valigiablu.it/escalation-russa-europa-putin-debole-pericoloso/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/tq-charts/tracks-of-the-year/the-quietus-tracks-of-the-year-2026/"
+  ],
+  [
+   "fresh-p",
+   "101 Cookbooks",
+   "blocked",
+   "https://www.101cookbooks.com/macro-bowls/"
+  ],
+  [
+   "fresh-p",
+   "Siliconera",
+   "blocked",
+   "https://www.siliconera.com/attack-on-titan-3-is-a-painful-goodbye-on-switch-2/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/opinion-and-essays/anniversary/brigitte-fontaine-areski-vous-et-nous-review/"
+  ],
+  [
+   "fresh-p",
+   "Visual Capitalist",
+   "blocked",
+   "https://www.visualcapitalist.com/americas-most-popular-new-years-resolutions-for-2027/"
+  ],
+  [
+   "fresh-p",
+   "Eos",
+   "blocked",
+   "https://eos.org/research-spotlights/soft-bodied-zooplankton-are-prime-players-in-carbon-flux"
+  ],
+  [
+   "fresh-p",
+   "yearofthemoovie.bearblog.dev",
+   "blocked",
+   "https://yearofthemoovie.bearblog.dev/2026-quick-round-up-1-the-music-of-chance/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/30/women-in-south-korea-compete-to-share-the-worst-photos-their-boyfriends-ever-took/"
+  ],
+  [
+   "fresh-p",
+   "Global Voices",
+   "celular-nobody",
+   "https://es.globalvoices.org/2026/12/29/nuestras-costas-nuestras-historias-el-derecho-de-los-pueblos-del-caribe-a-la-tierra-al-mar-al-conocimiento-y-a-su-propio-futuro/"
+  ],
+  [
+   "fresh-p",
+   "Pesquisa FAPESP",
+   "nobody",
+   "https://revistapesquisa.fapesp.br/o-ano-pelas-capas-de-pesquisa-fapesp-3/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098047/side-quest-when-my-hair-bested-the-curly-girl-experiment"
+  ],
+  [
+   "fresh-p",
+   "Observador",
+   "celular-blocked",
+   "https://observador.pt/2027/01/01/no-hospital-da-feira-nasceram-150-bebes-que-vao-ter-acesso-vitalicio-gratuito-a-parque-tematico-de-natal/"
+  ],
+  [
+   "fresh-p",
+   "Jot Down",
+   "blocked",
+   "https://www.jotdown.es/2026/12/inocentes-barbaros-y-monos-con-pistolas/"
+  ],
+  [
+   "fresh-p",
+   "tonywheeler.com.au",
+   "nobody",
+   "https://tonywheeler.com.au/the-economist-most-least-liveable-cities/"
+  ],
+  [
+   "fresh-p",
+   "shogan.co.uk",
+   "nobody",
+   "https://www.shogan.co.uk/diary/the-llm-and-ai-revolution-and-my-current-workflows/"
+  ],
+  [
+   "fresh-p",
+   "wt.gd",
+   "celular-blocked",
+   "https://wt.gd/wind"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/quietus-reviews/mayo-thompson-quiet-days-in-cliche-review/"
+  ],
+  [
+   "fresh-p",
+   "Big Think",
+   "blocked",
+   "https://bigthink.com/series/full-interview/longevity-science-steele/"
+  ],
+  [
+   "fresh-p",
+   "Jot Down",
+   "blocked",
+   "https://www.jotdown.es/2026/12/ted-lasso-psicologia-maestro-ignorante-2/"
+  ],
+  [
+   "fresh-p",
+   "The Quietus",
+   "blocked",
+   "https://thequietus.com/culture/books/lingua-ignota-shaman/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2027/01/why-pakistan-established-the-defense-industrial-production-and-regulatory-authority/"
+  ],
+  [
+   "fresh-p",
+   "BBC Sport",
+   "blocked",
+   "https://www.bbc.co.uk/sounds/play/m0035ynj"
+  ],
+  [
+   "fresh-p",
+   "Daily Nous",
+   "nobody",
+   "https://dailynous.com/2026/12/29/philosophy-summer-programs-for-college-students-2027/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "nobody",
+   "https://balkaninsight.com/2026/12/31/bosnian-serb-ex-paramilitaries-charged-with-massacre-of-160-civilians/btj/"
+  ],
+  [
+   "fresh-p",
+   "Open Culture",
+   "celular-nobody",
+   "https://www.openculture.com/2026/12/the-ancient-school-where-aristotle-taught-alexander-the-great-has-been-unearthed-in-greece.html"
+  ],
+  [
+   "fresh-p",
+   "Reductress",
+   "blocked",
+   "https://reductress.com/post/interesting-dad-under-impression-he-helped-with-dinner/"
+  ],
+  [
+   "fresh-p",
+   "Big Think",
+   "blocked",
+   "https://bigthink.com/starts-with-a-bang/planetary-rings/"
+  ],
+  [
+   "fresh-p",
+   "Pluralistic",
+   "blocked",
+   "https://pluralistic.net/2026/12/07/phineas-fogged/"
+  ],
+  [
+   "fresh-p",
+   "dubiousquality.blogspot.com",
+   "bot",
+   "https://dubiousquality.blogspot.com/2026/12/friday-links_01469606811.html"
+  ],
+  [
+   "fresh-p",
+   "Jot Down",
+   "blocked",
+   "https://www.jotdown.es/2027/01/que-conste/"
+  ],
+  [
+   "fresh-p",
+   "1000awesomethings.com",
+   "celular-blocked",
+   "https://1000awesomethings.com/2027/01/01/515-nailing-that-perfect-move-in-a-board-game-4/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "nobody",
+   "https://balkaninsight.com/2026/12/30/private-gardens-how-albania-gifted-a-protected-wetland-to-investors/bi/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/31/open-source-79-osmocam-claims-to-be-the-worlds-smallest-cinema-camera/"
+  ],
+  [
+   "fresh-p",
+   "Futility Closet",
+   "nobody",
+   "https://www.futilitycloset.com/2026/12/26/another-holiday-challenge/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "nobody",
+   "https://balkaninsight.com/2026/12/28/radomir-saicic-wins-serbias-presidency-by-landslide-cementing-student-lists-rule/bi/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/30/library-of-congress-finishes-digitizing-historic-photo-archive-documenting-the-great-depression/"
+  ],
+  [
+   "fresh-p",
+   "Eos",
+   "blocked",
+   "https://eos.org/research-spotlights/trawling-has-complex-consequences-for-the-carbon-cycle"
+  ],
+  [
+   "fresh-p",
+   "0x9900.com",
+   "blocked",
+   "https://0x9900.com/the-all-band-doublet/"
+  ],
+  [
+   "fresh-p",
+   "Eos",
+   "blocked",
+   "https://eos.org/thelandslideblog/potocchi-landslide-1"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/video-games/3978755/10-underrated-horror-games-from-2026-you-might-have-missed/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/reel/1098073/jhimma-3-review-fun-under-the-sri-lankan-sun-but-a-guilt-trip-too"
+  ],
+  [
+   "fresh-p",
+   "Siliconera",
+   "blocked",
+   "https://www.siliconera.com/suzuki-and-monster-hunter-crossover-car-inspired-by-zinogre/"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/editorials/3979663/38-things-we-learned-from-guillermo-del-toros-frankenstein-commentary/"
+  ],
+  [
+   "fresh-p",
+   "Golem",
+   "paywall",
+   "https://www.golem.de/sonstiges/zustimmung/auswahl.html?from=https%3A%2F%2Fwww.golem.de%2Fnews%2Fgesundheitswesen-gematik-wurde-gehackt-entwarnung-fuer-patienten-2612-216859.html"
+  ],
+  [
+   "fresh-p",
+   "tugbakibar.pro",
+   "blocked",
+   "https://tugbakibar.pro/the-practices-im-carrying-into-2027/"
+  ],
+  [
+   "fresh-p",
+   "Siliconera",
+   "blocked",
+   "https://www.siliconera.com/3-5-zenless-zone-zero-trailer-teases-free-outfit-vote-and-new-characters/"
+  ],
+  [
+   "fresh-p",
+   "Visual Capitalist",
+   "blocked",
+   "https://www.visualcapitalist.com/how-many-workers-earn-under-20-an-hour-in-each-u-s-state/"
+  ],
+  [
+   "fresh-p",
+   "Big Think",
+   "blocked",
+   "https://bigthink.com/starts-with-a-bang/scientific-experts-non-experts/"
+  ],
+  [
+   "fresh-p",
+   "Open Culture",
+   "celular-nobody",
+   "https://www.openculture.com/2026/12/kubrick-revolutionary-camera-technology-barry-lyndon-painting.html"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/31/legendary-photographer-bill-cunninghams-early-new-york-images-to-go-on-display/"
+  ],
+  [
+   "fresh-p",
+   "Big Think",
+   "blocked",
+   "https://bigthink.com/books/profanity-american-character/"
+  ],
+  [
+   "fresh-p",
+   "The Local Italy",
+   "nobody",
+   "https://www.thelocal.it/20261221/tell-us-what-are-your-predictions-for-life-in-italy-in-2027"
+  ],
+  [
+   "fresh-p",
+   "Hacker News",
+   "nobody",
+   "https://explainextended.com/2025/12/31/happy-new-year-17/"
+  ],
+  [
+   "fresh-p",
+   "ozan.bearblog.dev",
+   "blocked",
+   "https://ozan.bearblog.dev/good-mood-kills-the-virus/"
+  ],
+  [
+   "fresh-p",
+   "Scroll.in",
+   "blocked",
+   "https://scroll.in/article/1098038/side-quest-a-detour-back-home-turned-rewarding"
+  ],
+  [
+   "fresh-p",
+   "Bloody Disgusting",
+   "blocked",
+   "https://bloody-disgusting.com/editorials/3976754/12-hidden-gem-horror-movies-from-2026-that-deserve-more-attention/"
+  ],
+  [
+   "fresh-p",
+   "Vintage Everyday",
+   "celular-bot",
+   "https://www.vintag.es/2026/12/eugene-oge.html"
+  ],
+  [
+   "fresh-p",
+   "Open Culture",
+   "nobody",
+   "https://www.openculture.com/2026/12/the-worlds-oldest-known-book-on-recreational-origami.html"
+  ],
+  [
+   "fresh-p",
+   "Golem",
+   "paywall",
+   "https://www.golem.de/sonstiges/zustimmung/auswahl.html?from=https%3A%2F%2Fwww.golem.de%2Fnews%2Fmobilitaet-bahn-will-mit-ki-das-durchsagechaos-an-bahnhoefen-beenden-2701-216862.html"
+  ],
+  [
+   "fresh-p",
+   "jonno.nz",
+   "nobody",
+   "https://jonno.nz/posts/canaries-for-the-attacks-that-leave-everything-running/"
+  ],
+  [
+   "fresh-p",
+   "PetaPixel",
+   "blocked",
+   "https://petapixel.com/2026/12/30/snap-to-pay-up-to-500-million-and-overhaul-child-safety-measures/"
+  ],
+  [
+   "fresh-p",
+   "Eos",
+   "blocked",
+   "https://eos.org/research-spotlights/atmospheric-explosions-reveal-venusian-volcanic-history"
+  ],
+  [
+   "fresh-p",
+   "404 Media",
+   "404",
+   "https://www.404media.co/the-dead-internet-is-worse-than-we-could-have-ever-imagined/"
+  ],
+  [
+   "fresh-p",
+   "Language Log",
+   "celular-nobody",
+   "https://languagelog.ldc.upenn.edu/nll/?p=74714"
+  ],
+  [
+   "fresh-p",
+   "Amusing Planet",
+   "blocked",
+   "https://www.amusingplanet.com/2026/12/ezekiel-airship-airplane-inspired-by.html"
+  ],
+  [
+   "fresh-p",
+   "Amusing Planet",
+   "blocked",
+   "https://www.amusingplanet.com/2026/12/the-lynmouth-lifeboat-incident-of-1899.html"
+  ],
+  [
+   "fresh-p",
+   "Golem",
+   "paywall",
+   "https://www.golem.de/sonstiges/zustimmung/auswahl.html?from=https%3A%2F%2Fwww.golem.de%2Fnews%2Fspacex-grok-soll-heimlich-mit-claude-trainiert-worden-sein-2612-216849.html"
+  ],
+  [
+   "fresh-p",
+   "PsyPost",
+   "blocked",
+   "https://www.psypost.org/family-bonds-predict-how-children-with-adhd-recover-from-earthquake-trauma/"
+  ],
+  [
+   "fresh-p",
+   "Balkan Insight",
+   "nobody",
+   "https://balkaninsight.com/2026/12/31/digital-rights-in-2026-critics-muzzled-with-new-tools-as-cybercrime-soars/bi/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2026/12/can-indonesia-learn-from-its-nickel-experience-as-it-enters-the-ai-era/"
+  ],
+  [
+   "fresh-p",
+   "The Diplomat",
+   "blocked",
+   "https://thediplomat.com/2027/01/a-page-in-the-history-book-kazakhstan-would-have-us-forget/"
+  ],
+  [
+   "fresh-p",
+   "krypton.ninja",
+   "blocked",
+   "https://krypton.ninja/blog/quantum-proofing-kubernetes-ingress-traefik-and-nginx-meets-ml-dsa/"
+  ]
+ ],
+ "shots": [
+  [
+   "Folha · LCIs e LCAs passam a pagar IR de 5% a partir desta sexta-fei",
+   "https://www1.folha.uol.com.br/mercado/2027/01/lcis-e-lcas-passam-a-pagar-ir-de-5-a-partir-desta-sexta-feira-1o-entenda-o-que-muda.shtml"
+  ],
+  [
+   "Spektrum · „Spinal Tap“-Phänomen im Check: Sterben Schlagzeuger früher?",
+   "https://www.spektrum.de/podcast/spinal-tap-phaenomen-im-check-sterben-schlagzeuger-frueher/2360783"
+  ],
+  [
+   "Focus · Usa-Cuba: storia del lungo braccio di ferro",
+   "https://www.focus.it/cultura/storia/le-mani-su-cuba-storia-del-lungo-e-tormentato-rapporto-tra-gli-stati-uniti-e-l-isola-caraibica"
+  ],
+  [
+   "Global Voices · La violencia en línea y fuera de línea son dos caras de la m",
+   "https://es.globalvoices.org/2026/12/29/la-violencia-en-linea-y-fuera-de-linea-son-dos-caras-de-la-misma-moneda-para-las-personas-lgbtq-en-egipto/"
+  ],
+  [
+   "Numerama · « Jusqu’à ce que tous les problèmes de maths soient résolus ",
+   "https://www.numerama.com/tech/2409627-jusqua-ce-que-tous-les-problemes-de-maths-soient-resolus-un-tableau-de-bord-recense-les-copies-rendues-par-lia-en-2026-les-humains-ont-une-montagne-de-corrections-pour-2027.html"
+  ],
+  [
+   "Agência Brasil · Corridas de rua marcam a virada do ano e inspiram metas para",
+   "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/corridas-de-rua-marcam-virada-do-ano-e-inspiram-metas-para-2027"
+  ],
+  [
+   "Observador · Morreu o cantor Louie Pérez. Tinha 73 anos",
+   "https://observador.pt/2027/01/01/morreu-o-cantor-louie-perez-cofundador-dos-los-lobos-que-popularizaram-la-bamba-tinha-73-anos/"
+  ],
+  [
+   "Infobae · García Verdura y Quintero González, internacionales a partir",
+   "https://www.infobae.com/espana/agencias/2027/01/01/garcia-verdura-y-quintero-gonzalez-internacionales-a-partir-de-este-1-de-enero/"
+  ],
+  [
+   "Canaltech · Cemitério dos apps: 7 serviços encerrados em 2026",
+   "https://canaltech.com.br/apps/cemiterio-dos-apps-7-servicos-encerrados-em-2026/"
+  ],
+  [
+   "Golem · USA: Trump setzt Importverbot für chinesische Autos in Kraft",
+   "https://www.golem.de/sonstiges/zustimmung/auswahl.html?from=https%3A%2F%2Fwww.golem.de%2Fnews%2Fusa-trump-setzt-importverbot-fuer-chinesische-autos-in-kraft-2612-216858.html"
+  ],
+  [
+   "elDiario.es · Así quedan todas las pensiones a partir del 1 de enero de 20",
+   "https://www.eldiario.es/economia/quedan-pensiones-partir-1-enero-2027-minimas-maxima-no-contributivas_1_13764105.html"
+  ],
+  [
+   "Clarín · Quedan 600.000 hectáreas: la siembra de soja de segunda regi",
+   "https://www.clarin.com/rural/quedan-600000-hectareas-siembra-soja-segunda-registra-atraso-historico-principal-zona-agricola-preocupa-potencial-rinde_0_s6NSVT4MeU.html"
+  ],
+  [
+   "g1 · Bombeiros procuram desaparecidos após barco virar em Arraial",
+   "https://g1.globo.com/rj/rio-de-janeiro/noticia/2027/01/01/bombeiros-buscas-arraial-cabo.ghtml"
+  ],
+  [
+   "Le Grand Continent · Seul un Européen sur dix pense que notre civilisation est à ",
+   "https://legrandcontinent.eu/fr/2026/12/30/seul-un-europeen-sur-dix-pense-que-notre-civilisation-est-a-labri-dun-effondrement/"
+  ],
+  [
+   "Date un Voltio · How does static electricity work?",
+   "https://www.youtube-nocookie.com/embed/l_cuSr5ZhCI?rel=0&playsinline=1"
+  ],
+  [
+   "Luisito Comunica · Probando la comida callejera más ENORME del mundo 🇸🇻🫓",
+   "https://www.youtube-nocookie.com/embed/LHqil3MUXhk?rel=0&playsinline=1"
+  ],
+  [
+   "ScienceEtonnante · La Cryptographie Quantique — [Le protocole BB84]",
+   "https://www.youtube-nocookie.com/embed/V35v6HjG67U?rel=0&playsinline=1"
+  ],
+  [
+   "SpaceToday · MAS JÁ!!! SERÁ QUE O NANCY GRACE ROMAN QUEBROU A COSMOLOGIA?",
+   "https://www.youtube-nocookie.com/embed/s2qDumNpQXA?rel=0&playsinline=1"
+  ],
+  [
+   "Geopop · Prova e collaudo di una nuova linea dell'Alta Velocità, cosa",
+   "https://www.youtube-nocookie.com/embed/f9r3H8YTp-4?rel=0&playsinline=1"
+  ],
+  [
+   "Barbascura X · I tuoi inseparabili disgustosi amici - SCIENZA BRUTTA LIVE",
+   "https://www.youtube-nocookie.com/embed/CTCn4B-1Leg?rel=0&playsinline=1"
+  ],
+  [
+   "Nova Lectio · Il Regno Unito è prigioniero della sua geografia. Ecco perch",
+   "https://www.youtube-nocookie.com/embed/7U_OV627jac?rel=0&playsinline=1"
+  ],
+  [
+   "Make: · 1802 Animated LED Face Card Blinks Without Code",
+   "https://makezine.com/projects/1802-animated-face-card-blinks-without-code/"
+  ],
+  [
+   "Mongabay · The local costs of mining in 2026",
+   "https://news.mongabay.com/short-article/2026/12/the-local-costs-of-mining-in-2026/"
+  ],
+  [
+   "Laughing Squid · Half-Ton Rescued Bison Thinks He’s a Tiny Lap Dog Whenever H",
+   "https://laughingsquid.com/half-ton-bison-thinks-he-is-tiny-dog/"
+  ],
+  [
+   "racheljoi.com · Becoming a Dandelion",
+   "https://racheljoi.com/posts/becoming-a-dandelion/"
+  ],
+  [
+   "404 Media · Sure looks like insider trading",
+   "https://www.404media.co/sure-looks-like-insider-trading/"
+  ],
+  [
+   "Game Developer · Steam tightens rules around third-party events, eliminates N",
+   "https://www.gamedeveloper.com/business/steam-tightens-rules-around-third-party-events-and-eliminates-next-fest-replacements"
+  ],
+  [
+   "Literary Hub · Lit Hub Weekly: December 21 – 25, 2026",
+   "https://lithub.com/lit-hub-weekly-december-21-25-2026/"
+  ],
+  [
+   "mareksuppa.com · sk-bench: A native-first Slovak LLM benchmark",
+   "https://mareksuppa.com/links/sk-bench-a-native-first-slovak-llm-benchmark/"
+  ],
+  [
+   "urlahmed.com · Notes on Industrial Robotics in 2027",
+   "https://urlahmed.com/2026/12/31/notes-on-industrial-robotics-in-2027/"
+  ]
+ ]
+}
